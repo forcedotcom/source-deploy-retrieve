@@ -28,6 +28,7 @@ import { DecomposeExternalServiceRegistrationTransformer } from './decomposeExte
 import { UiBundleMetadataTransformer } from './uiBundleMetadataTransformer';
 import { ProfileMetadataTransformer } from './profileMetadataTransformer';
 import { ComputeAppMetadataTransformer } from './computeAppMetadataTransformer';
+import { DataspaceScopedMetadataTransformer } from './dataspaceScopedMetadataTransformer';
 
 Messages.importMessagesDirectory(__dirname);
 const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sdr');
@@ -66,6 +67,8 @@ export class MetadataTransformerFactory {
         return new ProfileMetadataTransformer(this.registry, this.context);
       case 'computeApp':
         return new ComputeAppMetadataTransformer(this.registry, this.context);
+      case 'dataspaceScoped':
+        return new DataspaceScopedMetadataTransformer(this.registry, this.context);
       default:
         throw messages.createError('error_missing_transformer', [type.name, transformerId]);
     }

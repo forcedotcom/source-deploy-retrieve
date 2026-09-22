@@ -305,7 +305,7 @@ describe('will run preset tests', () => {
                 'digitalExperience',
                 'uiBundles',
                 'computeApp',
-                'dataspaceScoped',
+                'd360',
               ]).includes(type.strategies?.adapter);
             });
           });

@@ -29,7 +29,7 @@ import { DigitalExperienceSourceAdapter } from './digitalExperienceSourceAdapter
 import { UiBundlesSourceAdapter } from './uiBundlesSourceAdapter';
 import { PartialDecomposedAdapter } from './partialDecomposedAdapter';
 import { ComputeAppSourceAdapter } from './computeAppSourceAdapter';
-import { DataspaceScopedSourceAdapter } from './dataspaceScopedSourceAdapter';
+import { D360SourceAdapter } from './d360SourceAdapter';
 
 Messages.importMessagesDirectory(__dirname);
 const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sdr');
@@ -62,8 +62,8 @@ export class SourceAdapterFactory {
         return new PartialDecomposedAdapter(type, this.registry, forceIgnore, this.tree);
       case 'computeApp':
         return new ComputeAppSourceAdapter(type, this.registry, forceIgnore, this.tree);
-      case 'dataspaceScoped':
-        return new DataspaceScopedSourceAdapter(type, this.registry, forceIgnore, this.tree);
+      case 'd360':
+        return new D360SourceAdapter(type, this.registry, forceIgnore, this.tree);
       case 'default':
       case undefined:
         return new DefaultSourceAdapter(type, this.registry, forceIgnore, this.tree);

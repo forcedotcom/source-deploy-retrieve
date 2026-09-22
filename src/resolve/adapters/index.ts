@@ -22,4 +22,4 @@ export { BaseSourceAdapter } from './baseSourceAdapter';
 export { DigitalExperienceSourceAdapter } from './digitalExperienceSourceAdapter';
 export { UiBundlesSourceAdapter } from './uiBundlesSourceAdapter';
 export { ComputeAppSourceAdapter } from './computeAppSourceAdapter';
-export { DataspaceScopedSourceAdapter } from './dataspaceScopedSourceAdapter';
+export { D360SourceAdapter } from './d360SourceAdapter';

@@ -163,7 +163,7 @@ export type MetadataType = {
       | 'partiallyDecomposed'
       | 'uiBundles'
       | 'computeApp'
-      | 'dataspaceScoped';
+      | 'd360';
     transformer?:
       | 'decomposed'
       | 'staticResource'
@@ -175,7 +175,7 @@ export type MetadataType = {
       | 'uiBundle'
       | 'profile'
       | 'computeApp'
-      | 'dataspaceScoped';
+      | 'd360';
     decomposition?: 'topLevel' | 'folderPerType';
     recomposition?: 'startEmpty';
     transport?: TransportName;

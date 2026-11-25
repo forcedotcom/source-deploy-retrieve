@@ -37,12 +37,12 @@ const component = (
   componentType: string,
   componentName: string,
   dataspaceName?: string,
-  retrieveWith: Ref[] = []
+  deploysWith: Ref[] = []
 ): Array<{ name: string; data: Buffer }> => [
   { name: `${componentName}.json`, data: Buffer.from('{}') },
   {
     name: `${componentName}.meta.json`,
-    data: Buffer.from(JSON.stringify({ componentType, componentName, dataspaceName, retrieveWith })),
+    data: Buffer.from(JSON.stringify({ componentType, componentName, dataspaceName, deploysWith })),
   },
 ];
 
@@ -192,15 +192,15 @@ describe('expandD360ComponentSet', () => {
       .getSourceComponents({ type, fullName: 'sharedDlo__dll' })
       .first()!;
     const sidecar = dlo.content!.replace(/\.json$/, '.meta.json');
-    const parse = (data: Buffer): { retrieveWith: Array<{ dataspaceName?: string }> } =>
-      JSON.parse(data.toString()) as { retrieveWith: Array<{ dataspaceName?: string }> };
+    const parse = (data: Buffer): { deploysWith: Array<{ dataspaceName?: string }> } =>
+      JSON.parse(data.toString()) as { deploysWith: Array<{ dataspaceName?: string }> };
 
-    expect(parse(dlo.tree.readFileSync(sidecar)).retrieveWith.map((ref) => ref.dataspaceName)).to.deep.equal([
+    expect(parse(dlo.tree.readFileSync(sidecar)).deploysWith.map((ref) => ref.dataspaceName)).to.deep.equal([
       'default',
     ]);
     expect(
       parse(full.getSourceComponents({ type, fullName: 'sharedDlo__dll' }).first()!.tree.readFileSync(sidecar))
-        .retrieveWith
+        .deploysWith
     ).to.have.length(2);
   });
 

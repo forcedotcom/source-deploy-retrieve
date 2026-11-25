@@ -22,10 +22,10 @@ import { expect } from 'chai';
 import { ComponentSet, MetadataConverter, RegistryAccess, SourceComponent, VirtualTreeContainer } from '../../../src';
 import { D360MetadataTransformer, mergeSidecars } from '../../../src/convert/transformers/d360MetadataTransformer';
 
-const sidecar = (retrieveWith: Array<{ componentType: string; name: string; dataspaceName?: string }>) =>
-  JSON.stringify({ componentType: 'DataLakeObject', componentName: 'Orders__dll', requires: [], retrieveWith });
+const sidecar = (deploysWith: Array<{ componentType: string; name: string; dataspaceName?: string }>) =>
+  JSON.stringify({ componentType: 'DataLakeObject', componentName: 'Orders__dll', requires: [], deploysWith });
 
-const parse = (json: string) => JSON.parse(json) as { retrieveWith?: unknown[]; dependsOn?: unknown };
+const parse = (json: string) => JSON.parse(json) as { deploysWith?: unknown[]; dependsOn?: unknown };
 
 const member = (dataspaceName: string) => ({ componentType: 'DataspaceMember', name: 'Orders__dll', dataspaceName });
 const index = (name: string, dataspaceName: string) => ({ componentType: 'SecondaryIndex', name, dataspaceName });
@@ -35,7 +35,7 @@ describe('mergeSidecars', () => {
     const existing = sidecar([member('sales'), index('ByRegion', 'sales')]);
     const incoming = sidecar([member('default'), index('ByRegion', 'default')]);
 
-    expect(parse(mergeSidecars(existing, incoming)).retrieveWith).to.deep.equal([
+    expect(parse(mergeSidecars(existing, incoming)).deploysWith).to.deep.equal([
       member('sales'),
       index('ByRegion', 'sales'),
       member('default'),
@@ -47,7 +47,7 @@ describe('mergeSidecars', () => {
     const existing = sidecar([member('default'), index('Old', 'default'), member('sales')]);
     const incoming = sidecar([member('default'), index('New', 'default')]);
 
-    expect(parse(mergeSidecars(existing, incoming)).retrieveWith).to.deep.equal([
+    expect(parse(mergeSidecars(existing, incoming)).deploysWith).to.deep.equal([
       member('sales'),
       member('default'),
       index('New', 'default'),
@@ -125,7 +125,7 @@ describe('D360MetadataTransformer', () => {
     await mkdir(dirname(join(defaultDirectory, sidecarPath)), { recursive: true });
     await writeFile(join(defaultDirectory, sidecarPath), sidecar([member('sales')]));
 
-    expect(parse(await writtenSidecar()).retrieveWith).to.deep.equal([member('sales'), member('default')]);
+    expect(parse(await writtenSidecar()).deploysWith).to.deep.equal([member('sales'), member('default')]);
   });
 
   describe('a component already in the project', () => {
@@ -155,7 +155,7 @@ describe('D360MetadataTransformer', () => {
 
       const written = await writtenSidecar(mergeWith, join(localDir(), 'Orders__dll.meta.json'));
 
-      expect(parse(written).retrieveWith).to.deep.equal([member('sales'), member('default')]);
+      expect(parse(written).deploysWith).to.deep.equal([member('sales'), member('default')]);
     });
 
     it('round trips from the project to a package and back without a second copy', async () => {

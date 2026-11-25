@@ -34,16 +34,16 @@ import { ComponentSet } from './componentSet';
 /**
  * Every Data Cloud component is stored as a PAIR of files: a payload `<name>.json` carrying the
  * component's definition, and a `<name>.meta.json` sidecar carrying
- * `{ componentType, componentName, dataspaceName, requires, retrieveWith, dependsOn }`. This module is
+ * `{ componentType, componentName, dataspaceName, requires, deploysWith, dependsOn }`. This module is
  * type-agnostic — it works off the sidecar convention alone, so it covers every Data Cloud type
  * without per-type logic.
  *
  * The sidecar declares TWO distinct relationships, and they mean different things.
- * `retrieveWith` is the list of components that travel together with this one as a single deployable
+ * `deploysWith` is the list of components that travel together with this one as a single deployable
  * unit — the deploy closure that {@link expandD360ComponentSet} walks. `dependsOn` is informational
  * metadata about what this component references and is NOT used to build the closure.
  *
- * Each `retrieveWith` entry names its target as `{ componentType, name, dataspaceName? }`, where
+ * Each `deploysWith` entry names its target as `{ componentType, name, dataspaceName? }`, where
  * `dataspaceName` is present only for a target inside a dataspace. Resolution matches it against the
  * target's own sidecar, which every type carries regardless of how its payload is shaped. Some types
  * (e.g. Data Lake Objects) live outside any dataspace, under `d360/<typeDir>/`, and are named without one.
@@ -55,7 +55,7 @@ import { ComponentSet } from './componentSet';
 /** The adapter strategy id shared by every Data Cloud type. */
 const D360_ADAPTER = 'd360';
 
-/** A `retrieveWith` entry. `dataspaceName` is absent when the target is outside every dataspace. */
+/** A `deploysWith` entry. `dataspaceName` is absent when the target is outside every dataspace. */
 type ComponentRef = { componentType?: string; name?: string; dataspaceName?: string };
 
 /** One `dependsOn` entry. */
@@ -66,7 +66,7 @@ type ComponentSidecar = {
   componentName?: string;
   dataspaceName?: string;
   /** Components that deploy together with this one as one unit — drives the deploy closure. */
-  retrieveWith?: ComponentRef[];
+  deploysWith?: ComponentRef[];
   /** Informational: what this component references (e.g. source DMOs). Not used for the closure. */
   dependsOn?: { derived?: DependencyRef[]; inbound?: DependencyRef[] };
 };
@@ -181,7 +181,7 @@ class OverlayTreeContainer extends TreeContainer {
 
 /**
  * A component outside every dataspace keeps one sidecar for all the dataspaces it was retrieved from,
- * and its `retrieveWith` mixes their peers. Deploying it for some of them sends a copy of the sidecar
+ * and its `deploysWith` mixes their peers. Deploying it for some of them sends a copy of the sidecar
  * listing only the peers in those dataspaces or outside every dataspace, so the org isn't asked for
  * peers the deploy doesn't include. The local file is left as is.
  */
@@ -195,14 +195,14 @@ const withSidecarFor = (
   }
   const path = getSidecarPath(component);
   const sidecar = readSidecar(component);
-  if (!path || sidecar?.dataspaceName || !Array.isArray(sidecar?.retrieveWith)) {
+  if (!path || sidecar?.dataspaceName || !Array.isArray(sidecar?.deploysWith)) {
     return component;
   }
-  const retrieveWith = sidecar.retrieveWith.filter((ref) => !ref.dataspaceName || dataspaces.has(ref.dataspaceName));
-  if (retrieveWith.length === sidecar.retrieveWith.length) {
+  const deploysWith = sidecar.deploysWith.filter((ref) => !ref.dataspaceName || dataspaces.has(ref.dataspaceName));
+  if (deploysWith.length === sidecar.deploysWith.length) {
     return component;
   }
-  const data = Buffer.from(`${JSON.stringify({ ...sidecar, retrieveWith }, null, 2)}\n`);
+  const data = Buffer.from(`${JSON.stringify({ ...sidecar, deploysWith }, null, 2)}\n`);
   const { name, type, xml, parent, content, parentType } = component;
   const copy = new SourceComponent(
     { name, type, xml, parent, content, parentType },
@@ -217,7 +217,7 @@ const getDataspace = (component: SourceComponent): string | undefined =>
   component.content ? getD360Location(component.content, component.type.directoryName)?.dataspace : undefined;
 
 /**
- * Finds the components a `retrieveWith` entry points at, by path. The layout under a `d360` folder is
+ * Finds the components a `deploysWith` entry points at, by path. The layout under a `d360` folder is
  * fixed, so an entry's type, name and dataspace give the path of each candidate directly, and only those
  * paths are checked. Peers are looked up in the same `d360` folder as the component that names them.
  *
@@ -300,8 +300,8 @@ const addMembers = (
 /**
  * Add the deploy closure of the Data Cloud components in a set to that set.
  *
- * The closure is the transitive closure of the requested components' `retrieveWith` peers (resolved via
- * `retrieveWith` -> sidecar `componentType` + `componentName`). A peer named with a dataspace is pulled
+ * The closure is the transitive closure of the requested components' `deploysWith` peers (resolved via
+ * `deploysWith` -> sidecar `componentType` + `componentName`). A peer named with a dataspace is pulled
  * from that dataspace. Otherwise a peer that exists in several dataspaces is pulled from the requester's
  * dataspace. A component outside any dataspace pulls peers from the dataspaces it was requested for, or
  * from all of them when requested by its bare name.
@@ -354,10 +354,10 @@ export const expandD360ComponentSet = (requested: ComponentSet, registry: Regist
     }
   }
 
-  // Walk retrieveWith transitively, pulling in only the referenced Data Cloud components.
+  // Walk deploysWith transitively, pulling in only the referenced Data Cloud components.
   while (worklist.length) {
     const { component, dataspace } = worklist.pop()!;
-    for (const ref of readSidecar(component)?.retrieveWith ?? []) {
+    for (const ref of readSidecar(component)?.deploysWith ?? []) {
       for (const peer of findPeers(component, ref, dataspace)) {
         const key = memberKey(peer);
         // A peer the set already has (to deploy or to delete) keeps what the caller asked for it.

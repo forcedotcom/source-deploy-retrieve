@@ -474,7 +474,7 @@ bars/
 
 ### The `d360SourceAdapter`
 
-Handles Data Cloud types. Each component is a pair of JSON files: the payload `<name>.json`, which holds the component's definition, and a `<name>.meta.json` sidecar. The sidecar describes the component (`componentType`, `componentName`, `dataspaceName`) and lists the components that deploy with it as one unit (`retrieveWith`). There is no `-meta.xml` file.
+Handles Data Cloud types. Each component is a pair of JSON files: the payload `<name>.json`, which holds the component's definition, and a `<name>.meta.json` sidecar. The sidecar describes the component (`componentType`, `componentName`, `dataspaceName`) and lists the components that deploy with it as one unit (`deploysWith`). There is no `-meta.xml` file.
 
 Every Data Cloud file ends in `.json`, so these types set `strictDirectoryName` and the folder decides the type. Components are stored under a `d360` folder, either outside any dataspace or inside one:
 
@@ -494,9 +494,9 @@ A component inside a dataspace is named `<dataspace>.<name>`. The sidecar is nev
 
 A component outside any dataspace can still be requested as `<dataspace>.<name>`, which is the name the org uses. The component set builder resolves that name to the local `<name>` file and keeps the requested name in the manifest.
 
-When you deploy a Data Cloud component, `expandD360ComponentSet` adds the components its sidecar lists in `retrieveWith`, and theirs in turn. They are added with `addWithoutManifestEntry`, so their files are sent but `package.xml` lists only what was requested.
+When you deploy a Data Cloud component, `expandD360ComponentSet` adds the components its sidecar lists in `deploysWith`, and theirs in turn. They are added with `addWithoutManifestEntry`, so their files are sent but `package.xml` lists only what was requested.
 
-Peers are found by path. Each `retrieveWith` entry gives the type, name and dataspace of a peer, so only those paths in the same `d360` folder are checked, and a file counts as a peer only when its sidecar names the same type and component. The expansion runs when `ComponentSetBuilder.build` is called with `forDeploy: true`, so a deploy and its preview list the same components. `ComponentSet.deploy` runs it again for sets built any other way. Expanding a set that was already expanded adds nothing.
+Peers are found by path. Each `deploysWith` entry gives the type, name and dataspace of a peer, so only those paths in the same `d360` folder are checked, and a file counts as a peer only when its sidecar names the same type and component. The expansion runs when `ComponentSetBuilder.build` is called with `forDeploy: true`, so a deploy and its preview list the same components. `ComponentSet.deploy` runs it again for sets built any other way. Expanding a set that was already expanded adds nothing.
 
 ### Transformers
 

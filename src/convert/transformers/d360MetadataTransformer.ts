@@ -37,7 +37,7 @@ const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sd
  * Each component is a PAIR of generic `.json` files nested under a
  * `d360/dataspace/<dataspace>/<typeDir>/` wrapper: the payload `<name>.json` (the component's
  * content) and a `<name>.meta.json` sidecar (`{ componentType, componentName, dataspaceName,
- * retrieveWith, dependsOn }`). The stock `calculateRelativePath` would collapse the path to
+ * deploysWith, dependsOn }`). The stock `calculateRelativePath` would collapse the path to
  * `<typeDir>/<name>.json` (dropping the `d360/dataspace/<ds>/` prefix), so this transformer instead
  * preserves the whole path from `d360` down and co-writes the sidecar. The layout is identical in
  * both directions:
@@ -142,7 +142,7 @@ const mergeWithLocalSidecar = async (retrieved: string, info: WriteInfo, localPa
 };
 
 type SidecarRef = { componentType?: string; name?: string; dataspaceName?: string };
-type Sidecar = { dataspaceName?: string; retrieveWith?: SidecarRef[] };
+type Sidecar = { dataspaceName?: string; deploysWith?: SidecarRef[] };
 
 /**
  * A component outside any dataspace (e.g. a Data Lake Object) has one sidecar on disk but can be
@@ -159,17 +159,17 @@ export const mergeSidecars = (existingJson: string, incomingJson: string): strin
   } catch {
     return incomingJson;
   }
-  const incomingPeers = incoming.retrieveWith ?? [];
+  const incomingPeers = incoming.deploysWith ?? [];
   const covered = new Set([incoming.dataspaceName, ...incomingPeers.map((ref) => ref.dataspaceName)].filter(Boolean));
   const keyOf = (ref: SidecarRef): string => `${ref.componentType ?? ''}|${ref.dataspaceName ?? ''}|${ref.name ?? ''}`;
   const incomingKeys = new Set(incomingPeers.map(keyOf));
-  const kept = (existing.retrieveWith ?? []).filter(
+  const kept = (existing.deploysWith ?? []).filter(
     (ref) => ref.dataspaceName && !covered.has(ref.dataspaceName) && !incomingKeys.has(keyOf(ref))
   );
   if (!kept.length) {
     return incomingJson;
   }
-  return `${JSON.stringify({ ...incoming, retrieveWith: [...kept, ...incomingPeers] }, null, 2)}\n`;
+  return `${JSON.stringify({ ...incoming, deploysWith: [...kept, ...incomingPeers] }, null, 2)}\n`;
 };
 
 /**

@@ -117,7 +117,7 @@ export const parseDataspaceQualifiedName = (fullName: string): { dataspace: stri
  * dataspace-scoped type is a registry change (a type entry + directory mapping), never a code change.
  *
  * Each component is TWO files: the payload `<name>.json` (the component's definition) and a sidecar
- * `<name>.meta.json` (`{ componentType, componentName, dataspaceName, retrieveWith, dependsOn }`).
+ * `<name>.meta.json` (`{ componentType, componentName, dataspaceName, deploysWith, dependsOn }`).
  * There is no `-meta.xml`. The payload file is the component's content; the sidecar rides along as an
  * extra file (written by the transformer) and is NOT resolved as a separate component.
  *

@@ -59,7 +59,7 @@ describe('expandD360ComponentSet', () => {
   // A Data Lake Object outside any dataspace, a member of two dataspaces. Its DataspaceMember shares its name.
   const tree = new VirtualTreeContainer([
     { dirPath: 'force-app', children: ['d360'] },
-    { dirPath: D360_DIR, children: ['dataLakeObjects', 'dataStreamBundles', 'dataspace'] },
+    { dirPath: D360_DIR, children: ['dataLakeObjects', 'dataStreams', 'dataspace'] },
     {
       dirPath: join(D360_DIR, 'dataLakeObjects'),
       children: [
@@ -82,13 +82,11 @@ describe('expandD360ComponentSet', () => {
       ],
     },
     {
-      dirPath: join(D360_DIR, 'dataStreamBundles'),
+      dirPath: join(D360_DIR, 'dataStreams'),
       children: [
-        ...component('DataStreamBundle', 'myStream', undefined, [
-          { componentType: 'DataLakeObject', name: 'myDlo__dll' },
-        ]),
+        ...component('DataStream', 'myStream', undefined, [{ componentType: 'DataLakeObject', name: 'myDlo__dll' }]),
         // The server names the DLO with the dataspace the bundle uses it in, though the DLO is stored bare.
-        ...component('DataStreamBundle', 'pinnedStream', undefined, [
+        ...component('DataStream', 'pinnedStream', undefined, [
           { componentType: 'DataLakeObject', name: 'myDlo__dll', dataspaceName: 'default' },
         ]),
       ],
@@ -284,7 +282,7 @@ describe('expandD360ComponentSet', () => {
   });
 
   const expandBundle = (name: string): ComponentSet => {
-    const type = registry.getTypeByName('DataStreamBundle');
+    const type = registry.getTypeByName('DataStream');
     const requested = new ComponentSet([{ type, fullName: `default.${name}` }], registry);
     requested.addWithoutManifestEntry(full.getSourceComponents({ type, fullName: name }).first()!);
     return expandD360ComponentSet(requested, registry);
@@ -294,7 +292,7 @@ describe('expandD360ComponentSet', () => {
     expect(members(expandBundle('myStream'))).to.deep.equal([
       'DataLakeObject:myDlo__dll',
       'DataModelObject:default.myDmo__dlm',
-      'DataStreamBundle:myStream',
+      'DataStream:myStream',
       'DataspaceMember:default.myDlo__dll',
     ]);
   });
@@ -303,7 +301,7 @@ describe('expandD360ComponentSet', () => {
     expect(members(expandBundle('pinnedStream'))).to.deep.equal([
       'DataLakeObject:myDlo__dll',
       'DataModelObject:default.myDmo__dlm',
-      'DataStreamBundle:pinnedStream',
+      'DataStream:pinnedStream',
       'DataspaceMember:default.myDlo__dll',
     ]);
   });

@@ -58,7 +58,7 @@
     "dataLakeObjects": "datalakeobject",
     "dataspaceMembers": "dataspacemember",
     "secondaryIndexes": "secondaryindex",
-    "dataStreamBundles": "datastreambundle",
+    "dataStreams": "datastream",
     "dataConnections": "dataconnection",
     "dataTransforms": "datatransform",
     "activationTargets": "activationtarget",
@@ -5530,11 +5530,11 @@
         "transformer": "d360"
       }
     },
-    "datastreambundle": {
-      "id": "datastreambundle",
-      "name": "DataStreamBundle",
+    "datastream": {
+      "id": "datastream",
+      "name": "DataStream",
       "suffix": "json",
-      "directoryName": "dataStreamBundles",
+      "directoryName": "dataStreams",
       "inFolder": false,
       "strictDirectoryName": true,
       "strategies": {

@@ -15,7 +15,6 @@
  */
 import { expect } from 'chai';
 import { getAtRoot, splitOnFirstDot } from '../../src/utils/metadataName';
-import { dottedRegistry } from '../mock/dottedTypeRegistry';
 
 describe('metadataName', () => {
   describe('splitOnFirstDot', () => {
@@ -46,14 +45,6 @@ describe('metadataName', () => {
 
     it('does not walk a dotted root name as a nested path', () => {
       expect(getAtRoot({ A: { B: { c: 2 } } }, 'A.B')).to.equal(undefined);
-    });
-  });
-
-  describe('test-only dotted registry', () => {
-    it('resolves the dotted type name', () => {
-      expect(dottedRegistry.getTypeByName('CustomObject.PilotAIGeneratedDescriptionEnrichment').id).to.equal(
-        'customobject.pilotaigenerateddescriptionenrichment'
-      );
     });
   });
 });

@@ -14,9 +14,10 @@
  * limitations under the License.
  */
 import { expect } from 'chai';
-import { ComponentSet, DestructiveChangesType, VirtualTreeContainer } from '../../src';
+import { ComponentSet, DestructiveChangesType, RegistryAccess, VirtualTreeContainer } from '../../src';
 import { entryToTypeAndName } from '../../src/collections/componentSetBuilder';
-import { dottedRegistry } from '../mock/dottedTypeRegistry';
+
+const dottedRegistry = new RegistryAccess();
 
 const DOTTED_TYPE = 'CustomObject.PilotAIGeneratedDescriptionEnrichment';
 

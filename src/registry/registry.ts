@@ -15,7 +15,6 @@
  */
 import * as registryData from './metadataRegistry.json';
 import { MetadataRegistry } from './types';
-import { withEnrichmentTypes } from './enrichments';
 
 /**
  * The default metadata registry.
@@ -23,4 +22,4 @@ import { withEnrichmentTypes } from './enrichments';
  * The static import of json file should never be changed,
  * other read methods might make esbuild fail to bundle the json file
  */
-export const registry: Readonly<MetadataRegistry> = withEnrichmentTypes(registryData as MetadataRegistry);
+export const registry = registryData as Readonly<MetadataRegistry>;

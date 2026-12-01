@@ -16,7 +16,9 @@
 import { normalize, sep } from 'node:path';
 import { Logger, Messages, SfProject, SfProjectJson, Lifecycle, SfError } from '@salesforce/core';
 import { MetadataRegistry } from './types';
-import { registry as registryData } from './registry';
+// The static import of json file should never be changed,
+// other read methods might make esbuild fail to bundle the json file
+import * as registryData from './metadataRegistry.json';
 import { presetMap } from './presets/presetMap';
 
 Messages.importMessagesDirectory(__dirname);
@@ -47,7 +49,7 @@ export const getEffectiveRegistry = (input?: RegistryLoadInput): Readonly<Metada
   }
   return removeEmptyStrings(
     firstLevelMerge(
-      registryData,
+      registryData as MetadataRegistry,
       mergeVariants(
         input?.presets?.length ?? input?.registryCustomizations ? input : getProjectVariants(input?.projectDir)
       )

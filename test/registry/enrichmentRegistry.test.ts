@@ -18,8 +18,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect } from 'chai';
 import { ComponentSet, RegistryAccess, registry } from '../../src';
-import { generateEnrichmentTypes, withEnrichmentTypes } from '../../src/registry/enrichments';
-import { getEffectiveRegistry } from '../../src/registry/variants';
 
 const FIRST_TYPE = 'CustomObject.PilotAIGeneratedDescriptionEnrichment';
 
@@ -36,12 +34,6 @@ describe('enrichment registry entries', () => {
         inFolder: false,
         enrichment: { targetType: 'CustomObject', targetDirectory: 'objects', directory: 'aiGeneratedDescriptions' },
       });
-    });
-
-    it('is also present in the effective registry used by RegistryAccess', () => {
-      expect(getEffectiveRegistry({ registryCustomizations: undefined, presets: [] }).types).to.have.property(
-        'customobject.pilotaigenerateddescriptionenrichment'
-      );
     });
 
     it('does not map the shared suffix to a type', () => {
@@ -69,45 +61,6 @@ describe('enrichment registry entries', () => {
   describe('RegistryAccess.getEnrichmentTypes', () => {
     it('lists the types that have the enrichment property', () => {
       expect(registryAccess.getEnrichmentTypes().map((t) => t.name)).to.deep.equal([FIRST_TYPE]);
-    });
-  });
-
-  describe('generateEnrichmentTypes', () => {
-    const types = [
-      { name: 'First', suffix: 'one', dir: 'firsts' },
-      { name: 'Second', suffix: 'two', dir: 'seconds', targets: ['Flow'] },
-    ];
-    const targets = [
-      { type: 'CustomObject', dir: 'objects' },
-      { type: 'Flow', dir: 'flows' },
-    ];
-
-    it('creates one entry per enrichment type and target pair, for types without a targets list', () => {
-      const generated = generateEnrichmentTypes(types.slice(0, 1), targets);
-      expect(generated.map((t) => t.name)).to.deep.equal(['CustomObject.First', 'Flow.First']);
-      expect(generated[1]).to.deep.equal({
-        id: 'flow.first',
-        name: 'Flow.First',
-        suffix: 'one',
-        directoryName: 'flows/enrichments/firsts',
-        inFolder: false,
-        enrichment: { targetType: 'Flow', targetDirectory: 'flows', directory: 'firsts' },
-      });
-    });
-
-    it('adds the generated types to a registry without mapping their suffixes', () => {
-      const base = { types: {}, suffixes: {}, childTypes: {}, strictDirectoryNames: {} };
-      const result = withEnrichmentTypes(base, types.slice(0, 1), targets);
-      expect(Object.keys(result.types)).to.deep.equal(['customobject.first', 'flow.first']);
-      expect(result.suffixes).to.deep.equal({});
-    });
-
-    it('limits a type with a targets list to the targets in the list', () => {
-      expect(generateEnrichmentTypes(types, targets).map((t) => t.name)).to.deep.equal([
-        'CustomObject.First',
-        'Flow.First',
-        'Flow.Second',
-      ]);
     });
   });
 

@@ -137,7 +137,7 @@ export type MetadataType = {
 
   /**
    * Marks an enrichment (meta-metadata) type, which is a top-level type attached to a target type's component.
-   * Set only on entries generated from the tables in `enrichments.ts`.
+   * Set only on enrichment types, whose names are `<targetType>.<enrichmentType>`.
    *
    * __Example:__ `CustomObject.PilotAIGeneratedDescriptionEnrichment`, with the API directory
    * `objects/enrichments/aiGeneratedDescriptions`.

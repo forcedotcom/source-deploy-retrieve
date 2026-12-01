@@ -86,6 +86,49 @@ describe('D360SourceAdapter', () => {
     });
   });
 
+  describe('each Data Cloud type', () => {
+    const types: Array<[type: string, directoryName: string, inManifest: boolean]> = [
+      ['CalculatedInsight', 'calculatedInsights', true],
+      ['DataModelObject', 'dataModelObjects', true],
+      ['DataLakeObject', 'dataLakeObjects', true],
+      ['DataStream', 'dataStreams', true],
+      ['DataConnection', 'dataConnections', true],
+      ['DataTransform', 'dataTransforms', true],
+      ['ActivationTarget', 'activationTargets', true],
+      ['DataAction', 'dataActions', true],
+      ['DataActionTarget', 'dataActionTargets', true],
+      ['DataGraph', 'dataGraphs', true],
+      ['IdentityResolution', 'identityResolutions', true],
+      ['MarketSegment', 'marketSegments', true],
+      ['MarketSegmentActivation', 'marketSegmentActivations', true],
+      ['DataspaceMember', 'dataspaceMembers', false],
+      ['DataModelObjectMapping', 'dataModelObjectMappings', false],
+      ['SecondaryIndex', 'secondaryIndexes', false],
+      ['DataModelObjectRelationship', 'dataModelObjectRelationships', false],
+    ];
+
+    const resolveAs = (dirPath: string): string[] => {
+      const tree = new VirtualTreeContainer([{ dirPath, children: files('myComponent') }]);
+      return ComponentSet.fromSource({ fsPaths: [dirPath], tree, registry })
+        .getSourceComponents()
+        .toArray()
+        .map((c) => `${c.type.name}:${c.fullName}`);
+    };
+
+    for (const [type, directoryName, inManifest] of types) {
+      it(`should resolve a ${type} in a dataspace and outside one`, () => {
+        expect(resolveAs(join('force-app', 'd360', 'dataspace', 'default', directoryName))).to.deep.equal([
+          `${type}:default.myComponent`,
+        ]);
+        expect(resolveAs(join('force-app', 'd360', directoryName))).to.deep.equal([`${type}:myComponent`]);
+      });
+
+      it(`should ${inManifest ? 'list' : 'not list'} a ${type} in the manifest`, () => {
+        expect(Boolean(registry.getTypeByName(type).excludeFromManifest)).to.equal(!inManifest);
+      });
+    }
+  });
+
   describe('DataModelObjectRelationship', () => {
     it('should resolve a relationship in a dataspace as its own type', () => {
       const dirPath = join('force-app', 'd360', 'dataspace', 'default', 'dataModelObjectRelationships');

@@ -51,7 +51,7 @@ import {
 } from './types';
 import { LazyCollection } from './lazyCollection';
 import { DecodeableMap } from './decodeableMap';
-import { expandD360ComponentSet } from './d360Dependencies';
+import { expandD360ComponentSet, getD360ComponentsToDelete } from './d360Dependencies';
 
 Messages.importMessagesDirectory(__dirname);
 const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sdr');
@@ -395,6 +395,15 @@ export class ComponentSet extends LazyCollection<MetadataComponent> {
    * @returns Metadata API deploy operation
    */
   public async deploy(options: DeploySetOptions): Promise<MetadataApiDeploy> {
+    // D360 components can't be deleted, so a deploy that would delete one is refused before it is sent.
+    const d360Deletes = getD360ComponentsToDelete(this);
+    if (d360Deletes.length) {
+      throw new SfError(
+        messages.getMessage('error_d360_delete_unsupported', [d360Deletes.join(', ')]),
+        'D360DeleteError'
+      );
+    }
+
     const toDeploy = Array.from(this.getSourceComponents());
 
     if (toDeploy.length === 0) {

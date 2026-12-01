@@ -314,6 +314,16 @@ const warnMissingPeers = (set: ComponentSet, missing: Map<string, string>): void
   }
 };
 
+/**
+ * The D360 components a set marks for delete, as `<type>:<fullName>`. D360 components can't be
+ * deleted through the Metadata API, so a deploy that would delete any of them is refused before it is sent.
+ */
+export const getD360ComponentsToDelete = (set: ComponentSet): string[] =>
+  [set.destructiveChangesPre, set.destructiveChangesPost]
+    .flatMap((byKey) => [...byKey.values()].flatMap((byPath) => [...byPath.values()]))
+    .filter(isD360)
+    .map((component) => `${component.type.name}:${component.fullName}`);
+
 /** A component of the closure, and whether it was requested and needs a manifest entry of its own. */
 type Member = { component: SourceComponent; inManifest: boolean; requested: boolean };
 

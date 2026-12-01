@@ -530,8 +530,65 @@ describe('ComponentSet.deploy with Data Cloud components', () => {
     },
   ]);
 
-  beforeEach(() => sandbox.stub(MetadataApiDeploy.prototype, 'start').resolves());
+  let start: SinonStub;
+  beforeEach(() => {
+    start = sandbox.stub(MetadataApiDeploy.prototype, 'start').resolves();
+  });
   afterEach(() => sandbox.restore());
+
+  describe('a delete', () => {
+    const dataLakeObjects = (): SourceComponent[] =>
+      ComponentSet.fromSource({ fsPaths: [join(D360_DIR, 'dataLakeObjects')], tree, registry })
+        .getSourceComponents()
+        .toArray();
+
+    for (const deletionType of [DestructiveChangesType.PRE, DestructiveChangesType.POST]) {
+      it(`should refuse a deploy that deletes a D360 component before it (${deletionType})`, async () => {
+        const set = new ComponentSet([], registry);
+        for (const dlo of dataLakeObjects()) {
+          set.add(dlo, deletionType);
+        }
+
+        try {
+          await set.deploy({ usernameOrConnection: 'test@example.com' });
+          expect.fail('the deploy should have been refused');
+        } catch (error) {
+          expect(error).to.have.property('name', 'D360DeleteError');
+          expect((error as Error).message).to.equal(
+            "D360 components can't be deleted: DataLakeObject:myDlo__dll. Leave them out of the delete and try again."
+          );
+        }
+        expect(start.called).to.equal(false);
+      });
+    }
+
+    it('should refuse a deploy that also deploys other components', async () => {
+      const set = new ComponentSet([], registry);
+      const [dlo] = dataLakeObjects();
+      set.add(new SourceComponent({ name: 'MyClass', type: registry.getTypeByName('ApexClass') }));
+      set.add(dlo, DestructiveChangesType.POST);
+
+      try {
+        await set.deploy({ usernameOrConnection: 'test@example.com' });
+        expect.fail('the deploy should have been refused');
+      } catch (error) {
+        expect(error).to.have.property('name', 'D360DeleteError');
+      }
+      expect(start.called).to.equal(false);
+    });
+
+    it('should still deploy a delete of other components', async () => {
+      const set = new ComponentSet([], registry);
+      set.add(
+        new SourceComponent({ name: 'MyClass', type: registry.getTypeByName('ApexClass') }),
+        DestructiveChangesType.POST
+      );
+
+      await set.deploy({ usernameOrConnection: 'test@example.com' });
+
+      expect(start.calledOnce).to.equal(true);
+    });
+  });
 
   it('should deploy the components that deploy together with the requested ones', async () => {
     const set = ComponentSet.fromSource({ fsPaths: [join(D360_DIR, 'dataLakeObjects')], tree, registry });

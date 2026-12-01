@@ -193,7 +193,7 @@ describe('will run preset tests', () => {
         describe('suffixes must be unique on non-strict types', () => {
           const suffixMap = new Map<string, MetadataType[]>();
           Object.values(registry.types).map((type) => {
-            if (type.suffix && !type.enrichment) {
+            if (type.suffix) {
               // some bundle types have no suffix
               const found = suffixMap.get(type.suffix);
               suffixMap.set(type.suffix, found ? [...found, type] : [type]);

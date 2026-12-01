@@ -163,7 +163,11 @@ describe('will run preset tests', () => {
           Object.values(registry.types)
             .filter(
               (type) =>
-                type.suffix && !type.aliasFor && !type.strictDirectoryName && !knownExceptions.includes(type.name)
+                type.suffix &&
+                !type.aliasFor &&
+                !type.strictDirectoryName &&
+                !type.enrichment && // enrichment types share a suffix, so the resolver picks them by target directory
+                !knownExceptions.includes(type.name)
             )
             .map((type) => {
               assert(type.suffix);
@@ -189,7 +193,7 @@ describe('will run preset tests', () => {
         describe('suffixes must be unique on non-strict types', () => {
           const suffixMap = new Map<string, MetadataType[]>();
           Object.values(registry.types).map((type) => {
-            if (type.suffix) {
+            if (type.suffix && !type.enrichment) {
               // some bundle types have no suffix
               const found = suffixMap.get(type.suffix);
               suffixMap.set(type.suffix, found ? [...found, type] : [type]);

@@ -136,6 +136,22 @@ export type MetadataType = {
   supportsPartialDelete?: boolean;
 
   /**
+   * Marks an enrichment (meta-metadata) type, which is a top-level type attached to a target type's component.
+   * Set only on entries generated from the tables in `enrichments.ts`.
+   *
+   * __Example:__ `CustomObject.PilotAIGeneratedDescriptionEnrichment`, with the API directory
+   * `objects/enrichments/aiGeneratedDescriptions`.
+   */
+  enrichment?: {
+    /** Registered name of the type the enrichment is attached to, e.g. `CustomObject` */
+    targetType: string;
+    /** API directory of the target type, e.g. `objects` */
+    targetDirectory: string;
+    /** Last segment of the enrichment's API directory, e.g. `aiGeneratedDescriptions` */
+    directory: string;
+  };
+
+  /**
    * Whenever this type is requested, return the aliasFor type instead
    */
   aliasFor?: string;

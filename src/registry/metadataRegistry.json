@@ -58,6 +58,7 @@
     "dataLakeObjects": "datalakeobject",
     "dataspaceMembers": "dataspacemember",
     "secondaryIndexes": "secondaryindex",
+    "dataModelObjectRelationships": "datamodelobjectrelationship",
     "dataStreams": "datastream",
     "dataConnections": "dataconnection",
     "dataTransforms": "datatransform",
@@ -5522,6 +5523,19 @@
       "name": "SecondaryIndex",
       "suffix": "json",
       "directoryName": "secondaryIndexes",
+      "inFolder": false,
+      "excludeFromManifest": true,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "datamodelobjectrelationship": {
+      "id": "datamodelobjectrelationship",
+      "name": "DataModelObjectRelationship",
+      "suffix": "json",
+      "directoryName": "dataModelObjectRelationships",
       "inFolder": false,
       "excludeFromManifest": true,
       "strictDirectoryName": true,

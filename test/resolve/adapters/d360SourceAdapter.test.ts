@@ -54,6 +54,39 @@ describe('D360SourceAdapter', () => {
       /must be stored under a d360 folder/
     );
   });
+
+  describe('DataModelObjectRelationship', () => {
+    it('should resolve a relationship in a dataspace as its own type', () => {
+      const dirPath = join('force-app', 'd360', 'dataspace', 'default', 'dataModelObjectRelationships');
+      const tree = new VirtualTreeContainer([{ dirPath, children: files('Order_Customer') }]);
+      expect(
+        ComponentSet.fromSource({ fsPaths: [dirPath], tree, registry })
+          .getSourceComponents()
+          .toArray()
+          .map((c) => `${c.type.name}:${c.fullName}`)
+      ).to.deep.equal(['DataModelObjectRelationship:default.Order_Customer']);
+    });
+
+    it('should leave the standard FieldSrcTrgtRelationship type as it is', () => {
+      const dirPath = join('force-app', 'main', 'default', 'fieldSrcTrgtRelationships');
+      const tree = new VirtualTreeContainer([
+        {
+          dirPath,
+          children: [{ name: 'Order_Customer.fieldSrcTrgtRelationship-meta.xml', data: Buffer.from('<x/>') }],
+        },
+      ]);
+      expect(
+        ComponentSet.fromSource({ fsPaths: [dirPath], tree, registry })
+          .getSourceComponents()
+          .toArray()
+          .map((c) => `${c.type.name}:${c.fullName}`)
+      ).to.deep.equal(['FieldSrcTrgtRelationship:Order_Customer']);
+    });
+
+    it('should keep the relationship out of the manifest', () => {
+      expect(registry.getTypeByName('DataModelObjectRelationship').excludeFromManifest).to.equal(true);
+    });
+  });
 });
 
 describe('getD360RelativePath', () => {

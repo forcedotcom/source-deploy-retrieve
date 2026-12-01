@@ -15,6 +15,8 @@
  */
 import { join } from 'node:path';
 import { expect } from 'chai';
+import { createSandbox, SinonStub } from 'sinon';
+import { Lifecycle } from '@salesforce/core/lifecycle';
 import { ComponentSet, RegistryAccess, VirtualTreeContainer } from '../../../src';
 import {
   getD360ContentPath,
@@ -49,10 +51,39 @@ describe('D360SourceAdapter', () => {
     ]);
   });
 
-  it('should reject a component that is not under a d360 folder', () => {
-    expect(() => resolve(join('force-app', 'main', 'default', 'dataLakeObjects'))).to.throw(
-      /must be stored under a d360 folder/
-    );
+  describe('outside a d360 folder', () => {
+    const sandbox = createSandbox();
+    let emitWarning: SinonStub;
+
+    beforeEach(() => {
+      emitWarning = sandbox.stub(Lifecycle.prototype, 'emitWarning').resolves();
+    });
+
+    afterEach(() => {
+      sandbox.restore();
+    });
+
+    it('should skip the component with a warning', () => {
+      expect(resolve(join('force-app', 'main', 'default', 'dataLakeObjects'))).to.deep.equal([]);
+      expect(emitWarning.calledOnce).to.equal(true);
+      expect(emitWarning.firstCall.args[0]).to.match(/was skipped\. A DataLakeObject is only read from a d360 folder/);
+    });
+
+    it('should still resolve the rest of the project', () => {
+      const dataLakeObjects = join('force-app', 'd360', 'dataLakeObjects');
+      const tree = VirtualTreeContainer.fromFilePaths([
+        join('force-app', 'test', 'fixtures', 'dataConnections', 'sample.json'),
+        join(dataLakeObjects, 'myDlo__dll.json'),
+        join(dataLakeObjects, 'myDlo__dll.meta.json'),
+      ]);
+      expect(
+        ComponentSet.fromSource({ fsPaths: ['force-app'], tree, registry })
+          .getSourceComponents()
+          .toArray()
+          .map((c) => `${c.type.name}:${c.fullName}`)
+      ).to.deep.equal(['DataLakeObject:myDlo__dll']);
+      expect(emitWarning.calledOnce).to.equal(true);
+    });
   });
 
   describe('DataModelObjectRelationship', () => {

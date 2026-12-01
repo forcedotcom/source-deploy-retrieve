@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 import { join, sep } from 'node:path';
+import { Lifecycle } from '@salesforce/core/lifecycle';
 import { Messages } from '@salesforce/core/messages';
 import { SfError } from '@salesforce/core/sfError';
 import { baseName } from '../../utils/path';
@@ -171,14 +172,16 @@ export class D360SourceAdapter extends MixedContentSourceAdapter {
         'ExpectedSourceFilesError'
       );
     }
-    // The package path of a Data Cloud component is its path from the `d360` folder down. Without that
-    // folder the component has no package path, so it is rejected instead of being sent or written wrongly.
+    // The package path of a Data Cloud component is its path from the `d360` folder down. A file outside
+    // that folder, such as a test fixture in a folder that shares the type's name, has no package path.
+    // It is skipped with a warning, so it is never sent or written wrongly and the rest of the project
+    // still resolves.
     const { directoryName, name: typeName } = this.type;
     if (!getD360RelativePath(contentPath, directoryName)) {
-      throw new SfError(
-        messages.getMessage('error_d360_outside_root', [contentPath, typeName, directoryName, directoryName]),
-        'ExpectedSourceFilesError'
+      void Lifecycle.getInstance().emitWarning(
+        messages.getMessage('warning_d360_outside_root', [contentPath, typeName, directoryName, directoryName])
       );
+      return undefined;
     }
 
     const name = this.calculateD360Name(contentPath);

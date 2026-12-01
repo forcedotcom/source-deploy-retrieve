@@ -61,6 +61,13 @@ describe('mergeSidecars', () => {
     expect(parse(mergeSidecars(existing, incoming)).dependsOn).to.deep.equal({ derived: [] });
   });
 
+  it('drops the peers of a requested dataspace that has none left', () => {
+    const existing = sidecar([member('default'), member('sales'), index('ByRegion', 'sales')]);
+    const incoming = sidecar([]);
+
+    expect(parse(mergeSidecars(existing, incoming, ['sales'])).deploysWith).to.deep.equal([member('default')]);
+  });
+
   it('falls back to the new sidecar when the existing one is not valid JSON', () => {
     const incoming = sidecar([member('default')]);
 
@@ -182,6 +189,80 @@ describe('D360MetadataTransformer', () => {
 
       expect(await readFile(join(localDir(), 'Orders__dll.json'), 'utf8')).to.equal('{"changed":true}');
       expect(existsSync(join(defaultDirectory, 'force-app', 'main'))).to.equal(false);
+    });
+  });
+
+  describe('a retrieve whose package.xml lists what it asked for', () => {
+    const manifest = (members: string[]) =>
+      `<?xml version="1.0" encoding="UTF-8"?><Package xmlns="http://soap.sforce.com/2006/04/metadata"><types>${members
+        .map((name) => `<members>${name}</members>`)
+        .join('')}<name>DataLakeObject</name></types><version>68.0</version></Package>`;
+
+    // Laid out like the zip the org returns: the manifest sits next to the d360 folder.
+    const retrievedDlo = (members: string[], retrievedSidecar: string): SourceComponent => {
+      const tree = new VirtualTreeContainer([
+        {
+          dirPath: 'unpackaged',
+          children: ['d360', { name: 'package.xml', data: Buffer.from(manifest(members)) }],
+        },
+        { dirPath: join('unpackaged', 'd360'), children: ['dataLakeObjects'] },
+        {
+          dirPath: join('unpackaged', 'd360', 'dataLakeObjects'),
+          children: [
+            { name: 'Orders__dll.json', data: Buffer.from('{}') },
+            { name: 'Orders__dll.meta.json', data: Buffer.from(retrievedSidecar) },
+          ],
+        },
+      ]);
+      tree.stream = (fsPath: string) => Readable.from(tree.readFileSync(fsPath));
+      return ComponentSet.fromSource({ fsPaths: ['unpackaged'], registry, tree })
+        .getSourceComponents()
+        .first()!;
+    };
+
+    const written = async (members: string[], retrievedSidecar: string): Promise<string> => {
+      const transformer = new D360MetadataTransformer(registry);
+      transformer.defaultDirectory = defaultDirectory;
+      const infos = await transformer.toSourceFormat({ component: retrievedDlo(members, retrievedSidecar) });
+      const info = infos.find((i) => i.output === sidecarPath)!;
+      const chunks: Buffer[] = [];
+      for await (const chunk of info.source as Readable) {
+        chunks.push(Buffer.from(chunk as string | Buffer));
+      }
+      return Buffer.concat(chunks).toString('utf8');
+    };
+
+    beforeEach(async () => {
+      await mkdir(dirname(join(defaultDirectory, sidecarPath)), { recursive: true });
+      await writeFile(join(defaultDirectory, sidecarPath), sidecar([member('default'), member('sales')]));
+    });
+
+    it('drops the old peers of a requested dataspace that returned none', async () => {
+      expect(parse(await written(['sales.Orders__dll'], sidecar([]))).deploysWith).to.deep.equal([member('default')]);
+    });
+
+    it('keeps the peers of a dataspace that was not requested', async () => {
+      const retrievedSidecar = sidecar([member('default')]);
+
+      expect(parse(await written(['default.Orders__dll'], retrievedSidecar)).deploysWith).to.deep.equal([
+        member('sales'),
+        member('default'),
+      ]);
+    });
+
+    it('writes the retrieved sidecar as is when the bare name was requested', async () => {
+      const retrievedSidecar = sidecar([]);
+
+      expect(await written(['Orders__dll'], retrievedSidecar)).to.equal(retrievedSidecar);
+    });
+
+    it('merges by peers only when the component was not requested itself', async () => {
+      const retrievedSidecar = sidecar([member('default')]);
+
+      expect(parse(await written(['default.Other__dll'], retrievedSidecar)).deploysWith).to.deep.equal([
+        member('sales'),
+        member('default'),
+      ]);
     });
   });
 

@@ -14,13 +14,23 @@
  * limitations under the License.
  */
 import { readFile } from 'node:fs/promises';
-import { isAbsolute, join } from 'node:path';
+import { dirname, isAbsolute, join } from 'node:path';
 import { Readable } from 'node:stream';
+import { Logger } from '@salesforce/core/logger';
 import { Messages } from '@salesforce/core/messages';
 import { SfError } from '@salesforce/core/sfError';
 import { DEFAULT_PACKAGE_ROOT_SFDX } from '../../common/constants';
 import { SourcePath } from '../../common/types';
-import { getD360RelativePath, METADATA_SIDECAR_SUFFIX } from '../../resolve/adapters/d360SourceAdapter';
+import {
+  getD360Location,
+  getD360RelativePath,
+  METADATA_SIDECAR_SUFFIX,
+  parseDataspaceQualifiedName,
+} from '../../resolve/adapters/d360SourceAdapter';
+import { ManifestResolver } from '../../resolve/manifestResolver';
+import { MetadataComponent } from '../../resolve/types';
+import { TreeContainer } from '../../resolve/treeContainers';
+import { RegistryAccess } from '../../registry/registryAccess';
 import { getReplacementStreamForReadable } from '../replacements';
 import { WriteInfo } from '../types';
 import { SourceComponent } from '../../resolve/sourceComponent';
@@ -68,6 +78,7 @@ export class D360MetadataTransformer extends BaseMetadataTransformer {
   }): Promise<WriteInfo[]> {
     const infos = getWriteInfos(component, 'source', mergeWith);
     const { defaultDirectory } = this;
+    const scope = await getRequestedScope(component, this.registry);
     const sidecars = new Map(
       getSidecars(component).map((sidecar) => [getSourceDestination(sidecar, component, mergeWith), sidecar])
     );
@@ -81,7 +92,7 @@ export class D360MetadataTransformer extends BaseMetadataTransformer {
           ? join(defaultDirectory, info.output)
           : undefined;
         return sidecar && localPath
-          ? mergeWithLocalSidecar((await component.tree.readFile(sidecar)).toString('utf8'), info, localPath)
+          ? mergeWithLocalSidecar((await component.tree.readFile(sidecar)).toString('utf8'), info, localPath, scope)
           : info;
       })
     );
@@ -126,18 +137,87 @@ const getSourceDestination = (
     : mergeWith.content;
 };
 
+/** The `package.xml` an org returns next to the retrieved files. It lists what the retrieve asked for. */
+const RETRIEVE_MANIFEST = 'package.xml';
+
+/** What a retrieve asked for of one component. */
+type RequestedScope = {
+  /** Asked for by its bare name, so the retrieved sidecar holds every peer the component has. */
+  bareName: boolean;
+  /** Asked for as `<dataspace>.<name>`, so the retrieved sidecar holds every peer in these dataspaces. */
+  dataspaces: string[];
+};
+
+/** A retrieve's manifest is read once, however many components it returned. */
+const requestedMembersByTree = new WeakMap<TreeContainer, Map<SourcePath, Promise<MetadataComponent[]>>>();
+
+const readRequestedMembers = (
+  tree: TreeContainer,
+  manifestPath: SourcePath,
+  registry: RegistryAccess
+): Promise<MetadataComponent[]> => {
+  const byPath = requestedMembersByTree.get(tree) ?? new Map<SourcePath, Promise<MetadataComponent[]>>();
+  requestedMembersByTree.set(tree, byPath);
+  const cached = byPath.get(manifestPath);
+  if (cached) {
+    return cached;
+  }
+  const members = new ManifestResolver(tree, registry)
+    .resolve(manifestPath)
+    .then(({ components }) => components)
+    .catch((error: Error) => {
+      Logger.childFromRoot('D360MetadataTransformer').debug(
+        `Can't read ${manifestPath}, so D360 sidecars are merged by their peers only: ${error.message}`
+      );
+      return [];
+    });
+  byPath.set(manifestPath, members);
+  return members;
+};
+
+/**
+ * Read from the manifest next to the retrieved `d360` folder. With no manifest, or when the
+ * component wasn't asked for itself (it came back as a peer), nothing is known about the request.
+ */
+const getRequestedScope = async (component: SourceComponent, registry: RegistryAccess): Promise<RequestedScope> => {
+  const root = component.content ? getD360Location(component.content, component.type.directoryName)?.root : undefined;
+  const manifestPath = root ? join(dirname(root), RETRIEVE_MANIFEST) : undefined;
+  if (!manifestPath || !component.tree.exists(manifestPath)) {
+    return { bareName: false, dataspaces: [] };
+  }
+  const names = (await readRequestedMembers(component.tree, manifestPath, registry))
+    .filter((member) => member.type.name === component.type.name)
+    .map((member) => member.fullName);
+  return {
+    bareName: names.includes(component.fullName),
+    dataspaces: names
+      .map(parseDataspaceQualifiedName)
+      .filter((parsed) => parsed?.name === component.fullName)
+      .map((parsed) => parsed!.dataspace),
+  };
+};
+
 /**
  * Merge a retrieved sidecar into the one already in the project, if any. The retrieved sidecar is
- * written unchanged when there is no local one or nothing in it needs keeping.
+ * written unchanged when there is no local one, when the component was asked for by its bare name,
+ * or when nothing in the local one needs keeping.
  */
-const mergeWithLocalSidecar = async (retrieved: string, info: WriteInfo, localPath: string): Promise<WriteInfo> => {
+const mergeWithLocalSidecar = async (
+  retrieved: string,
+  info: WriteInfo,
+  localPath: string,
+  scope: RequestedScope
+): Promise<WriteInfo> => {
+  if (scope.bareName) {
+    return info;
+  }
   let local: string;
   try {
     local = await readFile(localPath, 'utf8');
   } catch {
     return info;
   }
-  const merged = mergeSidecars(local, retrieved);
+  const merged = mergeSidecars(local, retrieved, scope.dataspaces);
   return merged === retrieved ? info : { output: info.output, source: Readable.from(merged) };
 };
 
@@ -149,8 +229,16 @@ type Sidecar = { dataspaceName?: string; deploysWith?: SidecarRef[] };
  * retrieved once per dataspace, and each retrieve only reports the peers of the dataspace it was run
  * for. Rather than letting the latest retrieve overwrite the others, keep the existing peers of every
  * dataspace the new retrieve didn't cover and take the rest from the new sidecar.
+ *
+ * A dataspace is covered when the new sidecar has a peer in it, or when the retrieve asked for it in
+ * `requestedDataspaces`. The second catches a dataspace with no peers left in the org, whose old
+ * peers must go.
  */
-export const mergeSidecars = (existingJson: string, incomingJson: string): string => {
+export const mergeSidecars = (
+  existingJson: string,
+  incomingJson: string,
+  requestedDataspaces: string[] = []
+): string => {
   let existing: Sidecar;
   let incoming: Sidecar;
   try {
@@ -160,7 +248,9 @@ export const mergeSidecars = (existingJson: string, incomingJson: string): strin
     return incomingJson;
   }
   const incomingPeers = incoming.deploysWith ?? [];
-  const covered = new Set([incoming.dataspaceName, ...incomingPeers.map((ref) => ref.dataspaceName)].filter(Boolean));
+  const covered = new Set(
+    [incoming.dataspaceName, ...requestedDataspaces, ...incomingPeers.map((ref) => ref.dataspaceName)].filter(Boolean)
+  );
   const keyOf = (ref: SidecarRef): string => `${ref.componentType ?? ''}|${ref.dataspaceName ?? ''}|${ref.name ?? ''}`;
   const incomingKeys = new Set(incomingPeers.map(keyOf));
   const kept = (existing.deploysWith ?? []).filter(

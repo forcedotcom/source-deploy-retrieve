@@ -85,7 +85,7 @@ describe('expandD360ComponentSet', () => {
       dirPath: join(D360_DIR, 'dataStreams'),
       children: [
         ...component('DataStream', 'myStream', undefined, [{ componentType: 'DataLakeObject', name: 'myDlo__dll' }]),
-        // The server names the DLO with the dataspace the bundle uses it in, though the DLO is stored bare.
+        // The server names the DLO with the dataspace the stream uses it in, though the DLO is stored bare.
         ...component('DataStream', 'pinnedStream', undefined, [
           { componentType: 'DataLakeObject', name: 'myDlo__dll', dataspaceName: 'default' },
         ]),
@@ -281,15 +281,15 @@ describe('expandD360ComponentSet', () => {
     });
   });
 
-  const expandBundle = (name: string): ComponentSet => {
+  const expandStream = (name: string): ComponentSet => {
     const type = registry.getTypeByName('DataStream');
     const requested = new ComponentSet([{ type, fullName: `default.${name}` }], registry);
     requested.addWithoutManifestEntry(full.getSourceComponents({ type, fullName: name }).first()!);
     return expandD360ComponentSet(requested, registry);
   };
 
-  it('should pull the Data Lake Object of a data stream bundle and its closure', () => {
-    expect(members(expandBundle('myStream'))).to.deep.equal([
+  it('should pull the Data Lake Object of a data stream and its closure', () => {
+    expect(members(expandStream('myStream'))).to.deep.equal([
       'DataLakeObject:myDlo__dll',
       'DataModelObject:default.myDmo__dlm',
       'DataStream:myStream',
@@ -297,8 +297,8 @@ describe('expandD360ComponentSet', () => {
     ]);
   });
 
-  it('should pull a Data Lake Object a bundle references with a dataspace, though the DLO is stored bare', () => {
-    expect(members(expandBundle('pinnedStream'))).to.deep.equal([
+  it('should pull a Data Lake Object a data stream references with a dataspace, though the DLO is stored bare', () => {
+    expect(members(expandStream('pinnedStream'))).to.deep.equal([
       'DataLakeObject:myDlo__dll',
       'DataModelObject:default.myDmo__dlm',
       'DataStream:pinnedStream',
@@ -324,7 +324,7 @@ describe('expandD360ComponentSet', () => {
     });
 
     it('should not walk a peer outside every dataspace in other dataspaces', async () => {
-      const expanded = expandBundle('myStream');
+      const expanded = expandStream('myStream');
       const before = await snapshot(expanded);
 
       expect(await snapshot(expandD360ComponentSet(expanded, registry))).to.deep.equal(before);

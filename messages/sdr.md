@@ -244,6 +244,10 @@ If the type is available via Metadata API but not in the registry
 
 %s was skipped. A %s is only read from a d360 folder, as d360/%s/<name>.json or d360/dataspace/<dataspace>/%s/<name>.json
 
+# warning_d360_peer_not_found
+
+%s deploys together with %s, but that component wasn't found in %s, so the deploy doesn't include it. Components that deploy together are only looked up in the same d360 folder.
+
 # error_d360_outside_root
 
 %s: A %s must be stored under a d360 folder, as d360/%s/<name>.json or d360/dataspace/<dataspace>/%s/<name>.json

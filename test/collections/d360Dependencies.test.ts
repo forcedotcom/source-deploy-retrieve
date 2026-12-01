@@ -17,7 +17,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect } from 'chai';
-import { createSandbox } from 'sinon';
+import { createSandbox, SinonStub } from 'sinon';
+import { Lifecycle } from '@salesforce/core/lifecycle';
 import {
   ComponentSet,
   ComponentSetBuilder,
@@ -308,6 +309,50 @@ describe('expandD360ComponentSet', () => {
 
   it('should not pull a file whose sidecar is for another component', () => {
     expect(members(expand('DataLakeObject:strayDlo__dll'))).to.deep.equal(['DataLakeObject:strayDlo__dll']);
+  });
+
+  describe('a peer it does not find', () => {
+    const sandbox = createSandbox();
+    let emitWarning: SinonStub;
+
+    beforeEach(() => {
+      emitWarning = sandbox.stub(Lifecycle.prototype, 'emitWarning').resolves();
+    });
+
+    afterEach(() => {
+      sandbox.restore();
+    });
+
+    it('should warn that the deploy does not include it', () => {
+      expand('DataLakeObject:strayDlo__dll');
+
+      expect(emitWarning.calledOnce).to.equal(true);
+      expect(emitWarning.firstCall.args[0]).to.equal(
+        `DataLakeObject:strayDlo__dll deploys together with DataModelObject:default.strayDmo__dlm, but that component wasn't found in ${D360_DIR}, so the deploy doesn't include it. Components that deploy together are only looked up in the same d360 folder.`
+      );
+    });
+
+    it('should warn once when the same set is expanded again', () => {
+      expandD360ComponentSet(expand('DataLakeObject:strayDlo__dll'), registry);
+
+      expect(emitWarning.calledOnce).to.equal(true);
+    });
+
+    it('should not warn when every peer is found', () => {
+      expand('DataLakeObject:myDlo__dll');
+
+      expect(emitWarning.called).to.equal(false);
+    });
+
+    it('should not warn about a peer named for a dataspace that was not requested', () => {
+      const type = registry.getTypeByName('DataLakeObject');
+      const requested = new ComponentSet([], registry);
+      requested.add({ type, fullName: 'default.sharedDlo__dll' });
+      requested.addWithoutManifestEntry(full.getSourceComponents({ type, fullName: 'sharedDlo__dll' }).first()!);
+      expandD360ComponentSet(requested, registry);
+
+      expect(emitWarning.called).to.equal(false);
+    });
   });
 
   describe('a set it already expanded', () => {

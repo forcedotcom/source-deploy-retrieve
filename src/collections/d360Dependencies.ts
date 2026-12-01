@@ -14,7 +14,9 @@
  * limitations under the License.
  */
 import { Readable } from 'node:stream';
+import { Lifecycle } from '@salesforce/core/lifecycle';
 import { Logger } from '@salesforce/core/logger';
+import { Messages } from '@salesforce/core/messages';
 import { RegistryAccess } from '../registry/registryAccess';
 import { MetadataType } from '../registry/types';
 import { MetadataResolver } from '../resolve/metadataResolver';
@@ -30,6 +32,9 @@ import {
   parseDataspaceQualifiedName,
 } from '../resolve/adapters/d360SourceAdapter';
 import { ComponentSet } from './componentSet';
+
+Messages.importMessagesDirectory(__dirname);
+const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sdr');
 
 /**
  * Every Data Cloud component is stored as a PAIR of files: a payload `<name>.json` carrying the
@@ -223,10 +228,13 @@ const getDataspace = (component: SourceComponent): string | undefined =>
  *
  * A candidate is a peer when its sidecar names the same type and component as the entry, so a file
  * without a matching sidecar is never pulled in.
+ *
+ * Returns undefined when the entry doesn't apply to the dataspace being walked, and the peers found
+ * otherwise, which is empty when the entry names nothing in the `d360` folder.
  */
 const createPeerFinder = (
   registry: RegistryAccess
-): ((from: SourceComponent, ref: ComponentRef, dataspace: string | undefined) => SourceComponent[]) => {
+): ((from: SourceComponent, ref: ComponentRef, dataspace: string | undefined) => SourceComponent[] | undefined) => {
   const types = new Map<string, MetadataType | undefined>();
   const getType = (name: string): MetadataType | undefined => {
     if (!types.has(name)) {
@@ -255,9 +263,12 @@ const createPeerFinder = (
   // dataspace to walk, all of them do.
   return (from, ref, dataspace) => {
     const { componentType, name, dataspaceName } = ref;
+    if (dataspace && dataspaceName && dataspaceName !== dataspace) {
+      return undefined;
+    }
     const type = componentType ? getType(componentType) : undefined;
     const location = from.content ? getD360Location(from.content, from.type.directoryName) : undefined;
-    if (!type || !name || !location || (dataspace && dataspaceName && dataspaceName !== dataspace)) {
+    if (!type || !name || !location) {
       return [];
     }
     const dataspaces = dataspaceName ?? dataspace;
@@ -268,6 +279,39 @@ const createPeerFinder = (
         return sidecar?.componentType === componentType && sidecar?.componentName === name;
       });
   };
+};
+
+/**
+ * A `deploysWith` entry that names nothing next to the component, keyed so each is reported once, with
+ * its warning. Peers are only looked up in the component's own `d360` folder, so one in another package
+ * directory isn't found either.
+ */
+const missingPeer = (component: SourceComponent, ref: ComponentRef): [string, string] => {
+  const location = component.content ? getD360Location(component.content, component.type.directoryName) : undefined;
+  const peer = `${ref.componentType ?? ''}:${[ref.dataspaceName, ref.name].filter(Boolean).join('.')}`;
+  const requester = `${component.type.name}:${component.fullName}`;
+  return [
+    `${requester}|${peer}`,
+    messages.getMessage('warning_d360_peer_not_found', [
+      requester,
+      peer,
+      location?.root ?? component.content ?? component.fullName,
+    ]),
+  ];
+};
+
+/** The missing peers already reported for a set, since a deploy can expand the same set more than once. */
+const reported = new WeakMap<ComponentSet, Set<string>>();
+
+const warnMissingPeers = (set: ComponentSet, missing: Map<string, string>): void => {
+  const done = reported.get(set) ?? new Set<string>();
+  reported.set(set, done);
+  for (const [key, warning] of missing) {
+    if (!done.has(key)) {
+      done.add(key);
+      void Lifecycle.getInstance().emitWarning(warning);
+    }
+  }
 };
 
 /** A component of the closure, and whether it was requested and needs a manifest entry of its own. */
@@ -354,11 +398,21 @@ export const expandD360ComponentSet = (requested: ComponentSet, registry: Regist
     }
   }
 
+  // A `deploysWith` entry that names nothing in the `d360` folder, reported once the walk is done.
+  const missing = new Map<string, string>();
+
   // Walk deploysWith transitively, pulling in only the referenced Data Cloud components.
   while (worklist.length) {
     const { component, dataspace } = worklist.pop()!;
     for (const ref of readSidecar(component)?.deploysWith ?? []) {
-      for (const peer of findPeers(component, ref, dataspace)) {
+      const peers = findPeers(component, ref, dataspace);
+      if (!peers) {
+        continue;
+      }
+      if (!peers.length) {
+        missing.set(...missingPeer(component, ref));
+      }
+      for (const peer of peers) {
         const key = memberKey(peer);
         // A peer the set already has (to deploy or to delete) keeps what the caller asked for it.
         if (inSet.has(key) && !members.has(key)) {
@@ -376,6 +430,7 @@ export const expandD360ComponentSet = (requested: ComponentSet, registry: Regist
   }
 
   addMembers(requested, members, walkedIn);
+  warnMissingPeers(requested, missing);
 
   return requested;
 };

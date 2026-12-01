@@ -1761,6 +1761,18 @@
       "suffix": "object",
       "supportsWildcardAndName": true
     },
+    "customobject.pilotaigenerateddescriptionenrichment": {
+      "directoryName": "objects/enrichments/aiGeneratedDescriptions",
+      "enrichment": {
+        "directory": "aiGeneratedDescriptions",
+        "targetDirectory": "objects",
+        "targetType": "CustomObject"
+      },
+      "id": "customobject.pilotaigenerateddescriptionenrichment",
+      "inFolder": false,
+      "name": "CustomObject.PilotAIGeneratedDescriptionEnrichment",
+      "suffix": "aigenerateddescription"
+    },
     "customobjecttranslation": {
       "children": {
         "directories": {

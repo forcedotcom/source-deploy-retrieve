@@ -165,6 +165,18 @@ export class RegistryAccess {
   }
 
   /**
+   * Query for the types that have the enrichment property defined.
+   * E.g., CustomObject.PilotAIGeneratedDescriptionEnrichment
+   *
+   * @see {@link MetadataType.enrichment}
+   *
+   * @returns An array of enrichment metadata type objects
+   */
+  public getEnrichmentTypes(): MetadataType[] {
+    return Object.values(this.registry.types).filter((type) => type.enrichment);
+  }
+
+  /**
    * Return the parent metadata type from the registry for the given child type
    *
    * @param childName - Child metadata type name

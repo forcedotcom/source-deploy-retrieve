@@ -1,3 +1,12 @@
+## [13.14.3](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.14.2...13.14.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([#1879](https://github.com/forcedotcom/source-deploy-retrieve/issues/1879)) ([20a4d13](https://github.com/forcedotcom/source-deploy-retrieve/commit/20a4d13a7f1283163d98a7b0be05676ad7af3278))
+
+
+
 ## [13.14.2](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.14.1...13.14.2) (2026-12-02)
 
 

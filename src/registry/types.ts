@@ -178,7 +178,8 @@ export type MetadataType = {
       | 'default'
       | 'partiallyDecomposed'
       | 'uiBundles'
-      | 'computeApp';
+      | 'computeApp'
+      | 'enrichment';
     transformer?:
       | 'decomposed'
       | 'staticResource'

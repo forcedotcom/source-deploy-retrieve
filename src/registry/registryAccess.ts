@@ -31,6 +31,7 @@ export class RegistryAccess {
   private strictFolderTypes?: MetadataType[];
   private folderContentTypes?: MetadataType[];
   private aliasTypes?: MetadataType[];
+  private enrichmentTypes?: MetadataType[];
 
   public constructor(registry?: MetadataRegistry, projectDir?: string) {
     this.registry = registry ?? getEffectiveRegistry({ projectDir });
@@ -173,7 +174,24 @@ export class RegistryAccess {
    * @returns An array of enrichment metadata type objects
    */
   public getEnrichmentTypes(): MetadataType[] {
-    return Object.values(this.registry.types).filter((type) => type.enrichment);
+    this.enrichmentTypes ??= Object.values(this.registry.types).filter((type) => type.enrichment);
+    return this.enrichmentTypes;
+  }
+
+  /**
+   * Find the enrichment type registered for a target directory and an enrichment directory.
+   * E.g., ('objects', 'aiGeneratedDescriptions') is CustomObject.PilotAIGeneratedDescriptionEnrichment
+   *
+   * @see {@link MetadataType.enrichment}
+   *
+   * @param targetDirectory - directory of the type the enrichment applies to, e.g. `objects`
+   * @param directory - the enrichment's own directory, e.g. `aiGeneratedDescriptions`
+   * @returns The enrichment type, or undefined if none is registered for the pair
+   */
+  public getEnrichmentType(targetDirectory: string, directory: string): MetadataType | undefined {
+    return this.getEnrichmentTypes().find(
+      (type) => type.enrichment?.targetDirectory === targetDirectory && type.enrichment.directory === directory
+    );
   }
 
   /**

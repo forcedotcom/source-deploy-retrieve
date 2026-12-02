@@ -1,0 +1,19 @@
+{
+  "fullName": "ssot_Account_cusFieldOnAccount_map_AccountPlan_std_Id_1795570120554",
+  "masterLabel": "ssot_Account_cusFieldOnAccount_map_AccountPlan_std_Id_1795570120554",
+  "sourceFieldName": "ssot__Account__dlm.cusFieldOnAccount__c",
+  "targetFieldName": "AccountPlan_std__dlm.Id__c",
+  "lookupFieldName": "ssot__Account__dlm.rel_1795570120554_end__c",
+  "relationshipCardinality": "OneToOne",
+  "definitionCreationType": "Custom",
+  "owner": "DataCloud",
+  "lookupField": {
+    "fullName": "ssot__Account__dlm.rel_1795570120554_end__c",
+    "label": "ssot_Account_cusFieldOnAccount_map_A_rel",
+    "referenceTo": "AccountPlan_std__dlm",
+    "relationshipName": "rel_1795570120554_end",
+    "relationshipLabel": "ssot_Account_cusFieldOnAccount_map_A_rel",
+    "deleteConstraint": "SetNull",
+    "required": false
+  }
+}

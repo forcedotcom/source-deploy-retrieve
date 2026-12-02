@@ -1,0 +1,28 @@
+{
+  "name": "testDLO_map_Account_1791766440388",
+  "label": "testDLO_map_Account_1791766440388",
+  "sourceEntityDeveloperName": "testDLO__dll",
+  "targetEntityDeveloperName": "ssot__Account__dlm",
+  "fieldPairs": [
+    {
+      "sourceFieldDeveloperName": "DataSource__c",
+      "targetFieldDeveloperName": "ssot__DataSourceId__c"
+    },
+    {
+      "sourceFieldDeveloperName": "DataSourceObject__c",
+      "targetFieldDeveloperName": "ssot__DataSourceObjectId__c"
+    },
+    {
+      "sourceFieldDeveloperName": "f1__c",
+      "targetFieldDeveloperName": "ssot__Id__c"
+    },
+    {
+      "sourceFieldDeveloperName": "InternalOrganization__c",
+      "targetFieldDeveloperName": "ssot__InternalOrganizationId__c"
+    },
+    {
+      "sourceFieldDeveloperName": "f2__c",
+      "targetFieldDeveloperName": "cusFieldOnAccount__c"
+    }
+  ]
+}

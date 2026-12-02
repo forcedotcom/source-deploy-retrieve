@@ -1,0 +1,9 @@
+{
+  "componentType": "DataspaceMember",
+  "componentName": "testDLO__dll",
+  "dataspaceName": "custom_ds",
+  "requires": [],
+  "deploysWith": [],
+  "dependsOn": [],
+  "outputObjects": []
+}

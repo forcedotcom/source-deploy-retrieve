@@ -1,0 +1,48 @@
+{
+  "componentType": "DataLakeObject",
+  "componentName": "testDLO__dll",
+  "requires": [],
+  "deploysWith": [
+    {
+      "componentType": "DataspaceMember",
+      "name": "testDLO__dll",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObject",
+      "name": "testDLO__dlm",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObjectMapping",
+      "name": "testDLO_map_testDLO_1793086870307",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObject",
+      "name": "AccountPlan_std__dlm",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObjectMapping",
+      "name": "testDLO_map_AccountPlan_std_1790117203188",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObject",
+      "name": "ssot__Account__dlm",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObjectMapping",
+      "name": "testDLO_map_Account_1791766440388",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "SecondaryIndex",
+      "name": "testSecIdx"
+    }
+  ],
+  "dependsOn": [],
+  "outputObjects": []
+}

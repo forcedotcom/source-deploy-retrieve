@@ -1,0 +1,9 @@
+{
+  "componentType": "DataModelObjectRelationship",
+  "componentName": "ssot_Account_cusFieldOnAccount_map_AccountPlan_std_Id_1795570120554",
+  "dataspaceName": "default",
+  "requires": [],
+  "deploysWith": [],
+  "dependsOn": [],
+  "outputObjects": []
+}

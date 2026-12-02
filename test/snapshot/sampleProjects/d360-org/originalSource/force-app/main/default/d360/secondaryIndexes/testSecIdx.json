@@ -1,0 +1,34 @@
+{
+  "developerName": "testSecIdx",
+  "masterLabel": "testSecIdx",
+  "sourceObjectId": "0gOxx0000000149EAA",
+  "sourceObjectDeveloperName": "testDLO",
+  "shouldUseAllColumnsAsIncluded": true,
+  "scheduleExpression": "{\"frequency\":\"Hourly\",\"frequency\":\"Hourly\",\"time\":{\"hour\":0,\"minute\":0,\"timeZone\":\"GMT\"},\"definitionName\":null,\"shouldForceSpecifiedMinutes\":false,\"daysOfWeek\":[\"Sunday\",\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\"],\"interval\":1}",
+  "secondaryIndexObjectStatus": "ERROR",
+  "runtimeStatus": null,
+  "dataSpaceScopeId": null,
+  "dataSpaceName": null,
+  "computeProcessReferenceId": null,
+  "computeProcessDeveloperName": null,
+  "lastRefreshTime": null,
+  "dataStorageObjectDeveloperName": "testSecIdx_sec_idx__dll",
+  "dataStorageObjectId": "0gOxx000000017NEAQ",
+  "secondaryIndexSourceObjectType": "DATA_LAKE_OBJECT",
+  "description": null,
+  "secondaryIndexFields": [
+    {
+      "developerName": "f2",
+      "label": "f2",
+      "fieldReferenceDeveloperName": "f2__c",
+      "targetFieldReferenceDeveloperName": null,
+      "fieldSequenceNumber": 1,
+      "secondaryIndexType": "INDEXED"
+    }
+  ],
+  "dataSourceObject": {
+    "developerName": "testDLO",
+    "id": "0gOxx0000000149EAA",
+    "masterLabel": "testDLO"
+  }
+}

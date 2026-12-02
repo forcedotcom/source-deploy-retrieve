@@ -1,0 +1,9 @@
+{
+  "componentType": "DataModelObject",
+  "componentName": "testDLO__dlm",
+  "dataspaceName": "default",
+  "requires": [],
+  "deploysWith": [],
+  "dependsOn": [],
+  "outputObjects": []
+}

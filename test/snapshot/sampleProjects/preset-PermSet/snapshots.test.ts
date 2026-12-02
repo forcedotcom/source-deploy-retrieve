@@ -42,7 +42,7 @@ describe('fully decomposed permission set via preset', () => {
     for (const file of sourceFiles) {
       await fileSnap(file, testDir);
     }
-    dirsAreIdentical(
+    await dirsAreIdentical(
       path.join(testDir, 'force-app'),
       path.join(testDir, '__snapshots__', 'verify-source-files.expected', 'force-app')
     );
@@ -65,9 +65,7 @@ describe('fully decomposed permission set via preset', () => {
   });
 
   it('retrieving unchanged metadata over existing source is a no-op', async () => {
-    // known: the committed baseline contains a full (undecomposed) parent file that a fresh conversion no longer produces
-    // (a stale leftover that the un-awaited dirsAreIdentical above never noticed); merging rewrites it as the decomposed parent.
-    await expectMergeIsNoop(testDir, ['main/default/permissionsets/dreamhouse.permissionset-meta.xml']);
+    await expectMergeIsNoop(testDir);
   });
 
   after(async () => {

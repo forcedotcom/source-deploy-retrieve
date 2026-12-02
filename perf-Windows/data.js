@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796181905514,
+  "lastUpdate": 1796254660514,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -119342,6 +119342,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-win32",
             "value": 19283,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "willieruemmele@gmail.com",
+            "name": "Willie Ruemmele",
+            "username": "WillieRuemmele"
+          },
+          "committer": {
+            "email": "willieruemmele@gmail.com",
+            "name": "Willie Ruemmele",
+            "username": "WillieRuemmele"
+          },
+          "distinct": true,
+          "id": "c2601b8a9f6215adbd5699c90ecf2f53a12c168d",
+          "message": "test: make five snapshot directory checks actually run\n\ndirsAreIdentical was called without await in forceignore, customLabels-multiple,\npreset-sharingRules, preset-PermSet and staticResource, so a missing or extra\nfile could never fail those tests (eslint no-floating-promises suppressed them).\n\nforceignore and customLabels-multiple also pointed at snapshot directories that\ndo not exist; fixed the paths. Removed two stale baseline files that fresh\nconversion no longer produces (undecomposed PermissionSet and SharingRules\nparents, left over from before the presets decomposed them) and the matching\nknown-change exception. Drops the five eslint suppressions.",
+          "timestamp": "2026-12-02T16:27:02-07:00",
+          "tree_id": "0a0c4a3c00d8781f24e58c82a5da094aa001f8b8",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/c2601b8a9f6215adbd5699c90ecf2f53a12c168d"
+        },
+        "date": 1796254641336,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-win32",
+            "value": 348,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-win32",
+            "value": 3349,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-win32",
+            "value": 2512,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-win32",
+            "value": 5451,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-win32",
+            "value": 648,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-win32",
+            "value": 6562,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-win32",
+            "value": 5493,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-win32",
+            "value": 6869,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-win32",
+            "value": 1234,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-win32",
+            "value": 11688,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-win32",
+            "value": 11175,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-win32",
+            "value": 12753,
             "unit": "ms"
           }
         ]

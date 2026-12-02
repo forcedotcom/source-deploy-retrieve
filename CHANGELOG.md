@@ -1,3 +1,12 @@
+## [13.14.5](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.14.4...13.14.5) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** bump fast-xml-parser from 5.12.0 to 5.12.1 ([#1877](https://github.com/forcedotcom/source-deploy-retrieve/issues/1877)) ([9a937e9](https://github.com/forcedotcom/source-deploy-retrieve/commit/9a937e98573694053cadbca0d76dd4ae8366782a))
+
+
+
 ## [13.14.4](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.14.3...13.14.4) (2026-12-02)
 
 

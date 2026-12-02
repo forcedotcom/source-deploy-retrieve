@@ -1,3 +1,12 @@
+## [13.14.4](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.14.3...13.14.4) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** bump websocket-driver from 0.7.5 to 0.8.3 ([#1878](https://github.com/forcedotcom/source-deploy-retrieve/issues/1878)) ([a39f219](https://github.com/forcedotcom/source-deploy-retrieve/commit/a39f2197dfcd5403ac46fd5870b683feb988cb65))
+
+
+
 ## [13.14.3](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.14.2...13.14.3) (2026-12-02)
 
 

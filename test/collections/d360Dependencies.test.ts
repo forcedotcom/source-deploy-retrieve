@@ -599,3 +599,151 @@ describe('ComponentSet.deploy with Data Cloud components', () => {
     expect((await set.getObject()).Package.types).to.deep.equal([{ name: 'DataLakeObject', members: ['myDlo__dll'] }]);
   });
 });
+
+describe('ComponentSet.getComponentsToDeploy', () => {
+  const registry = new RegistryAccess();
+  let projectDir: string;
+  let d360Dir: string;
+  let dloDir: string;
+  let dmoDir: string;
+  let classesDir: string;
+
+  const write = (dir: string, files: Array<{ name: string; data: Buffer }>): void => {
+    mkdirSync(dir, { recursive: true });
+    files.forEach(({ name, data }) => writeFileSync(join(dir, name), data));
+  };
+
+  beforeEach(() => {
+    projectDir = mkdtempSync(join(tmpdir(), 'd360-'));
+    d360Dir = join(projectDir, 'force-app', 'd360');
+    dloDir = join(d360Dir, 'dataLakeObjects');
+    dmoDir = join(d360Dir, 'dataspace', 'default', 'dataModelObjects');
+    classesDir = join(projectDir, 'force-app', 'classes');
+    write(
+      dloDir,
+      component('DataLakeObject', 'myDlo__dll', undefined, [
+        { componentType: 'DataModelObject', name: 'myDmo__dlm', dataspaceName: 'default' },
+      ])
+    );
+    write(dmoDir, component('DataModelObject', 'myDmo__dlm', 'default'));
+    write(classesDir, [
+      { name: 'MyClass.cls', data: Buffer.from('public class MyClass {}') },
+      { name: 'MyClass.cls-meta.xml', data: Buffer.from('<ApexClass><apiVersion>66.0</apiVersion></ApexClass>') },
+    ]);
+  });
+
+  afterEach(() => rmSync(projectDir, { recursive: true, force: true }));
+
+  const sent = (set: ComponentSet): string[] =>
+    set
+      .getComponentsToDeploy()
+      .map((c) => `${c.type.name}:${c.fullName}`)
+      .sort();
+
+  const localFileOf = (set: ComponentSet, fullName: string): string | undefined =>
+    set
+      .getComponentsToDeploy()
+      .filter((c): c is SourceComponent => c instanceof SourceComponent)
+      .find((c) => c.fullName === fullName)?.content;
+
+  it('should list the peers of a set built from source', () => {
+    const set = ComponentSet.fromSource({ fsPaths: [dloDir], registry });
+
+    expect(sent(set)).to.deep.equal(['DataLakeObject:myDlo__dll', 'DataModelObject:default.myDmo__dlm']);
+  });
+
+  it('should list the peers of a set built by hand, as source tracking builds it', () => {
+    const set = new ComponentSet(undefined, registry);
+    ComponentSet.fromSource({ fsPaths: [dloDir, classesDir], registry })
+      .getSourceComponents()
+      .toArray()
+      .forEach((c) => set.add(c));
+
+    expect(sent(set)).to.deep.equal([
+      'ApexClass:MyClass',
+      'DataLakeObject:myDlo__dll',
+      'DataModelObject:default.myDmo__dlm',
+    ]);
+  });
+
+  it('should not change the set', async () => {
+    const set = ComponentSet.fromSource({ fsPaths: [dloDir], registry });
+    const before = { members: members(set), manifest: await set.getObject() };
+
+    set.getComponentsToDeploy();
+
+    expect({ members: members(set), manifest: await set.getObject() }).to.deep.equal(before);
+  });
+
+  it('should list what deploy sends', () => {
+    const set = ComponentSet.fromSource({ fsPaths: [dloDir], registry });
+    const listed = sent(set);
+
+    expect(members(expandD360ComponentSet(set, registry))).to.deep.equal(listed);
+  });
+
+  it('should list each component once for a set built for a deploy', async () => {
+    const set = await ComponentSetBuilder.build({ sourcepath: [dloDir], forDeploy: true });
+
+    expect(sent(set)).to.deep.equal(['DataLakeObject:myDlo__dll', 'DataModelObject:default.myDmo__dlm']);
+  });
+
+  describe('a <dataspace>.<name> request', () => {
+    const build = (...names: string[]): Promise<ComponentSet> =>
+      ComponentSetBuilder.build({
+        metadata: { metadataEntries: names.map((n) => `DataLakeObject:${n}`), directoryPaths: [projectDir] },
+      });
+
+    it('should list it once, under the requested name, with the local file it sends', async () => {
+      const set = await build('default.myDlo__dll');
+
+      expect(sent(set)).to.deep.equal(['DataLakeObject:default.myDlo__dll', 'DataModelObject:default.myDmo__dlm']);
+      expect(localFileOf(set, 'default.myDlo__dll')).to.equal(join(dloDir, 'myDlo__dll.json'));
+    });
+
+    it('should list it the same once the set is built for a deploy', async () => {
+      const set = await ComponentSetBuilder.build({
+        metadata: { metadataEntries: ['DataLakeObject:default.myDlo__dll'], directoryPaths: [projectDir] },
+        forDeploy: true,
+      });
+
+      expect(sent(set)).to.deep.equal(['DataLakeObject:default.myDlo__dll', 'DataModelObject:default.myDmo__dlm']);
+    });
+
+    it('should list the bare name too when it is requested too', async () => {
+      const set = await build('default.myDlo__dll', 'myDlo__dll');
+
+      expect(sent(set)).to.deep.equal([
+        'DataLakeObject:default.myDlo__dll',
+        'DataLakeObject:myDlo__dll',
+        'DataModelObject:default.myDmo__dlm',
+      ]);
+    });
+
+    it('should list a request with no local file by its name', async () => {
+      const set = await build('default.unknown__dll');
+
+      expect(sent(set)).to.deep.equal(['DataLakeObject:default.unknown__dll']);
+      expect(set.getComponentsToDeploy()[0]).to.not.be.instanceOf(SourceComponent);
+    });
+  });
+
+  it('should list a set without D360 components as iterating it does', () => {
+    const set = ComponentSet.fromSource({ fsPaths: [classesDir], registry });
+    set.add({ type: registry.getTypeByName('CustomObject'), fullName: '*' });
+
+    expect(set.getComponentsToDeploy()).to.deep.equal([...set]);
+  });
+
+  it('should keep a D360 component marked for delete as a delete, without its peers', () => {
+    const set = new ComponentSet(undefined, registry);
+    const dlo = ComponentSet.fromSource({ fsPaths: [dloDir], registry })
+      .getSourceComponents()
+      .first()!;
+    set.add(dlo, DestructiveChangesType.POST);
+
+    const listed = set.getComponentsToDeploy();
+    expect(listed.map((c) => `${c.type.name}:${c.fullName}`)).to.deep.equal(['DataLakeObject:myDlo__dll']);
+    expect((listed[0] as SourceComponent).getDestructiveChangesType()).to.equal(DestructiveChangesType.POST);
+  });
+});

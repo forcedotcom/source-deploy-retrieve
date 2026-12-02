@@ -51,7 +51,7 @@ import {
 } from './types';
 import { LazyCollection } from './lazyCollection';
 import { DecodeableMap } from './decodeableMap';
-import { expandD360ComponentSet, getD360ComponentsToDelete } from './d360Dependencies';
+import { expandD360ComponentSet, getD360ComponentsToDelete, listComponentsToDeploy } from './d360Dependencies';
 
 Messages.importMessagesDirectory(__dirname);
 const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sdr');
@@ -602,6 +602,20 @@ export class ComponentSet extends LazyCollection<MetadataComponent> {
     }
 
     return new LazyCollection(iter).filter((c) => c instanceof SourceComponent) as LazyCollection<SourceComponent>;
+  }
+
+  /**
+   * Get the components a deploy of this set sends, as it sends them. The set isn't changed.
+   *
+   * D360 components come with the components they deploy together with, and one requested as
+   * `<dataspace>.<name>` is listed under that name with the local file that is sent for it. Every other
+   * member is listed as iterating the set lists it, so for a set without D360 components this is the same.
+   * Use it to show what a deploy will send, however the set was built.
+   *
+   * @returns The components a deploy sends
+   */
+  public getComponentsToDeploy(): MetadataComponent[] {
+    return listComponentsToDeploy(this, this.registry);
   }
 
   public add(component: ComponentLike, deletionType?: DestructiveChangesType): void {

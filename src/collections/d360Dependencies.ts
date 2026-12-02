@@ -327,51 +327,31 @@ export const getD360ComponentsToDelete = (set: ComponentSet): string[] =>
 /** A component of the closure, and whether it was requested and needs a manifest entry of its own. */
 type Member = { component: SourceComponent; inManifest: boolean; requested: boolean };
 
-/** Writes the walked members into the set, each with the sidecar for the dataspaces it was walked in. */
-const addMembers = (
-  set: ComponentSet,
-  members: Map<string, Member>,
-  walkedIn: Map<string, Set<string | undefined>>
-): void => {
+/** A component a deploy adds to a set, and whether it gets a manifest entry of its own. */
+type Addition = { component: SourceComponent; inManifest: boolean };
+
+/** What the walked members add to the set, each with the sidecar for the dataspaces it was walked in. */
+const toAdditions = (members: Map<string, Member>, walkedIn: Map<string, Set<string | undefined>>): Addition[] => {
   const peers = [...members.keys()].filter((key) => !members.get(key)?.requested);
   if (peers.length) {
-    Logger.childFromRoot('expandD360ComponentSet').debug(`Adding Data Cloud deploy peers: ${peers.join(', ')}`);
+    Logger.childFromRoot('expandD360ComponentSet').debug(`D360 deploy peers: ${peers.join(', ')}`);
   }
+  const additions: Addition[] = [];
   for (const [key, { component, inManifest, requested }] of members) {
     const sent = withSidecarFor(component, walkedIn.get(key));
     // A requested component is already in the set; it is only replaced when its sidecar is narrowed.
-    if (requested && sent === component) {
-      continue;
-    }
-    if (inManifest) {
-      set.add(sent);
-    } else {
-      set.addWithoutManifestEntry(sent);
+    if (!requested || sent !== component) {
+      additions.push({ component: sent, inManifest });
     }
   }
+  return additions;
 };
 
 /**
- * Add the deploy closure of the Data Cloud components in a set to that set.
- *
- * The closure is the transitive closure of the requested components' `deploysWith` peers (resolved via
- * `deploysWith` -> sidecar `componentType` + `componentName`). A peer named with a dataspace is pulled
- * from that dataspace. Otherwise a peer that exists in several dataspaces is pulled from the requester's
- * dataspace. A component outside any dataspace pulls peers from the dataspaces it was requested for, or
- * from all of them when requested by its bare name.
- *
- * The set is changed in place, so everything else about it is kept: other components, components marked
- * for delete, wildcards, and its API versions. Components marked for delete are not walked, and a peer
- * already in the set is left as it is. Expanding a set that was already expanded adds nothing.
- *
- * Peers are found by path, in the same `d360` folder as the component that names them, so the project
- * is not resolved as a whole.
- *
- * @param requested The components to deploy. The closure peers are added to it.
- * @param registry RegistryAccess used to resolve the peers.
- * @returns The same set, with the closure peers added. They are sent as files, without package.xml entries.
+ * What a deploy adds to a set for its D360 components, without changing the set: the peers of the
+ * closure, and the requested components whose sidecar is narrowed to the dataspaces they are deployed for.
  */
-export const expandD360ComponentSet = (requested: ComponentSet, registry: RegistryAccess): ComponentSet => {
+const getD360Additions = (requested: ComponentSet, registry: RegistryAccess): Addition[] => {
   const findPeers = createPeerFinder(registry);
   const inSet = new Set(requested.getSourceComponents().toArray().map(memberKey));
 
@@ -439,8 +419,98 @@ export const expandD360ComponentSet = (requested: ComponentSet, registry: Regist
     }
   }
 
-  addMembers(requested, members, walkedIn);
   warnMissingPeers(requested, missing);
+  return toAdditions(members, walkedIn);
+};
 
+/**
+ * Add the deploy closure of the Data Cloud components in a set to that set.
+ *
+ * The closure is the transitive closure of the requested components' `deploysWith` peers (resolved via
+ * `deploysWith` -> sidecar `componentType` + `componentName`). A peer named with a dataspace is pulled
+ * from that dataspace. Otherwise a peer that exists in several dataspaces is pulled from the requester's
+ * dataspace. A component outside any dataspace pulls peers from the dataspaces it was requested for, or
+ * from all of them when requested by its bare name.
+ *
+ * The set is changed in place, so everything else about it is kept: other components, components marked
+ * for delete, wildcards, and its API versions. Components marked for delete are not walked, and a peer
+ * already in the set is left as it is. Expanding a set that was already expanded adds nothing.
+ *
+ * Peers are found by path, in the same `d360` folder as the component that names them, so the project
+ * is not resolved as a whole.
+ *
+ * @param requested The components to deploy. The closure peers are added to it.
+ * @param registry RegistryAccess used to resolve the peers.
+ * @returns The same set, with the closure peers added. They are sent as files, without package.xml entries.
+ */
+export const expandD360ComponentSet = (requested: ComponentSet, registry: RegistryAccess): ComponentSet => {
+  for (const { component, inManifest } of getD360Additions(requested, registry)) {
+    if (inManifest) {
+      requested.add(component);
+    } else {
+      requested.addWithoutManifestEntry(component);
+    }
+  }
   return requested;
+};
+
+/** Gives a component the name a deploy sends it under, keeping its files. */
+const withFullName = (component: SourceComponent, fullName: string): SourceComponent => {
+  const { type, xml, parent, content, parentType } = component;
+  const renamed = new SourceComponent({ name: fullName, type, xml, parent, content, parentType }, component.tree);
+  renamed.replacements = component.replacements;
+  return renamed;
+};
+
+/**
+ * The components a deploy of a set sends, as it sends them. The set isn't changed.
+ *
+ * - D360 components come with the peers they deploy together with, as {@link expandD360ComponentSet} adds them.
+ * - A D360 component requested as `<dataspace>.<name>` is listed under that name, with the local file the
+ * deploy sends for it. That file isn't listed again under its bare name, unless the bare name was requested too.
+ *
+ * Every other member is listed as the set iterates it, so a set without D360 components lists the same.
+ *
+ * @param set The set to deploy.
+ * @param registry RegistryAccess used to resolve the peers.
+ * @returns The members of the set, with the additions and names a deploy uses.
+ */
+export const listComponentsToDeploy = (set: ComponentSet, registry: RegistryAccess): MetadataComponent[] => {
+  const additions = getD360Additions(set, registry);
+  const replaced = new Map(additions.map((addition) => [memberKey(addition.component), addition]));
+  const sent: MetadataComponent[] = [];
+  for (const member of set) {
+    const addition = replaced.get(memberKey(member));
+    sent.push(addition && member instanceof SourceComponent ? addition.component : member);
+    replaced.delete(memberKey(member));
+  }
+  sent.push(...[...replaced.values()].map(({ component }) => component));
+
+  const withoutManifestEntry = new Set(
+    additions.filter((addition) => !addition.inManifest).map((addition) => memberKey(addition.component))
+  );
+  const hasNoManifestEntry = (component: SourceComponent): boolean =>
+    withoutManifestEntry.has(memberKey(component)) || set.isWithoutManifestEntry(component);
+
+  // A `<dataspace>.<name>` request is sent as the local file of `<name>`.
+  const servingRequest = new Set<string>();
+  const named = sent.map((member) => {
+    const parsed = isD360(member) && isNameOnly(member) ? parseDataspaceQualifiedName(member.fullName) : undefined;
+    const local = parsed
+      ? sent.find(
+          (candidate): candidate is SourceComponent =>
+            candidate instanceof SourceComponent &&
+            candidate.type.name === member.type.name &&
+            candidate.fullName === parsed.name
+        )
+      : undefined;
+    if (!local) {
+      return member;
+    }
+    if (hasNoManifestEntry(local)) {
+      servingRequest.add(memberKey(local));
+    }
+    return withFullName(local, member.fullName);
+  });
+  return named.filter((member) => !(member instanceof SourceComponent && servingRequest.has(memberKey(member))));
 };

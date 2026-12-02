@@ -1,3 +1,12 @@
+## [13.14.2](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.14.1...13.14.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** bump minimatch from 11.0.6 to 11.0.8 ([#1876](https://github.com/forcedotcom/source-deploy-retrieve/issues/1876)) ([f4a2db3](https://github.com/forcedotcom/source-deploy-retrieve/commit/f4a2db3ad4793a482e0ea7de5d877e8c0b8642e7))
+
+
+
 ## [13.14.1](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.14.0...13.14.1) (2026-11-23)
 
 

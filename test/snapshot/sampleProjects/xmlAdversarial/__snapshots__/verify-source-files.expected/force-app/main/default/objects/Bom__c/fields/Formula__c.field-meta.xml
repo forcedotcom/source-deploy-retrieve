@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Formula__c</fullName>
+    <label>Formula</label>
+    <formula>IF(AND(Amount__c &gt; 0, Name &lt;&gt; &quot;x&quot;), &apos;a&apos; &amp; &apos;b&apos;, TEXT(&#39;c&#39;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <length>255</length>
+    <type>Text</type>
+</CustomField>

@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796181607452,
+  "lastUpdate": 1796254233403,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -124614,6 +124614,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-linux",
             "value": 7857,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "willieruemmele@gmail.com",
+            "name": "Willie Ruemmele",
+            "username": "WillieRuemmele"
+          },
+          "committer": {
+            "email": "willieruemmele@gmail.com",
+            "name": "Willie Ruemmele",
+            "username": "WillieRuemmele"
+          },
+          "distinct": true,
+          "id": "c2601b8a9f6215adbd5699c90ecf2f53a12c168d",
+          "message": "test: make five snapshot directory checks actually run\n\ndirsAreIdentical was called without await in forceignore, customLabels-multiple,\npreset-sharingRules, preset-PermSet and staticResource, so a missing or extra\nfile could never fail those tests (eslint no-floating-promises suppressed them).\n\nforceignore and customLabels-multiple also pointed at snapshot directories that\ndo not exist; fixed the paths. Removed two stale baseline files that fresh\nconversion no longer produces (undecomposed PermissionSet and SharingRules\nparents, left over from before the presets decomposed them) and the matching\nknown-change exception. Drops the five eslint suppressions.",
+          "timestamp": "2026-12-02T16:27:02-07:00",
+          "tree_id": "0a0c4a3c00d8781f24e58c82a5da094aa001f8b8",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/c2601b8a9f6215adbd5699c90ecf2f53a12c168d"
+        },
+        "date": 1796254220860,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-linux",
+            "value": 273,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-linux",
+            "value": 1669,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-linux",
+            "value": 1727,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-linux",
+            "value": 2553,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-linux",
+            "value": 418,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-linux",
+            "value": 3145,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-linux",
+            "value": 3727,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-linux",
+            "value": 3293,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-linux",
+            "value": 698,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-linux",
+            "value": 5415,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-linux",
+            "value": 7026,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-linux",
+            "value": 5759,
             "unit": "ms"
           }
         ]

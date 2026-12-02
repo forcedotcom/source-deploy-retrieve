@@ -1,0 +1,1 @@
+D360 components can't be deleted: DataLakeObject:orders__dll, DataModelObjectMapping:default.orders_map_Order. Leave them out of the delete and try again.

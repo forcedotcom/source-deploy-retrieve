@@ -23,6 +23,7 @@ import {
   mdapiToSource,
   sourceToMdapi,
   zipSnap,
+  expectMergeIsNoop,
 } from '../../helper/conversions';
 
 // we don't want failing tests outputting over each other
@@ -38,7 +39,7 @@ import {
  * leading/trailing whitespace in text values trimmed (`  padded  ` => `padded`); literal `"` in text => `&quot;`
  * - comments: file-level comments (before the root element) are dropped; other comments are hoisted next to their parent element
  * (e.g. 3 comments inside <fields> all end up after <fullName>), so comment *position* is not preserved
- * - ordering: fields/labels are re-sorted alphabetically by fullName in source format and mdapi output
+ * - ordering: source format keeps the original element order; mdapi output is sorted alphabetically by fullName
  */
 describe('xmlAdversarial', () => {
   const testDir = path.join('test', 'snapshot', 'sampleProjects', 'xmlAdversarial');
@@ -68,6 +69,10 @@ describe('xmlAdversarial', () => {
 
   it('verify zip contents', async () => {
     await zipSnap(testDir);
+  });
+
+  it('retrieving unchanged metadata over existing source is a no-op', async () => {
+    await expectMergeIsNoop(testDir);
   });
 
   after(async () => {

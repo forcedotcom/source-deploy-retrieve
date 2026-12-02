@@ -20,6 +20,7 @@ import {
   fileSnap,
   mdapiToSource,
   zipSnap,
+  expectMergeIsNoop,
   sourceToMdapi,
   MDAPI_OUT,
   dirsAreIdentical,
@@ -61,6 +62,12 @@ describe('fully decomposed permission set via preset', () => {
 
   it('verify zip contents', async () => {
     await zipSnap(testDir);
+  });
+
+  it('retrieving unchanged metadata over existing source is a no-op', async () => {
+    // known: the committed baseline contains a full (undecomposed) parent file that a fresh conversion no longer produces
+    // (a stale leftover that the un-awaited dirsAreIdentical above never noticed); merging rewrites it as the decomposed parent.
+    await expectMergeIsNoop(testDir, ['main/default/permissionsets/dreamhouse.permissionset-meta.xml']);
   });
 
   after(async () => {

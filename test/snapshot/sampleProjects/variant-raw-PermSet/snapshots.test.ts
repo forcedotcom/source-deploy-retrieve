@@ -20,6 +20,7 @@ import {
   fileSnap,
   mdapiToSource,
   zipSnap,
+  expectMergeIsNoop,
   sourceToMdapi,
   MDAPI_OUT,
   FORCE_APP,
@@ -62,6 +63,10 @@ describe('partially decomposed permission set', () => {
 
   it('verify zip contents', async () => {
     await zipSnap(testDir);
+  });
+
+  it('retrieving unchanged metadata over existing source is a no-op', async () => {
+    await expectMergeIsNoop(testDir);
   });
 
   after(async () => {

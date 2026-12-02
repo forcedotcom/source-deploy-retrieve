@@ -15,7 +15,15 @@
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { MDAPI_OUT, dirsAreIdentical, fileSnap, mdapiToSource, sourceToMdapi, zipSnap } from '../../helper/conversions';
+import {
+  MDAPI_OUT,
+  dirsAreIdentical,
+  fileSnap,
+  mdapiToSource,
+  sourceToMdapi,
+  zipSnap,
+  expectMergeIsNoop,
+} from '../../helper/conversions';
 
 // we don't want failing tests outputting over each other
 /* eslint-disable no-await-in-loop */
@@ -47,6 +55,10 @@ describe('decomposed Workflow and children (via preset)', () => {
 
   it('verify zip contents', async () => {
     await zipSnap(testDir);
+  });
+
+  it('retrieving unchanged metadata over existing source is a no-op', async () => {
+    await expectMergeIsNoop(testDir);
   });
 
   after(async () => {

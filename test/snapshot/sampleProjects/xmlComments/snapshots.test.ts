@@ -22,6 +22,7 @@ import {
   fileSnap,
   mdapiToSource,
   zipSnap,
+  expectMergeIsNoop,
   sourceToMdapi,
 } from '../../helper/conversions';
 
@@ -58,6 +59,10 @@ describe('converting mdapi => source preserves xml comments', () => {
 
   it('verify zip contents', async () => {
     await zipSnap(testDir);
+  });
+
+  it('retrieving unchanged metadata over existing source is a no-op', async () => {
+    await expectMergeIsNoop(testDir);
   });
 
   after(async () => {

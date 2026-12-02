@@ -180,6 +180,85 @@ export const sourceToZipManifest = async (testDir: string): Promise<ZipManifest>
   };
 };
 
+/** sha256 of every (matching) file under a directory, keyed by relative posix path */
+const hashTree = async (dir: string, only: (file: string) => boolean = () => true): Promise<Record<string, string>> => {
+  const dirEnts = await fs.promises.readdir(dir, { recursive: true, withFileTypes: true });
+  const entries = await Promise.all(
+    dirEntsToPaths(dirEnts)
+      .filter(only)
+      .map(
+        async (file) =>
+          [
+            path.relative(dir, file).split(path.sep).join('/'),
+            createHash('sha256')
+              .update(await fs.promises.readFile(file))
+              .digest('hex'),
+          ] as const
+      )
+  );
+  return Object.fromEntries(entries.sort(([a], [b]) => a.localeCompare(b)));
+};
+
+// Only XML is compared: expected snapshots are stored via a utf8 round trip (fileSnap), so binary files are lossy and CRLF is normalized in them.
+// XML is what a parser/builder swap can change, and what source-tracking would flag.
+const isXml = (file: string): boolean => file.endsWith('.xml') && !shouldIgnore(file);
+
+/**
+ * Simulates "retrieve metadata that hasn't changed in the org" and returns the files whose bytes changed.
+ *
+ * The existing source is the COMMITTED expected source snapshot (what the baseline SDR wrote, i.e. what is already on users' disks),
+ * and the "retrieve" is the project's original mdapi.  Merging the latter over the former should be a no-op on disk.
+ * Any byte change is something source-tracking would report as a local modification after a plain retrieve.
+ *
+ * (Starting from freshly generated source instead would only prove the code agrees with itself, so formatting changes would go unnoticed.)
+ */
+export const mergeOverExistingSource = async (
+  testDir: string
+): Promise<{ changed: string[]; added: string[]; removed: string[] }> => {
+  const baseline = path.resolve(path.join(testDir, '__snapshots__', 'verify-source-files.expected', FORCE_APP));
+  const retrieved = path.resolve(path.join(testDir, 'originalMdapi'));
+  expect(fs.existsSync(baseline), `${baseline} must exist (run the 'verify source files' test first)`).to.be.true;
+  expect(fs.existsSync(retrieved), `${retrieved} must exist`).to.be.true;
+
+  const forceApp = path.resolve(path.join(testDir, FORCE_APP));
+  await fs.promises.rm(forceApp, { recursive: true, force: true });
+  await fs.promises.cp(baseline, forceApp, { recursive: true });
+  const before = await hashTree(forceApp, isXml);
+
+  const registry = new RegistryAccess(undefined, testDir);
+  const mdapiCs = await ComponentSetBuilder.build({ sourcepath: [retrieved], projectDir: testDir });
+  const mergeWith = (
+    await ComponentSetBuilder.build({ sourcepath: [forceApp], projectDir: testDir })
+  ).getSourceComponents();
+  await new MetadataConverter(registry).convert(mdapiCs, 'source', {
+    type: 'merge',
+    mergeWith,
+    defaultDirectory: forceApp,
+  });
+
+  const after = await hashTree(forceApp, isXml);
+  return {
+    changed: Object.keys(before).filter((f) => f in after && before[f] !== after[f]),
+    added: Object.keys(after).filter((f) => !(f in before)),
+    removed: Object.keys(before).filter((f) => !(f in after)),
+  };
+};
+
+/**
+ * Asserts that merging an unchanged retrieve over existing source changes no bytes, except for `knownChanged`:
+ * files where that is ALREADY not true today (typically element reordering when the source isn't in the server's order).
+ * The known list is asserted exactly, so a refactor can neither add new byte changes nor silently fix old ones without
+ * someone updating the list on purpose.
+ */
+export const expectMergeIsNoop = async (testDir: string, knownChanged: string[] = []): Promise<void> => {
+  const diff = await mergeOverExistingSource(testDir);
+  expect(diff, 'files changed by retrieving unchanged metadata over existing source').to.deep.equal({
+    changed: knownChanged,
+    added: [],
+    removed: [],
+  });
+};
+
 /** snapshot the zip's logical contents. Call inside an `it()`, after `before` has produced `force-app` */
 export const zipSnap = async (testDir: string): Promise<void> => {
   await snap(JSON.stringify(await sourceToZipManifest(testDir), null, 2) + '\n', {

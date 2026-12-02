@@ -23,6 +23,7 @@ import {
   fileSnap,
   mdapiToSource,
   zipSnap,
+  expectMergeIsNoop,
   sourceToMdapi,
 } from '../../helper/conversions';
 import { ComponentSetBuilder, MetadataConverter, RegistryAccess } from '../../../../src';
@@ -118,6 +119,10 @@ describe('digitalExperienceBundle', () => {
 
   it('verify zip contents', async () => {
     await zipSnap(testDir);
+  });
+
+  it('retrieving unchanged metadata over existing source is a no-op', async () => {
+    await expectMergeIsNoop(testDir);
   });
 
   after(async () => {

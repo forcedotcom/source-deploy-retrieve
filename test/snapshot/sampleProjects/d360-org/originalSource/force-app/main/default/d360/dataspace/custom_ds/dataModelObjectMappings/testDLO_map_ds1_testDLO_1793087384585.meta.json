@@ -1,9 +1,9 @@
 {
-  "componentType": "DataModelObjectMapping",
-  "componentName": "testDLO_map_ds1_testDLO_1793087384585",
-  "dataspaceName": "custom_ds",
-  "requires": [],
-  "deploysWith": [],
-  "dependsOn": [],
-  "outputObjects": []
+  "componentType" : "DataModelObjectMapping",
+  "componentName" : "testDLO_map_ds1_testDLO_1793087384585",
+  "dataspaceName" : "custom_ds",
+  "requires" : [ ],
+  "deploysWith" : [ ],
+  "dependsOn" : [ ],
+  "outputObjects" : [ ]
 }

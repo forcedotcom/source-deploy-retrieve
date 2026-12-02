@@ -1,9 +1,9 @@
 {
-  "componentType": "DataspaceMember",
-  "componentName": "testDLO__dll",
-  "dataspaceName": "default",
-  "requires": [],
-  "deploysWith": [],
-  "dependsOn": [],
-  "outputObjects": []
+  "componentType" : "DataspaceMember",
+  "componentName" : "testDLO__dll",
+  "dataspaceName" : "default",
+  "requires" : [ ],
+  "deploysWith" : [ ],
+  "dependsOn" : [ ],
+  "outputObjects" : [ ]
 }

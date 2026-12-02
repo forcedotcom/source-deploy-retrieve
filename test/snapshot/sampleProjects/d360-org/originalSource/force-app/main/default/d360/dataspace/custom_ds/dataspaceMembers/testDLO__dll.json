@@ -1,7 +1,5 @@
 {
-  "members": [
-    {
-      "memberName": "testDLO__dll"
-    }
-  ]
+  "members" : [ {
+    "memberName" : "testDLO__dll"
+  } ]
 }

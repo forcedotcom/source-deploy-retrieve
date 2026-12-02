@@ -1,0 +1,3 @@
+# Snapshot fixtures and baselines are byte-compared; keep LF on every platform.
+test/snapshot/** text eol=lf
+test/nuts/**/*.xml text eol=lf

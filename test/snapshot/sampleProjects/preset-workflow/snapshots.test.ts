@@ -15,7 +15,7 @@
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { MDAPI_OUT, dirsAreIdentical, fileSnap, mdapiToSource, sourceToMdapi } from '../../helper/conversions';
+import { MDAPI_OUT, dirsAreIdentical, fileSnap, mdapiToSource, sourceToMdapi, zipSnap } from '../../helper/conversions';
 
 // we don't want failing tests outputting over each other
 /* eslint-disable no-await-in-loop */
@@ -43,6 +43,10 @@ describe('decomposed Workflow and children (via preset)', () => {
     for (const file of mdFiles) {
       await fileSnap(file, testDir);
     }
+  });
+
+  it('verify zip contents', async () => {
+    await zipSnap(testDir);
   });
 
   after(async () => {

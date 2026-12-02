@@ -19,6 +19,7 @@ import {
   compareTwoXml,
   fileSnap,
   mdapiToSource,
+  zipSnap,
   sourceToMdapi,
   MDAPI_OUT,
   dirsAreIdentical,
@@ -71,6 +72,10 @@ describe('fully decomposed external service registration via decomposeExternalSe
       ),
     ]);
     compareTwoXml(old1, updated1);
+  });
+
+  it('verify zip contents', async () => {
+    await zipSnap(testDir);
   });
 
   after(async () => {

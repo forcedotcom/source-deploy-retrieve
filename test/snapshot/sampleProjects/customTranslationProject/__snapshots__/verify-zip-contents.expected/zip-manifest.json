@@ -1,0 +1,55 @@
+{
+  "entryCount": 11,
+  "entries": [
+    {
+      "name": "layouts/",
+      "size": 0
+    },
+    {
+      "name": "layouts/customObject__c-customObject Layout.layout",
+      "size": 2092,
+      "sha256": "4f0236199a4b18ed3f9120d487b1660e6a9803df2bc30850460aa3d715855328"
+    },
+    {
+      "name": "objects/",
+      "size": 0
+    },
+    {
+      "name": "objects/customObject__c.object",
+      "size": 5415,
+      "sha256": "9737ff05142d56d109038d515375eced768d414837045eb4fdbd405d4a051e2e"
+    },
+    {
+      "name": "objectTranslations/",
+      "size": 0
+    },
+    {
+      "name": "objectTranslations/customObject__c-es.objectTranslation",
+      "size": 831,
+      "sha256": "72921fbeee12454edc8b3a351138a6f6f58939753aff3671746685d032f2e8fd"
+    },
+    {
+      "name": "package.xml",
+      "size": 762,
+      "sha256": "ad82cba010a59b2b7bb54147cf7b0861f72979a3dcde7b817f6eb1abe63d2eee"
+    },
+    {
+      "name": "profiles/",
+      "size": 0
+    },
+    {
+      "name": "profiles/Admin.profile",
+      "size": 21692,
+      "sha256": "b8b6f37ca64b62ef013f7b2252a350993e691bdfa12cf34bd429282becb78cda"
+    },
+    {
+      "name": "translations/",
+      "size": 0
+    },
+    {
+      "name": "translations/es.translation",
+      "size": 1822,
+      "sha256": "1566f4af289735d455e2bf631676278bed27f7aff6e77ccbdec5dbc351ee5c06"
+    }
+  ]
+}

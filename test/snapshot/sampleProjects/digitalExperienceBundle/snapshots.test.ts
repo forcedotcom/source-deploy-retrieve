@@ -22,6 +22,7 @@ import {
   dirsAreIdentical,
   fileSnap,
   mdapiToSource,
+  zipSnap,
   sourceToMdapi,
 } from '../../helper/conversions';
 import { ComponentSetBuilder, MetadataConverter, RegistryAccess } from '../../../../src';
@@ -113,6 +114,10 @@ describe('digitalExperienceBundle', () => {
     for (const file of mdFiles) {
       await fileSnap(file, testDir);
     }
+  });
+
+  it('verify zip contents', async () => {
+    await zipSnap(testDir);
   });
 
   after(async () => {

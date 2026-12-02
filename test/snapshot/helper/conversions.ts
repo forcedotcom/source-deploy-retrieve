@@ -15,6 +15,8 @@
  */
 import * as path from 'node:path';
 import * as fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { inflateRawSync } from 'node:zlib';
 import snap from 'mocha-snap';
 import { expect, config, use } from 'chai';
 import deepEqualInAnyOrder from 'deep-equal-in-any-order';
@@ -98,6 +100,92 @@ export const sourceToMdapi = async (testDir: string): Promise<string[]> => {
   });
 
   return dirEntsToPaths(dirEnts);
+};
+
+export type ZipEntryInfo = { name: string; size: number; sha256?: string };
+export type ZipManifest = { entryCount: number; entries: ZipEntryInfo[] };
+
+/**
+ * Minimal, dependency-free zip reader (central directory + DEFLATE/STORE only).
+ * Deliberately NOT jszip (or whatever replaces it) so that zip-library swaps are checked by an independent reader.
+ */
+export const readZipEntries = (buf: Buffer): Array<{ name: string; data: Buffer }> => {
+  const eocd = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  if (eocd < 0) throw new Error('not a zip: no end-of-central-directory record');
+  const total = buf.readUInt16LE(eocd + 10);
+  let ptr = buf.readUInt32LE(eocd + 16);
+  const out: Array<{ name: string; data: Buffer }> = [];
+  for (let i = 0; i < total; i++) {
+    if (buf.readUInt32LE(ptr) !== 0x02014b50) throw new Error(`bad central directory entry ${i}`);
+    const method = buf.readUInt16LE(ptr + 10);
+    const compSize = buf.readUInt32LE(ptr + 20);
+    const nameLen = buf.readUInt16LE(ptr + 28);
+    const extraLen = buf.readUInt16LE(ptr + 30);
+    const commentLen = buf.readUInt16LE(ptr + 32);
+    const localOffset = buf.readUInt32LE(ptr + 42);
+    const name = buf.toString('utf8', ptr + 46, ptr + 46 + nameLen);
+    const dataStart = localOffset + 30 + buf.readUInt16LE(localOffset + 26) + buf.readUInt16LE(localOffset + 28);
+    const raw = buf.subarray(dataStart, dataStart + compSize);
+    if (method !== 0 && method !== 8) throw new Error(`unsupported compression method ${method} for ${name}`);
+    out.push({ name, data: method === 8 ? inflateRawSync(raw) : raw });
+    ptr += 46 + nameLen + extraLen + commentLen;
+  }
+  return out;
+};
+
+/**
+ * Converts the project's source (`force-app`) to an in-memory mdapi zip and describes it by its *logical* contents
+ * (sorted entry names/sizes/hashes), not its bytes -- zip bytes are not stable (timestamps, compression level, library).
+ * Also asserts the sanity checks that a zip-library swap is most likely to break.
+ */
+export const sourceToZipManifest = async (testDir: string): Promise<ZipManifest> => {
+  const cs = await ComponentSetBuilder.build({
+    sourcepath: [path.join(testDir, FORCE_APP)],
+    projectDir: testDir,
+  });
+  const converter = new MetadataConverter(new RegistryAccess(undefined, testDir));
+  const { zipBuffer, zipFileCount } = await converter.convert(cs, 'metadata', { type: 'zip' });
+  expect(zipBuffer, 'zip buffer').to.be.instanceOf(Buffer);
+  const entries = readZipEntries(zipBuffer!);
+
+  // the number SDR reports (and the server limit-checks) must match what's really in the zip, including directory entries
+  expect(zipFileCount, 'zipFileCount reported by convert()').to.equal(entries.length);
+  // server expects posix paths
+  expect(
+    entries.filter((e) => e.name.includes('\\')).map((e) => e.name),
+    'non-posix entry names'
+  ).to.deep.equal([]);
+  // no duplicate entries
+  expect(new Set(entries.map((e) => e.name)).size, 'duplicate entry names').to.equal(entries.length);
+  // compression should not bloat: allow ~150 bytes of header/directory overhead per entry
+  const raw = entries.reduce((sum, e) => sum + e.data.length, 0);
+  expect(zipBuffer!.length, 'zip is bloated vs raw content').to.be.lessThan(raw + entries.length * 150);
+  // on larger content, compression must actually be happening (fixtures here compress to ~15-85% of raw)
+  if (raw > 10_000) {
+    expect(zipBuffer!.length, 'zip is not meaningfully compressed').to.be.lessThan(raw * 0.9);
+  }
+
+  return {
+    entryCount: entries.length,
+    entries: entries
+      .map((e) =>
+        e.name.endsWith('/')
+          ? { name: e.name, size: 0 }
+          : // nested zips (static resources) aren't byte-stable, so only their presence is recorded
+          e.name.endsWith('.resource')
+          ? { name: e.name, size: -1 }
+          : { name: e.name, size: e.data.length, sha256: createHash('sha256').update(e.data).digest('hex') }
+      )
+      .sort((a, b) => a.name.localeCompare(b.name)),
+  };
+};
+
+/** snapshot the zip's logical contents. Call inside an `it()`, after `before` has produced `force-app` */
+export const zipSnap = async (testDir: string): Promise<void> => {
+  await snap(JSON.stringify(await sourceToZipManifest(testDir), null, 2) + '\n', {
+    dir: testDir,
+    file: 'zip-manifest.json',
+  });
 };
 
 /** checks that the two xml bodies have the same equivalent json (handles out-of-order things, etc) */

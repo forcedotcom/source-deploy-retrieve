@@ -19,6 +19,7 @@ import {
   compareTwoXml,
   fileSnap,
   mdapiToSource,
+  zipSnap,
   sourceToMdapi,
   MDAPI_OUT,
   dirsAreIdentical,
@@ -83,6 +84,10 @@ describe('fully decomposed permission set via decomposePermissionSetBeta2', () =
       ),
     ]);
     compareTwoXml(old4, updated4);
+  });
+
+  it('verify zip contents', async () => {
+    await zipSnap(testDir);
   });
 
   after(async () => {

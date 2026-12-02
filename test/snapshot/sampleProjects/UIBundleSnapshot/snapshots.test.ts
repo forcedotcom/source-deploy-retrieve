@@ -21,6 +21,7 @@ import {
   dirsAreIdentical,
   fileSnap,
   mdapiToSource,
+  zipSnap,
   sourceToMdapi,
 } from '../../helper/conversions';
 
@@ -52,6 +53,10 @@ describe('UIBundle snapshots', () => {
     for (const file of mdFiles) {
       await fileSnap(file, testDir);
     }
+  });
+
+  it('verify zip contents', async () => {
+    await zipSnap(testDir);
   });
 
   after(async () => {

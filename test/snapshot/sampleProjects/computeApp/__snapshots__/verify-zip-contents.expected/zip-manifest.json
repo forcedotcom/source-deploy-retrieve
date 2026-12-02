@@ -1,0 +1,19 @@
+{
+  "entryCount": 3,
+  "entries": [
+    {
+      "name": "computeApps/",
+      "size": 0
+    },
+    {
+      "name": "computeApps/MyApp.computeApp",
+      "size": 190,
+      "sha256": "911d37d55cbdcbe110870d33fcc8b285b24e69d3939283edd790d02c098e8683"
+    },
+    {
+      "name": "package.xml",
+      "size": 226,
+      "sha256": "d974c1eb4b38753ba6e62134eb84c331739ee5a2bbac28e614263113cbfee646"
+    }
+  ]
+}

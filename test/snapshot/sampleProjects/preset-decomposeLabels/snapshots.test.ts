@@ -19,6 +19,7 @@ import {
   compareTwoXml,
   fileSnap,
   mdapiToSource,
+  zipSnap,
   sourceToMdapi,
   MDAPI_OUT,
   dirsAreIdentical,
@@ -57,6 +58,10 @@ describe('decomposed custom labels', () => {
       fs.promises.readFile(path.join(testDir, MDAPI_OUT, 'labels', 'CustomLabels.labels'), 'utf8'),
     ]);
     compareTwoXml(old, updated);
+  });
+
+  it('verify zip contents', async () => {
+    await zipSnap(testDir);
   });
 
   after(async () => {

@@ -141,6 +141,26 @@ describe('D360SourceAdapter', () => {
       ).to.deep.equal(['DataModelObjectRelationship:default.Order_Customer']);
     });
 
+    it('should keep the dots in a relationship name', () => {
+      const name = 'ssot__Account__dlm.ssot__Id__c_ssot__Individual__dlm.ssot__FirstName__c';
+      const resolveIn = (dirPath: string): string[] =>
+        ComponentSet.fromSource({
+          fsPaths: [dirPath],
+          tree: new VirtualTreeContainer([{ dirPath, children: files(name) }]),
+          registry,
+        })
+          .getSourceComponents()
+          .toArray()
+          .map((c) => `${c.type.name}:${c.fullName}`);
+
+      expect(resolveIn(join('force-app', 'd360', 'dataModelObjectRelationships'))).to.deep.equal([
+        `DataModelObjectRelationship:${name}`,
+      ]);
+      expect(
+        resolveIn(join('force-app', 'd360', 'dataspace', 'default', 'dataModelObjectRelationships'))
+      ).to.deep.equal([`DataModelObjectRelationship:default.${name}`]);
+    });
+
     it('should leave the standard FieldSrcTrgtRelationship type as it is', () => {
       const dirPath = join('force-app', 'main', 'default', 'fieldSrcTrgtRelationships');
       const tree = new VirtualTreeContainer([

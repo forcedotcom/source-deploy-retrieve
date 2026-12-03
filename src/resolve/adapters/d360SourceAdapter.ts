@@ -13,11 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { join, sep } from 'node:path';
+import { basename, extname, join, sep } from 'node:path';
 import { Lifecycle } from '@salesforce/core/lifecycle';
 import { Messages } from '@salesforce/core/messages';
 import { SfError } from '@salesforce/core/sfError';
-import { baseName } from '../../utils/path';
 import { SourcePath } from '../../common/types';
 import { MetadataType } from '../../registry/types';
 import { MetadataXml } from '../types';
@@ -160,9 +159,7 @@ export class D360SourceAdapter extends MixedContentSourceAdapter {
     const contentPath = this.trimPathToContent(trigger);
     // The `<name>.meta.json` sidecar is part of its sibling payload component, not a component of
     // its own. Skip it here so resolution never yields a spurious component; the transformer emits
-    // the sidecar alongside the payload. This exclusion is REQUIRED: `baseName` splits on the first
-    // `.`, so `<name>.json` and `<name>.meta.json` both reduce to `<name>` — without it the sidecar
-    // would resolve to the same dataspace-scoped name as the payload and collide.
+    // the sidecar alongside the payload. Without this, the sidecar would resolve as a second component.
     if (contentPath.endsWith(METADATA_SIDECAR_SUFFIX)) {
       return undefined;
     }
@@ -204,13 +201,15 @@ export class D360SourceAdapter extends MixedContentSourceAdapter {
   /**
    * Build `<dataspace>.<name>` from a path shaped like
    * `.../d360/dataspace/<dataspace>/<typeDir>/<name>.json`. Types that aren't dataspace-scoped
-   * sit directly under `d360/<typeDir>/` and keep their bare `<name>`.
+   * sit directly under `d360/<typeDir>/` and keep their bare `<name>`. Only the `.json` suffix is
+   * removed, so a name with dots in it, such as a relationship
+   * `<sourceObject>.<sourceField>_<targetObject>.<targetField>`, is kept whole.
    */
   private calculateD360Name(contentPath: SourcePath): string {
     const pathParts = contentPath.split(sep);
     const typeFolderIndex = pathParts.lastIndexOf(this.type.directoryName);
     const isDataspaceScoped = typeFolderIndex > 1 && pathParts[typeFolderIndex - 2] === DATASPACE_FOLDER;
-    const shortName = baseName(contentPath);
+    const shortName = basename(contentPath, extname(contentPath));
     return isDataspaceScoped ? toDataspaceQualifiedName(pathParts[typeFolderIndex - 1], shortName) : shortName;
   }
 }

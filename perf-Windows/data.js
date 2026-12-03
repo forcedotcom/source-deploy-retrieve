@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796254660514,
+  "lastUpdate": 1796310842087,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -119426,6 +119426,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-win32",
             "value": 12753,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "aparna.goyal@salesforce.com",
+            "name": "Aparna Goyal",
+            "username": "aparnagoy"
+          },
+          "committer": {
+            "email": "aparna.goyal@salesforce.com",
+            "name": "Aparna Goyal",
+            "username": "aparnagoy"
+          },
+          "distinct": true,
+          "id": "a807c59742717c7af1cbdd929e2253281fa51b44",
+          "message": "fix: keep the dots in a D360 component name\n\nThe D360 adapter cut the name at the first dot of the file name, so a relationship named\nssot__Account__dlm.ssot__Id__c_ssot__Individual__dlm.ssot__FirstName__c resolved as\nssot__Account__dlm. Every relationship of an object got the same name, and a deploy by its full\nname found nothing to send.\n\nOnly the .json suffix is removed now, so the whole name is kept, inside a dataspace and outside one.",
+          "timestamp": "2026-12-03T10:10:09+05:30",
+          "tree_id": "9e48d3437e81a354662ff29016685a4ac8b0655d",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/a807c59742717c7af1cbdd929e2253281fa51b44"
+        },
+        "date": 1796310823378,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-win32",
+            "value": 583,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-win32",
+            "value": 4384,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-win32",
+            "value": 3819,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-win32",
+            "value": 8128,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-win32",
+            "value": 1001,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-win32",
+            "value": 9226,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-win32",
+            "value": 7759,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-win32",
+            "value": 9832,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-win32",
+            "value": 1689,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-win32",
+            "value": 16072,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-win32",
+            "value": 14103,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-win32",
+            "value": 17078,
             "unit": "ms"
           }
         ]

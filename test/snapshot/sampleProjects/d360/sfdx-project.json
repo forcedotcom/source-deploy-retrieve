@@ -1,0 +1,11 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    }
+  ],
+  "name": "d360",
+  "namespace": "",
+  "sourceApiVersion": "68.0"
+}

@@ -1,0 +1,9 @@
+{
+  "componentType": "DataModelObjectRelationship",
+  "componentName": "Order_to_Account",
+  "dataspaceName": "default",
+  "requires": [],
+  "deploysWith": [],
+  "dependsOn": [],
+  "outputObjects": []
+}

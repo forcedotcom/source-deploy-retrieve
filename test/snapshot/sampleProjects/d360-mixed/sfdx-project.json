@@ -1,0 +1,11 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    }
+  ],
+  "name": "d360-mixed",
+  "namespace": "",
+  "sourceApiVersion": "68.0"
+}

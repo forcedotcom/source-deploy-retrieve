@@ -1,0 +1,9 @@
+{
+  "componentType" : "DataModelObject",
+  "componentName" : "AccountPlan_std__dlm",
+  "dataspaceName" : "default",
+  "requires" : [ ],
+  "deploysWith" : [ ],
+  "dependsOn" : [ ],
+  "outputObjects" : [ ]
+}

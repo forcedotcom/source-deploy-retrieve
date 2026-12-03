@@ -1,0 +1,9 @@
+{
+  "componentType": "DataModelObject",
+  "componentName": "sales_Order__dlm",
+  "dataspaceName": "sales",
+  "requires": [],
+  "deploysWith": [],
+  "dependsOn": [],
+  "outputObjects": []
+}

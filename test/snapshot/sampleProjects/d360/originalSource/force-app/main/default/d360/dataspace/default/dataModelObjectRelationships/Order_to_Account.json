@@ -1,0 +1,6 @@
+{
+  "developerName": "Order_to_Account",
+  "fromObjectDeveloperName": "Order__dlm",
+  "toObjectDeveloperName": "Account__dlm",
+  "cardinality": "ManyToOne"
+}

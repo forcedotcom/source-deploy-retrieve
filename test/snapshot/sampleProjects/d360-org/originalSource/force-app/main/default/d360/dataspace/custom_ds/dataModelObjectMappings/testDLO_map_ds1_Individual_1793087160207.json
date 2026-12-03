@@ -1,0 +1,22 @@
+{
+  "name" : "testDLO_map_ds1_Individual_1793087160207",
+  "label" : "testDLO_map_ds1_Individual_1793087160207",
+  "sourceEntityDeveloperName" : "testDLO__dll",
+  "targetEntityDeveloperName" : "ds1_Individual__dlm",
+  "fieldPairs" : [ {
+    "sourceFieldDeveloperName" : "f2__c",
+    "targetFieldDeveloperName" : "AffiliationsText__c"
+  }, {
+    "sourceFieldDeveloperName" : "DataSource__c",
+    "targetFieldDeveloperName" : "DataSourceId__c"
+  }, {
+    "sourceFieldDeveloperName" : "DataSourceObject__c",
+    "targetFieldDeveloperName" : "DataSourceObjectId__c"
+  }, {
+    "sourceFieldDeveloperName" : "f1__c",
+    "targetFieldDeveloperName" : "Id__c"
+  }, {
+    "sourceFieldDeveloperName" : "InternalOrganization__c",
+    "targetFieldDeveloperName" : "InternalOrganizationId__c"
+  } ]
+}

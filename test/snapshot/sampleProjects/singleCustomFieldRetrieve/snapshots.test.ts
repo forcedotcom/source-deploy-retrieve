@@ -15,7 +15,6 @@
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import * as os from 'node:os';
 import { expect } from 'chai';
 import { MetadataConverter } from '../../../../src/convert/metadataConverter';
 import { ComponentSetBuilder } from '../../../../src/collections/componentSetBuilder';
@@ -269,7 +268,7 @@ const validateSourceDir = async (dir: string): Promise<void> => {
   for (const file of sourceFiles) {
     if (file.endsWith('.object-meta.xml')) {
       const content = fs.readFileSync(file, 'utf8');
-      expect(content.split(os.EOL).length).to.be.greaterThanOrEqual(64);
+      expect(content.split(/\r?\n/).length).to.be.greaterThanOrEqual(64);
     }
     await fileSnap(file, testOriginalDir, testDir);
   }

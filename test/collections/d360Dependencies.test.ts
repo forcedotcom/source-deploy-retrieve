@@ -438,6 +438,25 @@ describe('expandD360ComponentSet with unusual projects', () => {
     ]);
   });
 
+  it('should fail with the sidecar path when a sidecar is not valid JSON', () => {
+    const sidecar = join(D360_DIR, 'dataLakeObjects', 'brokenDlo__dll.meta.json');
+    const tree = new VirtualTreeContainer([
+      { dirPath: 'force-app', children: ['d360'] },
+      { dirPath: D360_DIR, children: ['dataLakeObjects'] },
+      {
+        dirPath: join(D360_DIR, 'dataLakeObjects'),
+        children: [
+          { name: 'brokenDlo__dll.json', data: Buffer.from('{}') },
+          { name: 'brokenDlo__dll.meta.json', data: Buffer.from('{ "componentType": "DataLakeObject",') },
+        ],
+      },
+    ]);
+
+    expect(() => expandFrom(tree, ['force-app'], 'DataLakeObject', 'brokenDlo__dll'))
+      .to.throw(`DataLakeObject:brokenDlo__dll: The sidecar ${sidecar} isn't valid JSON`)
+      .with.property('name', 'D360SidecarError');
+  });
+
   describe('a peer in another package directory', () => {
     const otherD360Dir = join('other-app', 'd360');
     const tree = new VirtualTreeContainer([

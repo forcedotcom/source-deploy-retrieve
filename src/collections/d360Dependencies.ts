@@ -17,6 +17,7 @@ import { Readable } from 'node:stream';
 import { Lifecycle } from '@salesforce/core/lifecycle';
 import { Logger } from '@salesforce/core/logger';
 import { Messages } from '@salesforce/core/messages';
+import { SfError } from '@salesforce/core/sfError';
 import { RegistryAccess } from '../registry/registryAccess';
 import { MetadataType } from '../registry/types';
 import { MetadataResolver } from '../resolve/metadataResolver';
@@ -83,6 +84,10 @@ const isD360 = (component: MetadataComponent): boolean => isD360Type(component.t
 /** A requested name with no local source behind it, e.g. one that still has to be resolved. */
 const isNameOnly = (component: MetadataComponent): boolean => !(component instanceof SourceComponent);
 
+/**
+ * Reads a JSON file next to a component. A missing file reads as undefined. A file that isn't valid JSON
+ * stops the deploy, since the components the sidecar names can't be known and would be left out.
+ */
 const readJson = <T>(component: SourceComponent, path: string | undefined): T | undefined => {
   if (!path || !component.tree.exists(path)) {
     return undefined;
@@ -90,7 +95,10 @@ const readJson = <T>(component: SourceComponent, path: string | undefined): T | 
   try {
     return JSON.parse(component.tree.readFileSync(path).toString()) as T;
   } catch {
-    return undefined;
+    throw new SfError(
+      messages.getMessage('error_d360_invalid_sidecar', [`${component.type.name}:${component.fullName}`, path]),
+      'D360SidecarError'
+    );
   }
 };
 

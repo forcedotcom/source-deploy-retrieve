@@ -256,6 +256,10 @@ If the type is available via Metadata API but not in the registry
 
 D360 components can't be deleted: %s. Leave them out of the delete and try again.
 
+# error_d360_invalid_sidecar
+
+%s: The sidecar %s isn't valid JSON, so the components it deploys together with can't be read. Retrieve the component again to restore it.
+
 # error_d360_missing_sidecar
 
 %s: The %s sidecar %s is missing. A Data Cloud component deploys as its .json file together with its .meta.json sidecar. Retrieve the component again to restore it.

@@ -263,6 +263,50 @@ describe('computeSourceBundle', () => {
         }
       }
     });
+    it('keeps .python-version and .gitignore through a deploy and retrieve round trip', async () => {
+      await writeFile(join(appDir, 'api-spec.yaml'), 'openapi: 3.0.0');
+      await writeFile(join(appDir, 'main.py'), 'safe');
+      await writeFile(join(appDir, '.python-version'), '3.13\n');
+      await writeFile(join(appDir, '.gitignore'), '__pycache__/\n');
+      await writeFile(join(appDir, '.env'), 'SECRET=1');
+
+      const bundle = await packageComputeBundle(appDir, 'MyApp');
+      // Procfile, api-spec.yaml, main.py, .python-version and .gitignore; .env stays out.
+      expect(bundle.fileCount).to.equal(5);
+      const output = join(tempDir, 'dotfile-output');
+      await unpackComputeBundle(await serverDownload(bundle.buffer), output);
+      expect(await readFile(join(output, '.python-version'), 'utf8')).to.equal('3.13\n');
+      expect(await readFile(join(output, '.gitignore'), 'utf8')).to.equal('__pycache__/\n');
+      try {
+        await access(join(output, '.env'));
+        expect.fail('.env should not be bundled');
+      } catch (err) {
+        expect((err as NodeJS.ErrnoException).code).to.equal('ENOENT');
+      }
+    });
+
+    it('keeps .python-version and .gitignore even when .forceignore ignores dotfiles', async () => {
+      await writeFile(join(appDir, 'api-spec.yaml'), 'openapi: 3.0.0');
+      await writeFile(join(appDir, '.forceignore'), '**/.*\n.python-version\n.gitignore\n');
+      await writeFile(join(appDir, '.python-version'), '3.13\n');
+      await writeFile(join(appDir, '.gitignore'), '__pycache__/\n');
+
+      const bundle = await packageComputeBundle(appDir, 'MyApp');
+      // Procfile, api-spec.yaml, .python-version and .gitignore.
+      expect(bundle.fileCount).to.equal(4);
+    });
+
+    it('only keeps the allowed dotfiles at the app root', async () => {
+      await writeFile(join(appDir, 'api-spec.yaml'), 'openapi: 3.0.0');
+      await mkdir(join(appDir, 'lib'), { recursive: true });
+      await writeFile(join(appDir, 'lib', '.python-version'), '3.13\n');
+      await writeFile(join(appDir, '.npmrc'), '//registry:_authToken=secret');
+
+      const bundle = await packageComputeBundle(appDir, 'MyApp');
+      // Procfile and api-spec.yaml only.
+      expect(bundle.fileCount).to.equal(2);
+    });
+
     it('should package app directory into a bundle', async () => {
       await writeFile(join(appDir, 'api-spec.yaml'), 'openapi: 3.0.0\ninfo:\n  title: test');
       await writeFile(join(appDir, 'MyApp.computeApp-meta.xml'), '<ComputeApp/>');

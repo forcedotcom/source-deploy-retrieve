@@ -30,6 +30,9 @@ const logger = Logger.childFromRoot('computeSourceBundle');
 // Compute source bundles are app source, not dependency caches or compiled artifacts.
 // Cap the gzip layer and the tar entries retained in memory when unpacking.
 export const MAX_COMPRESSED_BYTES = 40 * 1024 * 1024;
+// Hidden files the build reads (the Python version pin) or the app keeps (.gitignore).
+// Every other hidden file or folder stays out of the upload so secrets such as .env are never sent.
+const BUILD_DOTFILES: ReadonlySet<string> = new Set(['.python-version', '.gitignore']);
 const MAX_TAR_BYTES = 64 * 1024 * 1024;
 const MAX_ENTRY_BYTES = 16 * 1024 * 1024;
 const MAX_TOTAL_ENTRY_BYTES = 40 * 1024 * 1024;
@@ -73,7 +76,7 @@ export async function packageComputeBundle(
   const excluded = new Set([metaFileName, '.forceignore']);
   // These files are consumed at build/runtime (and Procfile is checked above), so a broad
   // .forceignore must not remove them from the nested source archive.
-  const alwaysIncluded = new Set(['api-spec.yaml', 'project.toml', 'Procfile']);
+  const alwaysIncluded = new Set(['api-spec.yaml', 'project.toml', 'Procfile', ...BUILD_DOTFILES]);
   // The app's nearest .forceignore and the project-root .forceignore each match paths
   // relative to their own directory, so keep one instance per directory. Neither search
   // goes above the project root, so a stray file in a parent folder or home directory
@@ -314,7 +317,9 @@ async function listFilesRecursive(base: string, accepts: (file: string) => boole
   async function walk(dir: string): Promise<void> {
     const entries = await readdir(dir, { withFileTypes: true });
     for (const entry of entries) {
-      if (entry.name.startsWith('.')) continue;
+      // Hidden files and folders (.env, .git, ...) are never bundled, except the named
+      // build files that sit directly in the app folder.
+      if (entry.name.startsWith('.') && !(dir === base && entry.isFile() && BUILD_DOTFILES.has(entry.name))) continue;
       const full = join(dir, entry.name);
       if (entry.isDirectory()) {
         // eslint-disable-next-line no-await-in-loop

@@ -1,3 +1,12 @@
+# [13.15.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.14.5...13.15.0) (2026-12-03)
+
+
+### Features
+
+* **W-24908697:** support enrichment metadata (resolve and convert) ([#1883](https://github.com/forcedotcom/source-deploy-retrieve/issues/1883)) ([a181b28](https://github.com/forcedotcom/source-deploy-retrieve/commit/a181b28a0b703f5a894380efadb4e4d2e1955684)), closes [#1875](https://github.com/forcedotcom/source-deploy-retrieve/issues/1875) [#1882](https://github.com/forcedotcom/source-deploy-retrieve/issues/1882)
+
+
+
 ## [13.14.5](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.14.4...13.14.5) (2026-12-02)
 
 

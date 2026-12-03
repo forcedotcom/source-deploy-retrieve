@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796330053245,
+  "lastUpdate": 1796331952478,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -125118,6 +125118,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-linux",
             "value": 8216,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "katy.bowman@salesforce.com",
+            "name": "Katy Bowman",
+            "username": "k80bowman"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "e6bc2f7d0a526bf2168b93b232304c1a40faed1c",
+          "message": "feat(W-24908697): resolve and convert enrichment files (#1882)\n\n* feat: resolve enrichment files in the source and metadata layouts\n\nAdds a registry lookup by target and enrichment directory, an enrichment type attempt in\n\nthe resolver, a walk into an object enrichments folder, and an enrichment source adapter.\n\n* feat: convert enrichment files between the source and metadata layouts\n\nAdd an enrichment transformer that maps objects/<Obj>/enrichments/<dir>/<file> to the flat\n\nobjects/enrichments/<dir>/<file> layout and back, with no -meta.xml and unchanged content.\n\n* refactor: address review feedback on enrichment convert\n\nDrop the unused metadataName helpers, trim the dotted file path test to the no-throw case,\n\ncheck the enrichment definition before the file, and note why toMetadataFormat does not validate.",
+          "timestamp": "2026-12-03T14:04:21-07:00",
+          "tree_id": "5b52fc2da923db18818b50cd2f1763cbb6b364f9",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/e6bc2f7d0a526bf2168b93b232304c1a40faed1c"
+        },
+        "date": 1796331943285,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-linux",
+            "value": 227,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-linux",
+            "value": 1217,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-linux",
+            "value": 1317,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-linux",
+            "value": 1927,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-linux",
+            "value": 386,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-linux",
+            "value": 2423,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-linux",
+            "value": 2972,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-linux",
+            "value": 2467,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-linux",
+            "value": 564,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-linux",
+            "value": 4120,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-linux",
+            "value": 5705,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-linux",
+            "value": 4628,
             "unit": "ms"
           }
         ]

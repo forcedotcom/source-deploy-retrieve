@@ -136,6 +136,22 @@ export type MetadataType = {
   supportsPartialDelete?: boolean;
 
   /**
+   * Marks an enrichment (meta-metadata) type, which is a top-level type attached to a target type's component.
+   * Set only on enrichment types, whose names are `<targetType>.<enrichmentType>`.
+   *
+   * __Example:__ `CustomObject.PilotAIGeneratedDescriptionEnrichment`, with the API directory
+   * `objects/enrichments/aiGeneratedDescriptions`.
+   */
+  enrichment?: {
+    /** Registered name of the type the enrichment is attached to, e.g. `CustomObject` */
+    targetType: string;
+    /** API directory of the target type, e.g. `objects` */
+    targetDirectory: string;
+    /** Last segment of the enrichment's API directory, e.g. `aiGeneratedDescriptions` */
+    directory: string;
+  };
+
+  /**
    * Whenever this type is requested, return the aliasFor type instead
    */
   aliasFor?: string;
@@ -162,7 +178,8 @@ export type MetadataType = {
       | 'default'
       | 'partiallyDecomposed'
       | 'uiBundles'
-      | 'computeApp';
+      | 'computeApp'
+      | 'enrichment';
     transformer?:
       | 'decomposed'
       | 'staticResource'
@@ -173,7 +190,8 @@ export type MetadataType = {
       | 'decomposeExternalServiceRegistration'
       | 'uiBundle'
       | 'profile'
-      | 'computeApp';
+      | 'computeApp'
+      | 'enrichment';
     decomposition?: 'topLevel' | 'folderPerType';
     recomposition?: 'startEmpty';
     transport?: TransportName;

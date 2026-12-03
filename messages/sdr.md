@@ -54,6 +54,10 @@ Missing transformer '%s' for metadata type '%s'
 
 Missing metadata type definition in registry for id '%s'.
 
+# error_missing_enrichment_definition
+
+Type %s uses the enrichment transformer but has no enrichment definition in the registry.
+
 # error_missing_child_type_definition
 
 Type %s does not have a child type definition %s.

@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796332214828,
+  "lastUpdate": 1796336885032,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -119930,6 +119930,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-win32",
             "value": 10567,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "1200364+sfdcmatt@users.noreply.github.com",
+            "name": "sfdcmatt",
+            "username": "sfdcmatt"
+          },
+          "committer": {
+            "email": "1200364+sfdcmatt@users.noreply.github.com",
+            "name": "sfdcmatt",
+            "username": "sfdcmatt"
+          },
+          "distinct": true,
+          "id": "6318fd6a26d830d9ccac5d60844fc21c610e4f38",
+          "message": "fix: dedupe profile merge entries in linear time and skip merging single-piece profiles",
+          "timestamp": "2026-11-04T18:44:55-07:00",
+          "tree_id": "f3216db4dcfeefa2d4ff0ef30aa9588aedec1908",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/6318fd6a26d830d9ccac5d60844fc21c610e4f38"
+        },
+        "date": 1796336870488,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-win32",
+            "value": 507,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-win32",
+            "value": 3233,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-win32",
+            "value": 2750,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-win32",
+            "value": 5577,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-win32",
+            "value": 688,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-win32",
+            "value": 6722,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-win32",
+            "value": 6111,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-win32",
+            "value": 6769,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-win32",
+            "value": 1163,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-win32",
+            "value": 11766,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-win32",
+            "value": 11139,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-win32",
+            "value": 12372,
             "unit": "ms"
           }
         ]

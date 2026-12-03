@@ -309,6 +309,7 @@ describe('will run preset tests', () => {
                 'digitalExperience',
                 'uiBundles',
                 'computeApp',
+                'enrichment',
               ]).includes(type.strategies?.adapter);
             });
           });

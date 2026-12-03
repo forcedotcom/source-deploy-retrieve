@@ -32,6 +32,7 @@ describe('enrichment registry entries', () => {
         suffix: 'aigenerateddescription',
         directoryName: 'objects/enrichments/aiGeneratedDescriptions',
         inFolder: false,
+        strategies: { adapter: 'enrichment', transformer: 'enrichment' },
         enrichment: { targetType: 'CustomObject', targetDirectory: 'objects', directory: 'aiGeneratedDescriptions' },
       });
     });
@@ -61,6 +62,17 @@ describe('enrichment registry entries', () => {
   describe('RegistryAccess.getEnrichmentTypes', () => {
     it('lists the types that have the enrichment property', () => {
       expect(registryAccess.getEnrichmentTypes().map((t) => t.name)).to.deep.equal([FIRST_TYPE]);
+    });
+  });
+
+  describe('RegistryAccess.getEnrichmentType', () => {
+    it('finds the shipped type by target directory and enrichment directory', () => {
+      expect(registryAccess.getEnrichmentType('objects', 'aiGeneratedDescriptions')?.name).to.equal(FIRST_TYPE);
+    });
+
+    it('returns undefined when no entry matches', () => {
+      expect(registryAccess.getEnrichmentType('fields', 'aiGeneratedDescriptions')).to.equal(undefined);
+      expect(registryAccess.getEnrichmentType('objects', 'nope')).to.equal(undefined);
     });
   });
 

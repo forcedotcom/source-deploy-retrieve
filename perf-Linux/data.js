@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796310453118,
+  "lastUpdate": 1796313686915,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -124782,6 +124782,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-linux",
             "value": 6604,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "160535630+aparnagoy@users.noreply.github.com",
+            "name": "aparnagoy",
+            "username": "aparnagoy"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "ebc38cbdc1eb67e3e85c8549c2900f7e9f413595",
+          "message": "[Feat] Support Data Cloud DataSpace-scoped Metadata Types (#1839)\n\n* feat: support Data Cloud dataspace-scoped metadata types\n\nAdd SDR support for Data Cloud dataspace-scoped metadata (CalculatedInsight,\nDataModelObject). Their on-disk shape differs from every existing type: each\ncomponent is a pair of generic .json files - a payload <name>.json and a\n<name>.meta.json sidecar - nested under a d360/dataspace/<dataspace>/<typeDir>/\nwrapper, with no -meta.xml. The component fullName is dataspace-scoped\n(<dataspace>.<name>).\n\n- registry: register the two types with dataspaceScoped adapter/transformer\n  strategies and index the `json` suffix so bare .json files resolve as metadata.\n- resolve: DataspaceScopedSourceAdapter derives the <dataspace>.<name> fullName\n  from the path and folds the .meta.json sidecar into its payload component.\n- convert: DataspaceScopedMetadataTransformer preserves the full d360/... path in\n  both directions and co-writes the sidecar alongside the payload.\n- collections: expandDataspaceScopedComponentSet builds the minimal deploy closure\n  from each component's sidecar retrieveWith set.\n\n* refactor: rename dataspace-scoped adapter, transformer, and closure to D360\n\n* feat: register more Data Cloud types and keep peer-only types out of package.xml\n\nAdd DataLakeObject, DataspaceMember, DataModelObjectMapping, SecondaryIndex,\nDataStreamBundle and DataConnection, and use the plural directory names the\nMetadata API writes (calculatedInsights, dataModelObjects, ...).\n\nAdd an excludeFromManifest registry flag and ComponentSet.addWithoutManifestEntry\nso components that only deploy as part of another one travel as files without\ntheir own package.xml entry.\n\n* feat: deploy Data Cloud components for a single dataspace\n\nAccept <dataspace>.<name> on deploy for components stored outside any dataspace\n(e.g. DataLakeObject:default.myDlo__dll, DataStreamBundle:default.myStream), the\nsame name retrieve accepts. The local component is resolved by its bare name,\npackage.xml keeps the requested name, and the retrieveWith closure is limited to\nthat dataspace.\n\nMatch retrieveWith entries by type and name, so components of different types\nthat share a name are told apart, and honour the dataspace a reference names.\n\n* feat: keep one sidecar per Data Cloud component across dataspaces\n\nA component outside any dataspace, such as a Data Lake Object, is stored once but\ncan be retrieved through several dataspaces. On retrieve, its payload is\noverwritten and its .meta.json is merged with the local copy: retrieveWith\nentries of the dataspaces the retrieve covers are replaced, and those of other\ndataspaces are kept.\n\nOn deploy for one dataspace, the closure skips entries that name another\ndataspace, and the sidecar is sent with retrieveWith trimmed to the requested\ndataspaces. The local file is left unchanged.\n\n* fix: match a bare Data Lake Object from a dataspace-named reference\n\nA Data Stream bundle names its Data Lake Object with the dataspace it uses\nit in, but the DLO is stored outside every dataspace, so its sidecar has\nnone. The closure only matched a peer whose dataspace equalled the one the\nreference named, so it dropped the DLO and the deploy failed for a missing\ncomponent. A reference that names a dataspace now also matches a peer\nstored outside every dataspace.\n\n* feat: register the remaining Data Cloud metadata types\n\nAdds DataTransform, ActivationTarget, DataAction, DataActionTarget,\nDataGraph, IdentityResolution, MarketSegment and MarketSegmentActivation\nto the registry, with the d360 adapter and transformer and strict\ndirectory names, matching the existing Data Cloud types.\n\n* fix: resolve dataspace-qualified names in a manifest\n\nA manifest entry such as DataLakeObject:default.myDlo__dll matched no local\nsource, because the component is stored once under its bare name. Resolve\nmanifest entries the same way metadata entries already are, so the local\ncomponent is found and the manifest keeps the requested name.\n\n* fix: reject Data Cloud files that are not under a d360 folder\n\nA Data Cloud file outside a d360 folder used to resolve, then convert back onto\nits own path. The adapter now rejects it with a clear error. The transformer uses\nthe same layout check, so a dataspace named d360 no longer confuses the path.\n\n* fix: retrieve Data Cloud components onto their existing files\n\nThe transformer ignored mergeWith and always wrote under main/default, so a\ncomponent stored anywhere else got a second copy and its sidecar was never\nmerged. It now writes over the component's own files, wherever they are.\n\n* fix: stop a Data Cloud deploy when a sidecar is missing\n\nA payload whose .meta.json sidecar was deleted used to be sent on its own, and\nthe org then rejected it. The conversion now fails first, naming the missing\nfile and how to restore it.\n\n* fix: give a component its manifest entry back when added again\n\nCalling add() after addWithoutManifestEntry() kept the component out of the\nmanifest. add() now clears that, so the last call decides.\n\n* fix: keep a bare name in the manifest when a dataspace name is also requested\n\nAsking for both myDlo__dll and default.myDlo__dll re-added the local component\nwithout a manifest entry, which dropped myDlo__dll from package.xml. A component\nalready in the set is now left as is.\n\n* fix: expand the Data Cloud deploy closure in the set it is given\n\nexpandD360ComponentSet built a new set, which lost destructive changes, the API\nversions, and wildcard entries. It now adds the peers to the set it is given and\nreturns that set. Components marked for delete are not walked, and a peer\nalready in the set keeps what the caller asked for it.\n\n* docs: describe the Data Cloud adapter, transformer, and excludeFromManifest\n\n* refactor: find Data Cloud deploy peers by path\n\nThe layout under a d360 folder is fixed, so a retrieveWith entry gives the\npath of each candidate peer. Only those paths are checked now, instead of\nresolving the whole project to build a lookup index.\n\nexpandD360ComponentSet takes the set to expand and the registry. A peer is\nstill matched on its sidecar type and name, and its dataspace now comes\nfrom its path.\n\n* fix: make the Data Cloud deploy expansion safe to run twice\n\nA peer an earlier expansion added has no manifest entry of its own. It is\nno longer seeded again, since walking a peer outside every dataspace from\nscratch would pull peers from dataspaces it was not reached in.\n\nComponentSet.isWithoutManifestEntry tells such a component apart.\n\n* feat: expand Data Cloud deploy peers when building a set for a deploy\n\nComponentSetBuilder.build takes a forDeploy option. With it, the\nData Cloud components that deploy together with the requested ones are\nadded while the set is built, so the deploy start and its preview list\nthe same components.\n\nRetrieve and delete leave the option off and build the set as before.\n\n* feat: add Data Cloud deploy peers in ComponentSet.deploy\n\nA set that was not built for a deploy, such as one from source tracking or\nfrom a direct caller, still gets the Data Cloud components that deploy\ntogether with the requested ones. A set built for a deploy already has\nthem, and expanding it again adds nothing.\n\n* docs: describe how Data Cloud deploy peers are found and when\n\n* refactor: rename the Data Cloud sidecar field retrieveWith to deploysWith\n\nThe sidecar field that lists the components deployed together with a Data Cloud\ncomponent is now deploysWith, matching the field the org writes on retrieve.\n\n* refactor: rename the Data Cloud DataStreamBundle type to DataStream\n\nThe type is named for the component it holds. Its files now live under dataStreams.\n\n* feat: register the Data Cloud DataModelObjectRelationship type\n\nA custom relationship between two Data Model Objects is retrieved under\nd360/dataspace/<dataspace>/dataModelObjectRelationships and deployed through the deploysWith of\nits source Data Model Object. It is never listed in package.xml.\n\n* test: refer to data streams, not bundles, in the Data Cloud closure tests\n\n* fix: skip Data Cloud files outside a d360 folder with a warning\n\nA file in a folder that shares a Data Cloud type's name, such as a test fixture under\nforce-app/test/fixtures/dataConnections, used to throw and stop the whole project from\nresolving. It is now skipped with a warning, as it is on main, and the rest of the project\nresolves as before.\n\n* fix: warn when a Data Cloud deploy peer is not found\n\nA deploysWith entry that named nothing in the component's d360 folder was dropped with only\na debug log, so a missing peer, or one in another package directory, silently fell out of the\ndeploy. It now raises a warning that names the component, the peer and the folder searched.\nEach one is reported once per set, since a deploy can expand the same set again.\n\n* test: resolve every Data Cloud type in and outside a dataspace\n\nCovers each of the 17 registered Data Cloud types: it resolves to its own type under\nd360/dataspace/<dataspace>/ and under d360/, and only the four types sent with another\ncomponent are kept out of the manifest.\n\n* fix: refuse a deploy that deletes D360 components\n\nD360 components can't be deleted through the Metadata API. ComponentSet.deploy now throws\nD360DeleteError, naming each D360 component marked for delete, before anything is sent to the\norg. A deploy that deletes only other components goes through as before.\n\n* fix: drop old D360 peers of a dataspace the retrieve covered\n\nA D360 component outside every dataspace keeps one sidecar for all the\ndataspaces it was retrieved through. The merge only counted a dataspace\nas covered when the org returned a peer in it, so a dataspace with no\npeers left kept its old ones.\n\nThe merge now reads the package.xml the org returns with the retrieve:\n- <dataspace>.<name> asked for: that dataspace is covered, even empty.\n- The bare name asked for: the retrieved sidecar is written as is.\n- No package.xml, or the component was not asked for: unchanged.\n\n* test: add a D360 snapshot project for resolve, convert, deploy, retrieve and delete\n\nOne Data Lake Object in two dataspaces, each with its own peers, and a shared index.\nThe snapshots show what each deploy sends, how a retrieve for one dataspace is written\ninto the project, and that a delete is refused before anything is sent.\n\n* feat: list the components a deploy sends with ComponentSet.getComponentsToDeploy\n\nThe deploy closure is now a property of the set, so it works however the set was built,\nincluding sets built by hand with new ComponentSet() and add(), as source tracking does.\n\ngetComponentsToDeploy() returns what a deploy sends without changing the set: D360 components\nwith their peers, and a <dataspace>.<name> request under that name with the local file sent\nfor it, listed once. Other members are listed as iterating the set lists them.\n\ndeploy() and the view share the same closure step, so preview and deploy can't drift apart.\n\n* test: add a D360 snapshot project built from files an org returned\n\nThe project holds one Data Lake Object and everything an org retrieve returned\nwith it: its members of the default and custom_ds dataspaces, the data model\nobjects, mappings and relationship in each, and the secondary index they share.\nThe files keep the current sidecar shape. Only the object name was shortened.\n\nThe tests resolve the project, convert it to a package and back without change,\nand check that a deploy of the object in each dataspace sends that dataspace's\npeers while package.xml names only the request.\n\n* test: keep the D360 org files in the snapshot project as the org returned them\n\nThe pre-commit formatter rewrote the JSON the org returned, so the package a\ndeploy sends no longer matched the files on disk. Leave those files out of\nprettier and restore them byte for byte.\n\n* test: cover D360 peers that name each other or sit in another package directory\n\nA DLO and a data model object that each list the other deploy once each. A peer stored in another\npackage directory isn't pulled in, and the deploy warns that it was left out.\n\n* fix: stop a D360 deploy when a sidecar isn't valid JSON\n\nA sidecar that couldn't be parsed was read as having no peers, so the deploy went ahead without\nthem. The deploy now fails, naming the component and the sidecar, and asks to retrieve it again.\n\n* feat: say when .forceignore leaves a D360 peer out of a deploy\n\nA peer that .forceignore excludes was reported as not found. It now gets its own warning that names\nthe ignored file, so leaving a peer out on purpose reads differently from a missing one.\n\n* docs: say D360 instead of Data Cloud in D360 messages, comments and tests\n\n* test: show D360 files leave the rest of a mixed project unchanged\n\nAdd a snapshot project with the D360 files of the d360 project next to an Apex class and a\ncustom object with a field.\n\nFor a request that names no D360 component, by name or by folder, the deploy set and the\npackage match the same project with its d360 folder removed, and no D360 warning is emitted.\nNext to a D360 request for one dataspace, the Apex and object files are unchanged. A delete\nof the Apex class still produces destructiveChangesPost.xml.\n\n* fix: keep the dots in a D360 component name\n\nThe D360 adapter cut the name at the first dot of the file name, so a relationship named\nssot__Account__dlm.ssot__Id__c_ssot__Individual__dlm.ssot__FirstName__c resolved as\nssot__Account__dlm. Every relationship of an object got the same name, and a deploy by its full\nname found nothing to send.\n\nOnly the .json suffix is removed now, so the whole name is kept, inside a dataspace and outside one.",
+          "timestamp": "2026-12-03T08:59:49-07:00",
+          "tree_id": "c52d19b80c079173e32ef41e0d89f986bc08ee52",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/ebc38cbdc1eb67e3e85c8549c2900f7e9f413595"
+        },
+        "date": 1796313677152,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-linux",
+            "value": 303,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-linux",
+            "value": 1447,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-linux",
+            "value": 1433,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-linux",
+            "value": 2071,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-linux",
+            "value": 352,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-linux",
+            "value": 2500,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-linux",
+            "value": 3469,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-linux",
+            "value": 2627,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-linux",
+            "value": 576,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-linux",
+            "value": 4407,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-linux",
+            "value": 6675,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-linux",
+            "value": 4595,
             "unit": "ms"
           }
         ]

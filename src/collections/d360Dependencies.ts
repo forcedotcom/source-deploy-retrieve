@@ -229,6 +229,9 @@ const withSidecarFor = (
 const getDataspace = (component: SourceComponent): string | undefined =>
   component.content ? getD360Location(component.content, component.type.directoryName)?.dataspace : undefined;
 
+/** The peers found for a `deploysWith` entry, and the candidate paths `.forceignore` excludes. */
+type PeerLookup = { peers: SourceComponent[]; ignored: SourcePath[] };
+
 /**
  * Finds the components a `deploysWith` entry points at, by path. The layout under a `d360` folder is
  * fixed, so an entry's type, name and dataspace give the path of each candidate directly, and only those
@@ -237,12 +240,13 @@ const getDataspace = (component: SourceComponent): string | undefined =>
  * A candidate is a peer when its sidecar names the same type and component as the entry, so a file
  * without a matching sidecar is never pulled in.
  *
- * Returns undefined when the entry doesn't apply to the dataspace being walked, and the peers found
- * otherwise, which is empty when the entry names nothing in the `d360` folder.
+ * Returns undefined when the entry doesn't apply to the dataspace being walked. Otherwise returns the
+ * peers found, which is empty when the entry names nothing in the `d360` folder, and the candidate paths
+ * that `.forceignore` excludes, so a peer left out on purpose is reported as such.
  */
 const createPeerFinder = (
   registry: RegistryAccess
-): ((from: SourceComponent, ref: ComponentRef, dataspace: string | undefined) => SourceComponent[] | undefined) => {
+): ((from: SourceComponent, ref: ComponentRef, dataspace: string | undefined) => PeerLookup | undefined) => {
   const types = new Map<string, MetadataType | undefined>();
   const getType = (name: string): MetadataType | undefined => {
     if (!types.has(name)) {
@@ -255,12 +259,14 @@ const createPeerFinder = (
   };
 
   const resolved = new Map<SourcePath, SourceComponent | undefined>();
+  const ignored = new Set<SourcePath>();
   const resolveAt = (tree: TreeContainer, path: SourcePath): SourceComponent | undefined => {
     if (!resolved.has(path)) {
-      const found = tree.exists(path)
-        ? new MetadataResolver(registry, tree).getComponentsFromPath(path).find(isD360)
-        : undefined;
-      resolved.set(path, found);
+      const resolver = new MetadataResolver(registry, tree);
+      resolved.set(path, tree.exists(path) ? resolver.getComponentsFromPath(path).find(isD360) : undefined);
+      if (resolver.forceIgnoredPaths.has(path)) {
+        ignored.add(path);
+      }
     }
     return resolved.get(path);
   };
@@ -277,34 +283,42 @@ const createPeerFinder = (
     const type = componentType ? getType(componentType) : undefined;
     const location = from.content ? getD360Location(from.content, from.type.directoryName) : undefined;
     if (!type || !name || !location) {
-      return [];
+      return { peers: [], ignored: [] };
     }
     const dataspaces = dataspaceName ?? dataspace;
-    return [undefined, ...(dataspaces ? [dataspaces] : getD360Dataspaces(from.tree, location.root))]
-      .map((ds) => resolveAt(from.tree, getD360ContentPath(location.root, type, name, ds)))
-      .filter((peer): peer is SourceComponent => {
-        const sidecar = peer ? readSidecar(peer) : undefined;
-        return sidecar?.componentType === componentType && sidecar?.componentName === name;
-      });
+    const paths = [undefined, ...(dataspaces ? [dataspaces] : getD360Dataspaces(from.tree, location.root))].map((ds) =>
+      getD360ContentPath(location.root, type, name, ds)
+    );
+    return {
+      peers: paths
+        .map((path) => resolveAt(from.tree, path))
+        .filter((peer): peer is SourceComponent => {
+          const sidecar = peer ? readSidecar(peer) : undefined;
+          return sidecar?.componentType === componentType && sidecar?.componentName === name;
+        }),
+      ignored: paths.filter((path) => ignored.has(path)),
+    };
   };
 };
 
 /**
- * A `deploysWith` entry that names nothing next to the component, keyed so each is reported once, with
- * its warning. Peers are only looked up in the component's own `d360` folder, so one in another package
- * directory isn't found either.
+ * A `deploysWith` entry the deploy leaves out, keyed so each is reported once, with its warning. Either
+ * `.forceignore` excludes the peer, or the entry names nothing next to the component. Peers are only
+ * looked up in the component's own `d360` folder, so one in another package directory isn't found either.
  */
-const missingPeer = (component: SourceComponent, ref: ComponentRef): [string, string] => {
+const missingPeer = (component: SourceComponent, ref: ComponentRef, ignored: SourcePath[]): [string, string] => {
   const location = component.content ? getD360Location(component.content, component.type.directoryName) : undefined;
   const peer = `${ref.componentType ?? ''}:${[ref.dataspaceName, ref.name].filter(Boolean).join('.')}`;
   const requester = `${component.type.name}:${component.fullName}`;
   return [
     `${requester}|${peer}`,
-    messages.getMessage('warning_d360_peer_not_found', [
-      requester,
-      peer,
-      location?.root ?? component.content ?? component.fullName,
-    ]),
+    ignored.length
+      ? messages.getMessage('warning_d360_peer_ignored', [requester, peer, ignored.join(', ')])
+      : messages.getMessage('warning_d360_peer_not_found', [
+          requester,
+          peer,
+          location?.root ?? component.content ?? component.fullName,
+        ]),
   ];
 };
 
@@ -403,12 +417,13 @@ const getD360Additions = (requested: ComponentSet, registry: RegistryAccess): Ad
   while (worklist.length) {
     const { component, dataspace } = worklist.pop()!;
     for (const ref of readSidecar(component)?.deploysWith ?? []) {
-      const peers = findPeers(component, ref, dataspace);
-      if (!peers) {
+      const lookup = findPeers(component, ref, dataspace);
+      if (!lookup) {
         continue;
       }
+      const { peers, ignored } = lookup;
       if (!peers.length) {
-        missing.set(...missingPeer(component, ref));
+        missing.set(...missingPeer(component, ref, ignored));
       }
       for (const peer of peers) {
         const key = memberKey(peer);

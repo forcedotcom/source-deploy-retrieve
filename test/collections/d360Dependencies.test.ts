@@ -438,6 +438,68 @@ describe('expandD360ComponentSet with unusual projects', () => {
     ]);
   });
 
+  describe('a peer that .forceignore excludes', () => {
+    let projectDir: string;
+    const sandbox = createSandbox();
+    let emitWarning: SinonStub;
+
+    beforeEach(() => {
+      emitWarning = sandbox.stub(Lifecycle.prototype, 'emitWarning').resolves();
+      projectDir = mkdtempSync(join(tmpdir(), 'd360-'));
+      const d360Dir = join(projectDir, 'force-app', 'd360');
+      const dloDir = join(d360Dir, 'dataLakeObjects');
+      const dmoDir = join(d360Dir, 'dataspace', 'default', 'dataModelObjects');
+      mkdirSync(dloDir, { recursive: true });
+      mkdirSync(dmoDir, { recursive: true });
+      const files: Array<[string, Array<{ name: string; data: Buffer }>]> = [
+        [
+          dloDir,
+          component('DataLakeObject', 'myDlo__dll', undefined, [
+            { componentType: 'DataModelObject', name: 'keptDmo__dlm', dataspaceName: 'default' },
+            { componentType: 'DataModelObject', name: 'ignoredDmo__dlm', dataspaceName: 'default' },
+          ]),
+        ],
+        [
+          dmoDir,
+          [
+            ...component('DataModelObject', 'keptDmo__dlm', 'default'),
+            ...component('DataModelObject', 'ignoredDmo__dlm', 'default'),
+          ],
+        ],
+      ];
+      files.forEach(([dir, entries]) => entries.forEach(({ name, data }) => writeFileSync(join(dir, name), data)));
+      writeFileSync(
+        join(projectDir, 'sfdx-project.json'),
+        JSON.stringify({ packageDirectories: [{ path: 'force-app' }] })
+      );
+      writeFileSync(join(projectDir, '.forceignore'), '**/ignoredDmo__dlm.*\n');
+    });
+
+    afterEach(() => {
+      sandbox.restore();
+      rmSync(projectDir, { recursive: true, force: true });
+    });
+
+    it('should not send it, and warn that the deploy does not include it', async () => {
+      const set = await ComponentSetBuilder.build({
+        sourcepath: [join(projectDir, 'force-app', 'd360', 'dataLakeObjects')],
+        projectDir,
+        forDeploy: true,
+      });
+
+      expect(
+        set
+          .getComponentsToDeploy()
+          .map((c) => `${c.type.name}:${c.fullName}`)
+          .sort()
+      ).to.deep.equal(['DataLakeObject:myDlo__dll', 'DataModelObject:default.keptDmo__dlm']);
+      expect(emitWarning.calledOnce).to.equal(true);
+      expect(emitWarning.firstCall.args[0]).to.include('DataModelObject:default.ignoredDmo__dlm');
+      expect(emitWarning.firstCall.args[0]).to.include('.forceignore excludes');
+      expect(emitWarning.firstCall.args[0]).to.include('ignoredDmo__dlm.json');
+    });
+  });
+
   it('should fail with the sidecar path when a sidecar is not valid JSON', () => {
     const sidecar = join(D360_DIR, 'dataLakeObjects', 'brokenDlo__dll.meta.json');
     const tree = new VirtualTreeContainer([

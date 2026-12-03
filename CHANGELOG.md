@@ -1,3 +1,12 @@
+## [13.15.1](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.15.0...13.15.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* dedupe profile merge entries in linear time and skip merging single-piece profiles ([#1867](https://github.com/forcedotcom/source-deploy-retrieve/issues/1867)) ([a9bb678](https://github.com/forcedotcom/source-deploy-retrieve/commit/a9bb6786ab63d279a289c773104dfd5fcf3cb28a))
+
+
+
 # [13.15.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.14.5...13.15.0) (2026-12-03)
 
 

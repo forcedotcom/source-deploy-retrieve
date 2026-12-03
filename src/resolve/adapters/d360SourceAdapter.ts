@@ -31,13 +31,13 @@ const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sd
 /** Filename suffix of the per-component metadata sidecar (`<name>.meta.json`). */
 export const METADATA_SIDECAR_SUFFIX = '.meta.json';
 
-/** Folder every Data Cloud component is stored under, on disk and in the metadata package. */
+/** Folder every D360 component is stored under, on disk and in the metadata package. */
 export const D360_ROOT = 'd360';
 
 /** Folder that wraps dataspace-scoped components: `d360/dataspace/<dataspace>/<typeDir>/`. */
 const DATASPACE_FOLDER = 'dataspace';
 
-/** Where a Data Cloud file sits in its `d360` folder. */
+/** Where a D360 file sits in its `d360` folder. */
 export type D360Location = {
   /** The `d360` folder itself. */
   root: SourcePath;
@@ -112,7 +112,7 @@ export const parseDataspaceQualifiedName = (fullName: string): { dataspace: stri
 };
 
 /**
- * Handles any Data Cloud dataspace-scoped type whose layout nests a pair of JSON files per
+ * Handles any D360 dataspace-scoped type whose layout nests a pair of JSON files per
  * component under a `d360/dataspace/<dataspace>/<typeDir>/` wrapper. This adapter is type-agnostic:
  * it derives everything from the path shape and the registered type, so onboarding a new
  * dataspace-scoped type is a registry change (a type entry + directory mapping), never a code change.
@@ -172,7 +172,7 @@ export class D360SourceAdapter extends MixedContentSourceAdapter {
         'ExpectedSourceFilesError'
       );
     }
-    // The package path of a Data Cloud component is its path from the `d360` folder down. A file outside
+    // The package path of a D360 component is its path from the `d360` folder down. A file outside
     // that folder, such as a test fixture in a folder that shares the type's name, has no package path.
     // It is skipped with a warning, so it is never sent or written wrongly and the rest of the project
     // still resolves.

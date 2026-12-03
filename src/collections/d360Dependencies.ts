@@ -38,10 +38,10 @@ Messages.importMessagesDirectory(__dirname);
 const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sdr');
 
 /**
- * Every Data Cloud component is stored as a PAIR of files: a payload `<name>.json` carrying the
+ * Every D360 component is stored as a PAIR of files: a payload `<name>.json` carrying the
  * component's definition, and a `<name>.meta.json` sidecar carrying
  * `{ componentType, componentName, dataspaceName, requires, deploysWith, dependsOn }`. This module is
- * type-agnostic — it works off the sidecar convention alone, so it covers every Data Cloud type
+ * type-agnostic — it works off the sidecar convention alone, so it covers every D360 type
  * without per-type logic.
  *
  * The sidecar declares TWO distinct relationships, and they mean different things.
@@ -58,7 +58,7 @@ const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sd
  * the same name retrieve accepts. Its closure is then limited to that dataspace.
  */
 
-/** The adapter strategy id shared by every Data Cloud type. */
+/** The adapter strategy id shared by every D360 type. */
 const D360_ADAPTER = 'd360';
 
 /** A `deploysWith` entry. `dataspaceName` is absent when the target is outside every dataspace. */
@@ -225,7 +225,7 @@ const withSidecarFor = (
   return copy;
 };
 
-/** The dataspace a Data Cloud component is stored in, from its path. Undefined outside every dataspace. */
+/** The dataspace a D360 component is stored in, from its path. Undefined outside every dataspace. */
 const getDataspace = (component: SourceComponent): string | undefined =>
   component.content ? getD360Location(component.content, component.type.directoryName)?.dataspace : undefined;
 
@@ -391,7 +391,7 @@ const getD360Additions = (requested: ComponentSet, registry: RegistryAccess): Ad
     }
   };
 
-  // Seed with the Data Cloud components to deploy.
+  // Seed with the D360 components to deploy.
   for (const component of requested.getSourceComponents()) {
     if (!isD360(component) || component.isMarkedForDelete() || members.has(memberKey(component))) {
       continue;
@@ -413,7 +413,7 @@ const getD360Additions = (requested: ComponentSet, registry: RegistryAccess): Ad
   // A `deploysWith` entry that names nothing in the `d360` folder, reported once the walk is done.
   const missing = new Map<string, string>();
 
-  // Walk deploysWith transitively, pulling in only the referenced Data Cloud components.
+  // Walk deploysWith transitively, pulling in only the referenced D360 components.
   while (worklist.length) {
     const { component, dataspace } = worklist.pop()!;
     for (const ref of readSidecar(component)?.deploysWith ?? []) {
@@ -447,7 +447,7 @@ const getD360Additions = (requested: ComponentSet, registry: RegistryAccess): Ad
 };
 
 /**
- * Add the deploy closure of the Data Cloud components in a set to that set.
+ * Add the deploy closure of the D360 components in a set to that set.
  *
  * The closure is the transitive closure of the requested components' `deploysWith` peers (resolved via
  * `deploysWith` -> sidecar `componentType` + `componentName`). A peer named with a dataspace is pulled

@@ -40,7 +40,7 @@ Messages.importMessagesDirectory(__dirname);
 const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sdr');
 
 /**
- * Transformer for any Data Cloud dataspace-scoped type. It is type-agnostic — it operates purely on
+ * Transformer for any D360 dataspace-scoped type. It is type-agnostic — it operates purely on
  * the `d360/dataspace/<dataspace>/<typeDir>/` path shape and the sidecar convention, so it applies
  * unchanged to every dataspace-scoped type; onboarding a new one is a registry change, not a code change.
  *

@@ -83,7 +83,7 @@ export type ComponentSetOptions = {
   /** important for constructing registries based on your project.  Uses CWD by default */
   projectDir?: string;
   /**
-   * Build the set for a deploy. Data Cloud components then bring the components that deploy together
+   * Build the set for a deploy. D360 components then bring the components that deploy together
    * with them, so the set matches what the deploy sends.
    */
   forDeploy?: boolean;
@@ -165,7 +165,7 @@ export class ComponentSetBuilder {
         destructivePost: manifest.destructiveChangesPost,
         registry,
       });
-      // Enable Data Cloud components in a manifest: resolve them the same way the metadata entries below do.
+      // Enable D360 components in a manifest: resolve them the same way the metadata entries below do.
       resolveDataspaceQualifiedComponents(componentSet, manifest.directoryPaths, registry);
     }
 

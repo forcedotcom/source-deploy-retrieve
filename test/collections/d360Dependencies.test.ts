@@ -391,7 +391,7 @@ describe('expandD360ComponentSet', () => {
     });
   });
 
-  it('should leave a set without Data Cloud components as it is', () => {
+  it('should leave a set without D360 components as it is', () => {
     const requested = new ComponentSet([{ type: 'ApexClass', fullName: 'MyClass' }], registry);
 
     expect([...expandD360ComponentSet(requested, registry)]).to.have.length(1);
@@ -674,7 +674,7 @@ describe('ComponentSetBuilder.build for a deploy', () => {
   });
 });
 
-describe('ComponentSet.deploy with Data Cloud components', () => {
+describe('ComponentSet.deploy with D360 components', () => {
   const registry = new RegistryAccess();
   const sandbox = createSandbox();
   const tree = new VirtualTreeContainer([

@@ -86,7 +86,7 @@ describe('D360SourceAdapter', () => {
     });
   });
 
-  describe('each Data Cloud type', () => {
+  describe('each D360 type', () => {
     const types: Array<[type: string, directoryName: string, inManifest: boolean]> = [
       ['CalculatedInsight', 'calculatedInsights', true],
       ['DataModelObject', 'dataModelObjects', true],

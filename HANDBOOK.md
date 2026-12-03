@@ -127,7 +127,7 @@ Now, for all the optional properties which define how the metadata type is conve
 
 - `aliasFor` This is used as a redirect, whenever this type is requested, return the value of `aliasFor` instead.
 - `directoryName` The `directoryName` is the name of the directory where components are located in a package. Continuing with the `ApexClass` type, this would be `classes`.
-- `excludeFromManifest` This boolean, when set to `true`, keeps the type out of every manifest. Its files still go in the deploy or retrieve payload, but it never gets a `package.xml` entry, constructive or destructive. Use it for types the Metadata API only accepts as part of a parent component. The Data Cloud `DataspaceMember`, `DataModelObjectMapping`, and `SecondaryIndex` types set it.
+- `excludeFromManifest` This boolean, when set to `true`, keeps the type out of every manifest. Its files still go in the deploy or retrieve payload, but it never gets a `package.xml` entry, constructive or destructive. Use it for types the Metadata API only accepts as part of a parent component. The D360 `DataspaceMember`, `DataModelObjectMapping`, and `SecondaryIndex` types set it.
 - `folderContentType` If the type is a folder type, which means it is made up multiple files inside a directory, this is the id of the type it is a container for. For `<x>Folder` this is set to `<x>`, the `DashboardFolder` type has `folderContentType` set to `Dashboard`
 - `folderType` If the type is contained in folders, the id of the type that contains it. This is like the inverse of `folderContentType` the `Dashboard` metadata type has `folderType` set to `DashboardFolder`
 - `ignoreParentName` This boolean, when set to `true` will ignore the parent's name when constructing this type's `fullName`. This is only set on the `CustomLabel` type, the child of `CustomLabels`.
@@ -474,9 +474,9 @@ bars/
 
 ### The `d360SourceAdapter`
 
-Handles Data Cloud types. Each component is a pair of JSON files: the payload `<name>.json`, which holds the component's definition, and a `<name>.meta.json` sidecar. The sidecar describes the component (`componentType`, `componentName`, `dataspaceName`) and lists the components that deploy with it as one unit (`deploysWith`). There is no `-meta.xml` file.
+Handles D360 types. Each component is a pair of JSON files: the payload `<name>.json`, which holds the component's definition, and a `<name>.meta.json` sidecar. The sidecar describes the component (`componentType`, `componentName`, `dataspaceName`) and lists the components that deploy with it as one unit (`deploysWith`). There is no `-meta.xml` file.
 
-Every Data Cloud file ends in `.json`, so these types set `strictDirectoryName` and the folder decides the type. Components are stored under a `d360` folder, either outside any dataspace or inside one:
+Every D360 file ends in `.json`, so these types set `strictDirectoryName` and the folder decides the type. Components are stored under a `d360` folder, either outside any dataspace or inside one:
 
 ```text
 d360/
@@ -494,7 +494,7 @@ A component inside a dataspace is named `<dataspace>.<name>`. The sidecar is nev
 
 A component outside any dataspace can still be requested as `<dataspace>.<name>`, which is the name the org uses. The component set builder resolves that name to the local `<name>` file and keeps the requested name in the manifest.
 
-When you deploy a Data Cloud component, `expandD360ComponentSet` adds the components its sidecar lists in `deploysWith`, and theirs in turn. They are added with `addWithoutManifestEntry`, so their files are sent but `package.xml` lists only what was requested.
+When you deploy a D360 component, `expandD360ComponentSet` adds the components its sidecar lists in `deploysWith`, and theirs in turn. They are added with `addWithoutManifestEntry`, so their files are sent but `package.xml` lists only what was requested.
 
 Peers are found by path. Each `deploysWith` entry gives the type, name and dataspace of a peer, so only those paths in the same `d360` folder are checked, and a file counts as a peer only when its sidecar names the same type and component. The expansion runs when `ComponentSetBuilder.build` is called with `forDeploy: true`, so a deploy and its preview list the same components. `ComponentSet.deploy` runs it again for sets built any other way. Expanding a set that was already expanded adds nothing.
 
@@ -512,7 +512,7 @@ Each of these transformers implements two different methods, a `toSourceFormat` 
 
 There are fewer transformers than adapters because many types that have different adapters can share a transformer. A Bundle type and a MatchingContent type (`LWC` and `ApexClass`) are written the same in metadata and source format, but they're recognized in different ways.
 
-The `d360MetadataTransformer` writes each Data Cloud component as its payload and sidecar together, and keeps the whole path from the `d360` folder down in both formats. In metadata format that path starts at the package root. In source format a component that is already in the project is written over its own files, wherever they are, and a new one goes under `main/default` in the default package directory. A component outside any dataspace can be retrieved once for each dataspace, and each retrieve only lists that dataspace's peers, so the transformer merges a retrieved sidecar into the local one instead of replacing it. Converting a payload to metadata format fails if its sidecar is missing, since the Metadata API needs both files.
+The `d360MetadataTransformer` writes each D360 component as its payload and sidecar together, and keeps the whole path from the `d360` folder down in both formats. In metadata format that path starts at the package root. In source format a component that is already in the project is written over its own files, wherever they are, and a new one goes under `main/default` in the default package directory. A component outside any dataspace can be retrieved once for each dataspace, and each retrieve only lists that dataspace's peers, so the transformer merges a retrieved sidecar into the local one instead of replacing it. Converting a payload to metadata format fails if its sidecar is missing, since the Metadata API needs both files.
 
 ### Decomposition
 

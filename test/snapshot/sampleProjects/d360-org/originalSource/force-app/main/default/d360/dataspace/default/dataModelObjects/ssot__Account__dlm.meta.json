@@ -1,0 +1,16 @@
+{
+  "componentType" : "DataModelObject",
+  "componentName" : "ssot__Account__dlm",
+  "dataspaceName" : "default",
+  "requires" : [ {
+    "namespace" : "ssot",
+    "minVersion" : "1.132.0"
+  } ],
+  "deploysWith" : [ {
+    "componentType" : "DataModelObjectRelationship",
+    "name" : "ssot_Account_cusFieldOnAccount_map_AccountPlan_std_Id_1795570120554",
+    "dataspaceName" : "default"
+  } ],
+  "dependsOn" : [ ],
+  "outputObjects" : [ ]
+}

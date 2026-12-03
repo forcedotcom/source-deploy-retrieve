@@ -1,0 +1,6 @@
+{
+  "developerName": "orders_idx",
+  "masterLabel": "orders_idx",
+  "sourceObjectDeveloperName": "orders",
+  "shouldUseAllColumnsAsIncluded": true
+}

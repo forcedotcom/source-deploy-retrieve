@@ -1,0 +1,9 @@
+{
+  "componentType": "DataspaceMember",
+  "componentName": "orders__dll",
+  "dataspaceName": "sales",
+  "requires": [],
+  "deploysWith": [],
+  "dependsOn": [],
+  "outputObjects": []
+}

@@ -1,0 +1,18 @@
+{
+  "developerName": "orders__dll",
+  "masterLabel": "Orders (updated)",
+  "dataObjectCategory": "Engagement",
+  "storeType": "DATA_LAKE",
+  "fields": [
+    {
+      "fullName": "OrderId__c",
+      "datatype": "Text",
+      "masterLabel": "Order Id"
+    },
+    {
+      "fullName": "AccountId__c",
+      "datatype": "Text",
+      "masterLabel": "Account Id"
+    }
+  ]
+}

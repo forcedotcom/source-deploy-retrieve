@@ -1,0 +1,22 @@
+{
+  "name" : "testDLO_map_ds1_JourneyDecisioningAgentDecision_std_1793087181778",
+  "label" : "testDLO_map_ds1_JourneyDecisioningAgentDecision_std_1793087181778",
+  "sourceEntityDeveloperName" : "testDLO__dll",
+  "targetEntityDeveloperName" : "ds1_JourneyDecisioningAgentDecision_std__dlm",
+  "fieldPairs" : [ {
+    "sourceFieldDeveloperName" : "f2__c",
+    "targetFieldDeveloperName" : "AgentName__c"
+  }, {
+    "sourceFieldDeveloperName" : "DataSource__c",
+    "targetFieldDeveloperName" : "DataSourceId__c"
+  }, {
+    "sourceFieldDeveloperName" : "DataSourceObject__c",
+    "targetFieldDeveloperName" : "DataSourceObjectId__c"
+  }, {
+    "sourceFieldDeveloperName" : "f1__c",
+    "targetFieldDeveloperName" : "DecisionId__c"
+  }, {
+    "sourceFieldDeveloperName" : "InternalOrganization__c",
+    "targetFieldDeveloperName" : "InternalOrganizationId__c"
+  } ]
+}

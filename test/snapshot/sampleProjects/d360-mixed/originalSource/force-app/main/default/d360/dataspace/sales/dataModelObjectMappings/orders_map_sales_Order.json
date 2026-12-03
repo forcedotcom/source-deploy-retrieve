@@ -1,0 +1,10 @@
+{
+  "sourceObjectDeveloperName": "orders__dll",
+  "targetObjectDeveloperName": "sales_Order__dlm",
+  "fieldMappings": [
+    {
+      "sourceFieldDeveloperName": "OrderId__c",
+      "targetFieldDeveloperName": "Id__c"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "entryCount": 7,
+  "entries": [
+    {
+      "name": "labels/",
+      "size": 0
+    },
+    {
+      "name": "labels/CustomLabels.labels",
+      "size": 4154,
+      "sha256": "c1f28e37586778c047f391f916fa8910ae5a42e7a22c5a1805875bb192667f14"
+    },
+    {
+      "name": "objects/",
+      "size": 0
+    },
+    {
+      "name": "objects/Adv__c.object",
+      "size": 6930,
+      "sha256": "da9b61b92c4c13e39b4652c12f99c7cb6f667763987fdf0b425805a1941e29a8"
+    },
+    {
+      "name": "objects/Bom__c.object",
+      "size": 6930,
+      "sha256": "715a06d2d6c2371bd94eb48791ca15775d7b25579307e0d8db4bd6b85efe0f01"
+    },
+    {
+      "name": "objects/Crlf__c.object",
+      "size": 6931,
+      "sha256": "2dba6693e1cde1976267b25d0c5117a6aee856c4366bfa26a8b05472dab40efb"
+    },
+    {
+      "name": "package.xml",
+      "size": 2658,
+      "sha256": "0537be95d0b6781ff36401236f0f1dc998dbd9fd7a2fb88c47e31abe739ad097"
+    }
+  ]
+}

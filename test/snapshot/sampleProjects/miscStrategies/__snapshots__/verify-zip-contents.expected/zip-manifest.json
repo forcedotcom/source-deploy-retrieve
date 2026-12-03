@@ -1,0 +1,42 @@
+{
+  "entryCount": 8,
+  "entries": [
+    {
+      "name": "assignmentRules/",
+      "size": 0
+    },
+    {
+      "name": "assignmentRules/Lead.assignmentRules",
+      "size": 359,
+      "sha256": "431f6191115cbeab75ba2ea9f60bcaf1fd2efa223e1190624f03b24b0731e3f0"
+    },
+    {
+      "name": "package.xml",
+      "size": 574,
+      "sha256": "5bd3338b37f75053c2be8989f8bb1c49caa8e494e95e6fb19888703175ec97a0"
+    },
+    {
+      "name": "siteDotComSites/",
+      "size": 0
+    },
+    {
+      "name": "siteDotComSites/MySite.site",
+      "size": 29,
+      "sha256": "474624743e4f951ad227314312f51084b9f358e40d040296f3e29d316faf55a8"
+    },
+    {
+      "name": "siteDotComSites/MySite.site-meta.xml",
+      "size": 175,
+      "sha256": "66c73c1399f1ceebe73a7b971b44bf2d9ee5622438dfd0d1b29905fb5a7ccf0e"
+    },
+    {
+      "name": "weblinks/",
+      "size": 0
+    },
+    {
+      "name": "weblinks/MyLink.weblink",
+      "size": 374,
+      "sha256": "2b0782335b2c8cd601a36dfa2ef8394fa1ad21549fe090aec6df908a586bc564"
+    }
+  ]
+}

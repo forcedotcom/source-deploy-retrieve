@@ -1,0 +1,28 @@
+{
+  "entryCount": 5,
+  "entries": [
+    {
+      "name": "objects/",
+      "size": 0
+    },
+    {
+      "name": "objects/Contact.object",
+      "size": 16771,
+      "sha256": "78d3cf62e0821fecdffe8f40520e37adf3d80ab7d5cac72fc9c1c6ab2964fe6c"
+    },
+    {
+      "name": "objectTranslations/",
+      "size": 0
+    },
+    {
+      "name": "objectTranslations/Contact-en_US.objectTranslation",
+      "size": 607,
+      "sha256": "1c2a9610de7472fc34a8bbce7c64a1c9e0d8ca41c2a96cd420f01d5247935682"
+    },
+    {
+      "name": "package.xml",
+      "size": 1788,
+      "sha256": "b7a939c5942f4ebc79eabbe4f37420126eaf5be32fef09de332963cb944154b1"
+    }
+  ]
+}

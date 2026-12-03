@@ -1,0 +1,28 @@
+{
+  "entryCount": 5,
+  "entries": [
+    {
+      "name": "appTemplates/",
+      "size": 0
+    },
+    {
+      "name": "appTemplates/test_template/",
+      "size": 0
+    },
+    {
+      "name": "appTemplates/test_template/layout.json",
+      "size": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "appTemplates/test_template/template-info.json",
+      "size": 231,
+      "sha256": "c3ce4f7d8f3bf666ef1e8e99bca6fabe7754342c4186830d5e3775e346720a31"
+    },
+    {
+      "name": "package.xml",
+      "size": 246,
+      "sha256": "150c66278034f5830d3b9ffb3cf8761676e45896b0cf6ddcc691b0a8e559cba0"
+    }
+  ]
+}

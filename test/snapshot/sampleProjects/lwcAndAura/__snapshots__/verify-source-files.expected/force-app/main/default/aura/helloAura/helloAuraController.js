@@ -1,0 +1,3 @@
+({
+  doInit: function (cmp) {},
+});

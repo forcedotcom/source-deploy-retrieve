@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unicode__c</fullName>
+    <label>日本語 العربية emoji 😀 ñ é ü</label>
+    <description>Zero​width, combining é, RTL ‮</description>
+    <length>10</length>
+    <type>Text</type>
+</CustomField>

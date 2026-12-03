@@ -1,0 +1,19 @@
+{
+  "entryCount": 3,
+  "entries": [
+    {
+      "name": "labels/",
+      "size": 0
+    },
+    {
+      "name": "labels/CustomLabels.labels",
+      "size": 768,
+      "sha256": "12f6a4782ddbf98c3de171932611b4d88748650bcb66c8b22a13e4c4f35640fb"
+    },
+    {
+      "name": "package.xml",
+      "size": 300,
+      "sha256": "228d6c06d205515ce9dad88f7e9c733d3b98e36cc7d1fe83a702429df74ce341"
+    }
+  ]
+}

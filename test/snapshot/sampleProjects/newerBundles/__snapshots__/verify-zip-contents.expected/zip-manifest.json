@@ -1,0 +1,138 @@
+{
+  "entryCount": 30,
+  "entries": [
+    {
+      "name": "aiAuthoringBundles/",
+      "size": 0
+    },
+    {
+      "name": "aiAuthoringBundles/MyAuthoring/",
+      "size": 0
+    },
+    {
+      "name": "aiAuthoringBundles/MyAuthoring/MyAuthoring.agent",
+      "size": 32,
+      "sha256": "f884fb8608db28e9ff1b17a7b7f6fbc1ea5e8f91c5d757d865d7bdd43db8d8b5"
+    },
+    {
+      "name": "aiAuthoringBundles/MyAuthoring/MyAuthoring.bundle-meta.xml",
+      "size": 163,
+      "sha256": "41d032fc65fcf931db2bc35c42fb87cb0735a03f15a73277f633f15684731aaa"
+    },
+    {
+      "name": "contentTypes/",
+      "size": 0
+    },
+    {
+      "name": "contentTypes/MyContent/",
+      "size": 0
+    },
+    {
+      "name": "contentTypes/MyContent/schema.json",
+      "size": 27,
+      "sha256": "dbe6e3beb95bf623753a55c72a5316a42bcf39d7d70aa4cf10cdea4bb9a725b9"
+    },
+    {
+      "name": "experiencePropertyTypeBundles/",
+      "size": 0
+    },
+    {
+      "name": "experiencePropertyTypeBundles/MyProp/",
+      "size": 0
+    },
+    {
+      "name": "experiencePropertyTypeBundles/MyProp/schema.json",
+      "size": 24,
+      "sha256": "46601136f6c2e85910142121a2dc3b583ec47f90c156ebf41636211d4ed78a6c"
+    },
+    {
+      "name": "genAiPlannerBundles/",
+      "size": 0
+    },
+    {
+      "name": "genAiPlannerBundles/MyPlanner/",
+      "size": 0
+    },
+    {
+      "name": "genAiPlannerBundles/MyPlanner/localActions/",
+      "size": 0
+    },
+    {
+      "name": "genAiPlannerBundles/MyPlanner/localActions/Action1/",
+      "size": 0
+    },
+    {
+      "name": "genAiPlannerBundles/MyPlanner/localActions/Action1/schema.json",
+      "size": 23,
+      "sha256": "59dd9138acc693310fce4722159a02240f995b2be524301ba57548a1aa7b10fa"
+    },
+    {
+      "name": "genAiPlannerBundles/MyPlanner/MyPlanner.genAiPlannerBundle",
+      "size": 258,
+      "sha256": "ceeae26b8118f38fd8fba89fa3cd5d529d0cf8526003f45d00e4f8bc97ab1d9d"
+    },
+    {
+      "name": "integArtifactDefs/",
+      "size": 0
+    },
+    {
+      "name": "integArtifactDefs/MyDef/",
+      "size": 0
+    },
+    {
+      "name": "integArtifactDefs/MyDef/definition.json",
+      "size": 15,
+      "sha256": "dab60c3e3c663073d350597ae1907471d8d1cbb1e7cd0c3c1e8ad80ad64d6129"
+    },
+    {
+      "name": "integArtifactDefs/MyDef/MyDef.integArtifactDef-meta.xml",
+      "size": 163,
+      "sha256": "dce46c3ad0265f9c5e05f28f20bfaaffd75d88e1b3d69dd14302d603b5423aaf"
+    },
+    {
+      "name": "lightningTypes/",
+      "size": 0
+    },
+    {
+      "name": "lightningTypes/MyType/",
+      "size": 0
+    },
+    {
+      "name": "lightningTypes/MyType/lightningDesktopGenAi/",
+      "size": 0
+    },
+    {
+      "name": "lightningTypes/MyType/lightningDesktopGenAi/renderer.json",
+      "size": 21,
+      "sha256": "d735bc2512436be2c4f9d08aabf4e81021d01f728b206087d2aff40721cdaa53"
+    },
+    {
+      "name": "lightningTypes/MyType/schema.json",
+      "size": 44,
+      "sha256": "1c21781d633459dc4c549387c99300f5cd3a8016ab7a64f742abdb6de4bb4ccd"
+    },
+    {
+      "name": "package.xml",
+      "size": 844,
+      "sha256": "7b26730f2774fc1310bc6dd5deed8ba0a17141b34089c4d567cfa53f70e46719"
+    },
+    {
+      "name": "uiWidgets/",
+      "size": 0
+    },
+    {
+      "name": "uiWidgets/myWidget/",
+      "size": 0
+    },
+    {
+      "name": "uiWidgets/myWidget/myWidget.json",
+      "size": 21,
+      "sha256": "596752571f94a80de9ac83a7c37223095e0f50d6d360bbaf6e44faf00597c33c"
+    },
+    {
+      "name": "uiWidgets/myWidget/myWidget.uiwidget-meta.xml",
+      "size": 162,
+      "sha256": "c52e844179dbbe8713c5c351926cac71f7bfbbde7277cd4aa8b0c8847e77073f"
+    }
+  ]
+}

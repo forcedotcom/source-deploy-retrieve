@@ -1,0 +1,19 @@
+{
+  "entryCount": 3,
+  "entries": [
+    {
+      "name": "package.xml",
+      "size": 234,
+      "sha256": "038ece1bbba896ff91345786575f472c9356efd16715e2610b03be8b7c9aa75f"
+    },
+    {
+      "name": "permissionsets/",
+      "size": 0
+    },
+    {
+      "name": "permissionsets/dreamhouse.permissionset",
+      "size": 7277,
+      "sha256": "95d5df0079832893f1686df459cd0117adc7b1f7c63f38083cd94a4aa10d4736"
+    }
+  ]
+}

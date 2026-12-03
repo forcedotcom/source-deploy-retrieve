@@ -21,6 +21,8 @@ import {
   dirsAreIdentical,
   fileSnap,
   mdapiToSource,
+  zipSnap,
+  expectMergeIsNoop,
   sourceToMdapi,
 } from '../../helper/conversions';
 
@@ -41,7 +43,7 @@ describe('decompose Sharing Rules via preset', () => {
     for (const file of sourceFiles) {
       await fileSnap(file, testDir);
     }
-    dirsAreIdentical(
+    await dirsAreIdentical(
       path.join(testDir, FORCE_APP),
       path.join(testDir, '__snapshots__', 'verify-source-files.expected', FORCE_APP)
     );
@@ -50,6 +52,14 @@ describe('decompose Sharing Rules via preset', () => {
     for (const file of mdFiles) {
       await fileSnap(file, testDir);
     }
+  });
+
+  it('verify zip contents', async () => {
+    await zipSnap(testDir);
+  });
+
+  it('retrieving unchanged metadata over existing source is a no-op', async () => {
+    await expectMergeIsNoop(testDir);
   });
 
   after(async () => {

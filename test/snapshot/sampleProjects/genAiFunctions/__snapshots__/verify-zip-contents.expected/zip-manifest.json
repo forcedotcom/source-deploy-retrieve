@@ -1,0 +1,41 @@
+{
+  "entryCount": 8,
+  "entries": [
+    {
+      "name": "genAiFunctions/",
+      "size": 0
+    },
+    {
+      "name": "genAiFunctions/CustomKnowledgeAction_1738700253695/",
+      "size": 0
+    },
+    {
+      "name": "genAiFunctions/CustomKnowledgeAction_1738700253695/CustomKnowledgeAction_1738700253695.genAiFunction-meta.xml",
+      "size": 631,
+      "sha256": "b19b7863349c2081e6957342a9a9c86a4504c0c32ca4a93ae7ba415efaa887bc"
+    },
+    {
+      "name": "genAiFunctions/CustomKnowledgeAction_1738700253695/input/",
+      "size": 0
+    },
+    {
+      "name": "genAiFunctions/CustomKnowledgeAction_1738700253695/input/schema.json",
+      "size": 1881,
+      "sha256": "5ffa129c3decd53f5766e8b78b47078eb4d45b7c6725fffba03512439b37ea6a"
+    },
+    {
+      "name": "genAiFunctions/CustomKnowledgeAction_1738700253695/output/",
+      "size": 0
+    },
+    {
+      "name": "genAiFunctions/CustomKnowledgeAction_1738700253695/output/schema.json",
+      "size": 513,
+      "sha256": "d1992fa77a5c7b737874ac846029372b552c931f57b41f458d338a8aaae311ea"
+    },
+    {
+      "name": "package.xml",
+      "size": 233,
+      "sha256": "dab61d5676a26293eb63e1d58a7212d67dad6bdf1da5dcb7a105d05b152e1892"
+    }
+  ]
+}

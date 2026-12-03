@@ -398,6 +398,88 @@ describe('expandD360ComponentSet', () => {
   });
 });
 
+describe('expandD360ComponentSet with unusual projects', () => {
+  const registry = new RegistryAccess();
+
+  const expandFrom = (tree: VirtualTreeContainer, fsPaths: string[], type: string, fullName: string): ComponentSet => {
+    const requested = new ComponentSet([], registry);
+    requested.add(
+      ComponentSet.fromSource({ fsPaths, tree, registry })
+        .getSourceComponents({ fullName, type: registry.getTypeByName(type) })
+        .first()!
+    );
+    return expandD360ComponentSet(requested, registry);
+  };
+
+  it('should stop at components that deploy together with each other', () => {
+    // The DLO and its data model object each name the other.
+    const tree = new VirtualTreeContainer([
+      { dirPath: 'force-app', children: ['d360'] },
+      { dirPath: D360_DIR, children: ['dataLakeObjects', 'dataspace'] },
+      {
+        dirPath: join(D360_DIR, 'dataLakeObjects'),
+        children: component('DataLakeObject', 'loopDlo__dll', undefined, [
+          { componentType: 'DataModelObject', name: 'loopDmo__dlm', dataspaceName: 'default' },
+        ]),
+      },
+      { dirPath: join(D360_DIR, 'dataspace'), children: ['default'] },
+      { dirPath: join(D360_DIR, 'dataspace', 'default'), children: ['dataModelObjects'] },
+      {
+        dirPath: join(D360_DIR, 'dataspace', 'default', 'dataModelObjects'),
+        children: component('DataModelObject', 'loopDmo__dlm', 'default', [
+          { componentType: 'DataLakeObject', name: 'loopDlo__dll' },
+        ]),
+      },
+    ]);
+
+    expect(members(expandFrom(tree, ['force-app'], 'DataLakeObject', 'loopDlo__dll'))).to.deep.equal([
+      'DataLakeObject:loopDlo__dll',
+      'DataModelObject:default.loopDmo__dlm',
+    ]);
+  });
+
+  describe('a peer in another package directory', () => {
+    const otherD360Dir = join('other-app', 'd360');
+    const tree = new VirtualTreeContainer([
+      { dirPath: 'force-app', children: ['d360'] },
+      { dirPath: D360_DIR, children: ['dataLakeObjects'] },
+      {
+        dirPath: join(D360_DIR, 'dataLakeObjects'),
+        children: component('DataLakeObject', 'splitDlo__dll', undefined, [
+          { componentType: 'DataModelObject', name: 'splitDmo__dlm', dataspaceName: 'default' },
+        ]),
+      },
+      { dirPath: 'other-app', children: ['d360'] },
+      { dirPath: otherD360Dir, children: ['dataspace'] },
+      { dirPath: join(otherD360Dir, 'dataspace'), children: ['default'] },
+      { dirPath: join(otherD360Dir, 'dataspace', 'default'), children: ['dataModelObjects'] },
+      {
+        dirPath: join(otherD360Dir, 'dataspace', 'default', 'dataModelObjects'),
+        children: component('DataModelObject', 'splitDmo__dlm', 'default'),
+      },
+    ]);
+    const sandbox = createSandbox();
+    let emitWarning: SinonStub;
+
+    beforeEach(() => {
+      emitWarning = sandbox.stub(Lifecycle.prototype, 'emitWarning').resolves();
+    });
+
+    afterEach(() => {
+      sandbox.restore();
+    });
+
+    it('should not pull it, and warn that the deploy does not include it', () => {
+      const expanded = expandFrom(tree, ['force-app', 'other-app'], 'DataLakeObject', 'splitDlo__dll');
+
+      expect(members(expanded)).to.deep.equal(['DataLakeObject:splitDlo__dll']);
+      expect(emitWarning.calledOnce).to.equal(true);
+      expect(emitWarning.firstCall.args[0]).to.include('DataModelObject:default.splitDmo__dlm');
+      expect(emitWarning.firstCall.args[0]).to.include('only looked up in the same d360 folder');
+    });
+  });
+});
+
 describe('resolveDataspaceQualifiedComponents', () => {
   const registry = new RegistryAccess();
   let projectDir: string;

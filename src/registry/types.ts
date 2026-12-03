@@ -190,7 +190,8 @@ export type MetadataType = {
       | 'decomposeExternalServiceRegistration'
       | 'uiBundle'
       | 'profile'
-      | 'computeApp';
+      | 'computeApp'
+      | 'enrichment';
     decomposition?: 'topLevel' | 'folderPerType';
     recomposition?: 'startEmpty';
     transport?: TransportName;

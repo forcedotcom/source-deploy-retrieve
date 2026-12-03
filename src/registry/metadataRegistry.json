@@ -1772,7 +1772,8 @@
       "inFolder": false,
       "name": "CustomObject.PilotAIGeneratedDescriptionEnrichment",
       "strategies": {
-        "adapter": "enrichment"
+        "adapter": "enrichment",
+        "transformer": "enrichment"
       },
       "suffix": "aigenerateddescription"
     },

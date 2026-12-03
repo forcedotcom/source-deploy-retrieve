@@ -32,7 +32,7 @@ describe('enrichment registry entries', () => {
         suffix: 'aigenerateddescription',
         directoryName: 'objects/enrichments/aiGeneratedDescriptions',
         inFolder: false,
-        strategies: { adapter: 'enrichment' },
+        strategies: { adapter: 'enrichment', transformer: 'enrichment' },
         enrichment: { targetType: 'CustomObject', targetDirectory: 'objects', directory: 'aiGeneratedDescriptions' },
       });
     });

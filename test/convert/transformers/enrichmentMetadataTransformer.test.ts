@@ -82,6 +82,19 @@ describe('EnrichmentMetadataTransformer', () => {
   });
 
   describe('toSourceFormat', () => {
+    it('reports the missing enrichment definition before a missing file', async () => {
+      const type = {
+        ...new RegistryAccess().getTypeByName('CustomObject.PilotAIGeneratedDescriptionEnrichment'),
+        enrichment: undefined,
+      };
+      try {
+        await transformer.toSourceFormat({ component: new SourceComponent({ name: 'Foo__c', type }) });
+        expect.fail('should have thrown');
+      } catch (e) {
+        expect((e as Error).message).to.include('has no enrichment definition');
+      }
+    });
+
     it('throws when the type has no enrichment definition', async () => {
       const type = {
         ...new RegistryAccess().getTypeByName('CustomObject.PilotAIGeneratedDescriptionEnrichment'),

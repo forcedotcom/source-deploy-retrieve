@@ -31,6 +31,7 @@ const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sd
  * - to source: `objects/enrichments/<dir>/<file>` => `main/default/objects/<Obj>/enrichments/<dir>/<file>`
  */
 export class EnrichmentMetadataTransformer extends BaseMetadataTransformer {
+  // does not read `type.enrichment` (the output comes from `directoryName`), so it needs no validation of it
   // eslint-disable-next-line @typescript-eslint/require-await, class-methods-use-this
   public async toMetadataFormat(component: SourceComponent): Promise<WriteInfo[]> {
     const file = getFile(component);
@@ -50,11 +51,11 @@ export class EnrichmentMetadataTransformer extends BaseMetadataTransformer {
     component: SourceComponent;
     mergeWith?: SourceComponent;
   }): Promise<WriteInfo[]> {
-    const file = getFile(component);
     if (!component.type.enrichment) {
       throw messages.createError('error_missing_enrichment_definition', [component.type.name]);
     }
     const { targetDirectory, directory } = component.type.enrichment;
+    const file = getFile(component);
     return [
       {
         source: getReplacementStreamForReadable(component, file),

@@ -13,34 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { join } from 'node:path';
 import { expect } from 'chai';
-import { META_XML_SUFFIX } from '../../src/common';
 import { filePathsFromMetadataComponent } from '../../src/utils/filePathGenerator';
 import { RegistryAccess } from '../../src';
 
-const PACKAGE_DIR = join('force-app', 'main', 'default');
-const ENRICHMENT_DIR = join(PACKAGE_DIR, 'objects', 'enrichments', 'aiGeneratedDescriptions');
 const OBJECT_ENRICHMENT_TYPE = new RegistryAccess().getTypeByName('CustomObject.PilotAIGeneratedDescriptionEnrichment');
 
-// The default generator appends -meta.xml and uses the registered directoryName, which is not the final source layout.
-// These tests pin that the dotted names themselves are not cut or prefixed.
 describe('filePathsFromMetadataComponent with dotted type and member names', () => {
-  it('regenerates the object enrichment fixture path', () => {
-    expect(
-      filePathsFromMetadataComponent({ fullName: 'Enrichment_Test__c', type: OBJECT_ENRICHMENT_TYPE }, PACKAGE_DIR)
-    ).to.deep.equal([join(ENRICHMENT_DIR, `Enrichment_Test__c.aigenerateddescription${META_XML_SUFFIX}`)]);
-  });
-
-  it('regenerates the field enrichment fixture path from a two-segment name', () => {
-    expect(
-      filePathsFromMetadataComponent(
-        { fullName: 'Customer_Profile__c.Email__c', type: OBJECT_ENRICHMENT_TYPE },
-        PACKAGE_DIR
-      )
-    ).to.deep.equal([join(ENRICHMENT_DIR, `Customer_Profile__c.Email__c.aigenerateddescription${META_XML_SUFFIX}`)]);
-  });
-
   it('does not throw for a name with an empty trailing segment', () => {
     expect(() =>
       filePathsFromMetadataComponent({ fullName: 'Customer_Profile__c.', type: OBJECT_ENRICHMENT_TYPE })

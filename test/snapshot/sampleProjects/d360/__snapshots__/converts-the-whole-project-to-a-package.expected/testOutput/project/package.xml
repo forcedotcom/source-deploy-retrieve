@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>orders__dll</members>
+        <name>DataLakeObject</name>
+    </types>
+    <types>
+        <members>default.Account__dlm</members>
+        <members>default.Order__dlm</members>
+        <members>sales.sales_Order__dlm</members>
+        <name>DataModelObject</name>
+    </types>
+    <version>68.0</version>
+</Package>

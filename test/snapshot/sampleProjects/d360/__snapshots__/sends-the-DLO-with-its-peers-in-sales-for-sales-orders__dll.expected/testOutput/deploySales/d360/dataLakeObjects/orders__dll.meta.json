@@ -1,0 +1,28 @@
+{
+  "componentType": "DataLakeObject",
+  "componentName": "orders__dll",
+  "requires": [],
+  "deploysWith": [
+    {
+      "componentType": "DataspaceMember",
+      "name": "orders__dll",
+      "dataspaceName": "sales"
+    },
+    {
+      "componentType": "DataModelObject",
+      "name": "sales_Order__dlm",
+      "dataspaceName": "sales"
+    },
+    {
+      "componentType": "DataModelObjectMapping",
+      "name": "orders_map_sales_Order",
+      "dataspaceName": "sales"
+    },
+    {
+      "componentType": "SecondaryIndex",
+      "name": "orders_idx"
+    }
+  ],
+  "dependsOn": [],
+  "outputObjects": []
+}

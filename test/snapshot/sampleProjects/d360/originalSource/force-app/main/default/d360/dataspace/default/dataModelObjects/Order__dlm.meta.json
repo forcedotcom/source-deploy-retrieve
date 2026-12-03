@@ -1,0 +1,9 @@
+{
+  "componentType": "DataModelObject",
+  "componentName": "Order__dlm",
+  "dataspaceName": "default",
+  "requires": [],
+  "deploysWith": [],
+  "dependsOn": [],
+  "outputObjects": []
+}

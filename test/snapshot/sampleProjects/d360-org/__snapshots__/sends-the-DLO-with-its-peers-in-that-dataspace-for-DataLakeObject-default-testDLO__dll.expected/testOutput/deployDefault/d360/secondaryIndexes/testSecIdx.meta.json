@@ -1,0 +1,8 @@
+{
+  "componentType" : "SecondaryIndex",
+  "componentName" : "testSecIdx",
+  "requires" : [ ],
+  "deploysWith" : [ ],
+  "dependsOn" : [ ],
+  "outputObjects" : [ ]
+}

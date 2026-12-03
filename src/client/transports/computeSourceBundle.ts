@@ -30,7 +30,7 @@ const logger = Logger.childFromRoot('computeSourceBundle');
 // Compute source bundles are app source, not dependency caches or compiled artifacts.
 // Cap the gzip layer and the tar entries retained in memory when unpacking.
 export const MAX_COMPRESSED_BYTES = 40 * 1024 * 1024;
-// Hidden files the build reads (the Python version pin) or the app keeps (.gitignore).
+// The only hidden files kept: the Python version pin the build reads and the app's .gitignore.
 // Every other hidden file or folder stays out of the upload so secrets such as .env are never sent.
 const BUILD_DOTFILES: ReadonlySet<string> = new Set(['.python-version', '.gitignore']);
 const MAX_TAR_BYTES = 64 * 1024 * 1024;
@@ -74,8 +74,9 @@ export async function packageComputeBundle(
 
   const metaFileName = `${name}.computeApp-meta.xml`;
   const excluded = new Set([metaFileName, '.forceignore']);
-  // These files are consumed at build/runtime (and Procfile is checked above), so a broad
-  // .forceignore must not remove them from the nested source archive.
+  // These files are read by the build or kept as part of the app (Procfile is checked above), so a broad
+  // .forceignore must not remove them from the nested source archive. The two dotfiles need this
+  // bypass because the default .forceignore rules ignore every dotfile.
   const alwaysIncluded = new Set(['api-spec.yaml', 'project.toml', 'Procfile', ...BUILD_DOTFILES]);
   // The app's nearest .forceignore and the project-root .forceignore each match paths
   // relative to their own directory, so keep one instance per directory. Neither search
@@ -318,7 +319,7 @@ async function listFilesRecursive(base: string, accepts: (file: string) => boole
     const entries = await readdir(dir, { withFileTypes: true });
     for (const entry of entries) {
       // Hidden files and folders (.env, .git, ...) are never bundled, except the named
-      // build files that sit directly in the app folder.
+      // dotfiles that sit directly in the app folder.
       if (entry.name.startsWith('.') && !(dir === base && entry.isFile() && BUILD_DOTFILES.has(entry.name))) continue;
       const full = join(dir, entry.name);
       if (entry.isDirectory()) {

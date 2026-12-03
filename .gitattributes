@@ -1,3 +1,4 @@
-# Snapshot fixtures and baselines are byte-compared; keep LF on every platform.
-test/snapshot/** text eol=lf
-test/nuts/**/*.xml text eol=lf
+# Snapshot fixtures and baselines are byte-compared. Disable all line-ending
+# conversion (e.g. core.autocrlf on Windows) so every platform sees the
+# committed bytes, including fixtures that are intentionally CRLF or binary.
+test/snapshot/** -text

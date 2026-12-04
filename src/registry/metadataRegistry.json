@@ -129,6 +129,7 @@
     "aiapplicationconfig": "aiapplicationconfig",
     "animationRule": "animationrule",
     "app": "customapplication",
+    "appContainer": "appcontainer",
     "appMenu": "appmenu",
     "applicationRecordTypeConfig": "applicationrecordtypeconfig",
     "applicationSubtypeDefinition": "applicationsubtypedefinition",
@@ -963,6 +964,14 @@
       },
       "strictDirectoryName": false,
       "suffix": "trigger"
+    },
+    "appcontainer": {
+      "directoryName": "appContainers",
+      "id": "appcontainer",
+      "inFolder": false,
+      "name": "AppContainer",
+      "strictDirectoryName": false,
+      "suffix": "appContainer"
     },
     "applicationrecordtypeconfig": {
       "directoryName": "ApplicationRecordTypeConfig",

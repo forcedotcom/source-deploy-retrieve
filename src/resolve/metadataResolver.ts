@@ -26,7 +26,7 @@ import { META_XML_SUFFIX } from '../common/constants';
 import { SourceAdapterFactory } from './adapters/sourceAdapterFactory';
 import { ForceIgnore } from './forceIgnore';
 import { SourceComponent } from './sourceComponent';
-import { NodeFSTreeContainer, TreeContainer } from './treeContainers';
+import { NodeFSTreeContainer, TreeContainer, withDirectoryCache } from './treeContainers';
 
 Messages.importMessagesDirectory(__dirname);
 const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sdr');
@@ -63,6 +63,10 @@ export class MetadataResolver {
    * @param inclusiveFilter Set to filter which components are resolved
    */
   public getComponentsFromPath(fsPath: string, inclusiveFilter?: ComponentSet): SourceComponent[] {
+    return withDirectoryCache(this.tree, () => this.resolveComponentsFromPath(fsPath, inclusiveFilter));
+  }
+
+  private resolveComponentsFromPath(fsPath: string, inclusiveFilter?: ComponentSet): SourceComponent[] {
     if (!this.tree.exists(fsPath)) {
       throw new SfError(messages.getMessage('error_path_not_found', [fsPath]), 'TypeInferenceError');
     }
@@ -101,7 +105,7 @@ export class MetadataResolver {
         continue;
       }
 
-      if (this.tree.isDirectory(fsPath)) {
+      if (isDirByPath.get(fsPath)) {
         if (resolveDirectoryAsComponent(this.registry)(this.tree)(fsPath)) {
           // Filter out empty directories to prevent deployment issues
           if (this.tree.readDirectory(fsPath).length === 0) {

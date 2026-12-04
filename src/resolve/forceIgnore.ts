@@ -132,7 +132,7 @@ export class ForceIgnore {
       // Virtual/zip tree paths that don't exist on disk are assumed to be potential directories.
       const res =
         this.parser.ignores(relativePath) ||
-        (couldBeDirectory(absoluteFsPath) && this.parser.ignores(`${relativePath}/`));
+        (this.parser.ignores(`${relativePath}/`) && couldBeDirectory(absoluteFsPath));
       if (res) {
         Logger.childFromRoot('forceIgnore.denies').debug(
           `Ignoring '${fsPath}' because it matched .forceignore patterns.`

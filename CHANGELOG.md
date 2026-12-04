@@ -1,3 +1,12 @@
+## [13.15.2](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.15.1...13.15.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* keep .python-version and .gitignore in compute app uploads ([#1884](https://github.com/forcedotcom/source-deploy-retrieve/issues/1884)) ([2fc4f0c](https://github.com/forcedotcom/source-deploy-retrieve/commit/2fc4f0c978edfd48d253e7ff085b3b04c5878080))
+
+
+
 ## [13.15.1](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.15.0...13.15.1) (2026-12-03)
 
 

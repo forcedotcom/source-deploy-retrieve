@@ -1,3 +1,12 @@
+# [13.16.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.15.3...13.16.0) (2026-12-07)
+
+
+### Features
+
+* add AppContainer metadata type ([#1885](https://github.com/forcedotcom/source-deploy-retrieve/issues/1885)) ([98860b5](https://github.com/forcedotcom/source-deploy-retrieve/commit/98860b51f739b0f9945baf5a5df8e314c4210aff))
+
+
+
 ## [13.15.3](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.15.2...13.15.3) (2026-12-07)
 
 

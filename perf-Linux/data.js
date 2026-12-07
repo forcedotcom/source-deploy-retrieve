@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796684659039,
+  "lastUpdate": 1796685131316,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -125790,6 +125790,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-linux",
             "value": 7410,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "4013877+lukecotter@users.noreply.github.com",
+            "name": "Luke Cotter",
+            "username": "lukecotter"
+          },
+          "committer": {
+            "email": "4013877+lukecotter@users.noreply.github.com",
+            "name": "Luke Cotter",
+            "username": "lukecotter"
+          },
+          "distinct": true,
+          "id": "8e94d6f745d5ff8533d589810fdb01b3e2e7979e",
+          "message": "perf(convert): build deploy zips 40% faster with native zlib\n\n- replace JSZip in ZipWriter with ZipBuilder (src/convert/zip.ts): node:zlib deflateRaw at\n  level 3, 8 jobs at once, started as each file arrives so compression overlaps the pipeline\n- keep JSZip's output: same entries, order, folder rules, UTC times, flags, Unicode path field\n  and attributes; a test checks every header field against JSZip\n- size each deflate output chunk to its input so small files do not each hold a 64 KB buffer;\n  on a 27,583-entry project peak RSS drops 946 -> 801 MB and convert time 12.0 s -> 6.9 s",
+          "timestamp": "2026-12-07T17:31:38Z",
+          "tree_id": "5469931566ebe9daefa66372768f09cec25d5a80",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/8e94d6f745d5ff8533d589810fdb01b3e2e7979e"
+        },
+        "date": 1796685117749,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-linux",
+            "value": 352,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-linux",
+            "value": 2147,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-linux",
+            "value": 1336,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-linux",
+            "value": 3644,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-linux",
+            "value": 574,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-linux",
+            "value": 4230,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-linux",
+            "value": 2051,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-linux",
+            "value": 4480,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-linux",
+            "value": 860,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-linux",
+            "value": 7390,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-linux",
+            "value": 3780,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-linux",
+            "value": 8164,
             "unit": "ms"
           }
         ]

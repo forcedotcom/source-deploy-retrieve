@@ -1,3 +1,7 @@
+## [13.16.1](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.16.0...13.16.1) (2026-12-07)
+
+
+
 # [13.16.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.15.3...13.16.0) (2026-12-07)
 
 

@@ -1,0 +1,25 @@
+{
+  "name" : "testDLO_map_AccountPlan_std_1790117203188",
+  "label" : "testDLO_map_AccountPlan_std_1790117203188",
+  "sourceEntityDeveloperName" : "testDLO__dll",
+  "targetEntityDeveloperName" : "AccountPlan_std__dlm",
+  "fieldPairs" : [ {
+    "sourceFieldDeveloperName" : "f2__c",
+    "targetFieldDeveloperName" : "AccountId__c"
+  }, {
+    "sourceFieldDeveloperName" : "DataSource__c",
+    "targetFieldDeveloperName" : "DataSourceId__c"
+  }, {
+    "sourceFieldDeveloperName" : "DataSourceObject__c",
+    "targetFieldDeveloperName" : "DataSourceObjectId__c"
+  }, {
+    "sourceFieldDeveloperName" : "f1__c",
+    "targetFieldDeveloperName" : "Id__c"
+  }, {
+    "sourceFieldDeveloperName" : "InternalOrganization__c",
+    "targetFieldDeveloperName" : "InternalOrganizationId__c"
+  }, {
+    "sourceFieldDeveloperName" : "f2__c",
+    "targetFieldDeveloperName" : "cusFieldOnAccPlan__c"
+  } ]
+}

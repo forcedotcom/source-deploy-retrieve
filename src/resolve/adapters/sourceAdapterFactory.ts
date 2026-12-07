@@ -29,6 +29,7 @@ import { DigitalExperienceSourceAdapter } from './digitalExperienceSourceAdapter
 import { UiBundlesSourceAdapter } from './uiBundlesSourceAdapter';
 import { PartialDecomposedAdapter } from './partialDecomposedAdapter';
 import { ComputeAppSourceAdapter } from './computeAppSourceAdapter';
+import { D360SourceAdapter } from './d360SourceAdapter';
 import { EnrichmentSourceAdapter } from './enrichmentSourceAdapter';
 
 Messages.importMessagesDirectory(__dirname);
@@ -62,6 +63,8 @@ export class SourceAdapterFactory {
         return new PartialDecomposedAdapter(type, this.registry, forceIgnore, this.tree);
       case 'computeApp':
         return new ComputeAppSourceAdapter(type, this.registry, forceIgnore, this.tree);
+      case 'd360':
+        return new D360SourceAdapter(type, this.registry, forceIgnore, this.tree);
       case 'enrichment':
         return new EnrichmentSourceAdapter(type, this.registry, forceIgnore, this.tree);
       case 'default':

@@ -1,0 +1,9 @@
+{
+  "componentType" : "DataModelObject",
+  "componentName" : "ds1_testDLO__dlm",
+  "dataspaceName" : "custom_ds",
+  "requires" : [ ],
+  "deploysWith" : [ ],
+  "dependsOn" : [ ],
+  "outputObjects" : [ ]
+}

@@ -1,0 +1,12 @@
+{
+  "developerName": "Account__dlm",
+  "masterLabel": "Account",
+  "dataObjectCategory": "Engagement",
+  "fields": [
+    {
+      "fullName": "Id__c",
+      "datatype": "Text",
+      "masterLabel": "Id"
+    }
+  ]
+}

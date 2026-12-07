@@ -28,6 +28,7 @@ import { DecomposeExternalServiceRegistrationTransformer } from './decomposeExte
 import { UiBundleMetadataTransformer } from './uiBundleMetadataTransformer';
 import { ProfileMetadataTransformer } from './profileMetadataTransformer';
 import { ComputeAppMetadataTransformer } from './computeAppMetadataTransformer';
+import { D360MetadataTransformer } from './d360MetadataTransformer';
 import { EnrichmentMetadataTransformer } from './enrichmentMetadataTransformer';
 
 Messages.importMessagesDirectory(__dirname);
@@ -67,6 +68,8 @@ export class MetadataTransformerFactory {
         return new ProfileMetadataTransformer(this.registry, this.context);
       case 'computeApp':
         return new ComputeAppMetadataTransformer(this.registry, this.context);
+      case 'd360':
+        return new D360MetadataTransformer(this.registry, this.context);
       case 'enrichment':
         return new EnrichmentMetadataTransformer(this.registry, this.context);
       default:

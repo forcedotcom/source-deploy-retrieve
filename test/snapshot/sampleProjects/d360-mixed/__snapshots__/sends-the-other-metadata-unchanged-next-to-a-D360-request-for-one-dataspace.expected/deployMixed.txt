@@ -1,0 +1,9 @@
+ApexClass:OrderService
+CustomObject:Order_Note__c
+DataLakeObject:default.orders__dll
+DataModelObject:default.Account__dlm
+DataModelObject:default.Order__dlm
+DataModelObjectMapping:default.orders_map_Order
+DataModelObjectRelationship:default.Order_to_Account
+DataspaceMember:default.orders__dll
+SecondaryIndex:orders_idx

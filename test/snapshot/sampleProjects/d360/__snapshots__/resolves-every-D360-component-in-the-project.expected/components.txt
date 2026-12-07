@@ -1,0 +1,10 @@
+DataLakeObject:orders__dll
+DataModelObject:default.Account__dlm
+DataModelObject:default.Order__dlm
+DataModelObject:sales.sales_Order__dlm
+DataModelObjectMapping:default.orders_map_Order
+DataModelObjectMapping:sales.orders_map_sales_Order
+DataModelObjectRelationship:default.Order_to_Account
+DataspaceMember:default.orders__dll
+DataspaceMember:sales.orders__dll
+SecondaryIndex:orders_idx

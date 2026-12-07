@@ -1,0 +1,889 @@
+{
+  "entryCount": 192,
+  "entries": [
+    {
+      "name": "classes/",
+      "size": 0
+    },
+    {
+      "name": "classes/CommunitiesLandingController.cls",
+      "size": 369,
+      "sha256": "110ed27782d450219c88bf5f61419734f1afee98e1fad0ce9ff7c47b0dd4de71"
+    },
+    {
+      "name": "classes/CommunitiesLandingController.cls-meta.xml",
+      "size": 170,
+      "sha256": "e9bd78d0b576e3c178d8e4b2bcf6a59611a5ee922d36148b60d1ec48fc86d5c7"
+    },
+    {
+      "name": "digitalExperienceConfigs/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperienceConfigs/Capricorn_Coffee_A1.digitalExperienceConfig",
+      "size": 289,
+      "sha256": "3db24502564161d22d6294aaacab02a28526e218e740d08d9c0b5e49988af1f9"
+    },
+    {
+      "name": "digitalExperienceConfigs/Capricorn_Coffee_B1.digitalExperienceConfig",
+      "size": 289,
+      "sha256": "dd594ac26636c6265c580f0891713f6eb126979e8d239bf2e07d7b4011775bed"
+    },
+    {
+      "name": "digitalExperiences/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/Capricorn_Coffee_A1.digitalExperience-meta.xml",
+      "size": 219,
+      "sha256": "d346c885ceb1772db4828dea5c1ca0da031e4876bcc6b938d8d16079743cf410"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__appPage/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__appPage/mainAppPage/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__appPage/mainAppPage/_meta.json",
+      "size": 76,
+      "sha256": "cc17b0575de0c18609c3a960fb70d72529a210f4ec6781dfb630b2536744c43f"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__appPage/mainAppPage/content.json",
+      "size": 1053,
+      "sha256": "d44dc88222d47288c3ce78412e51ac7a47c173ae207c742b7c3e7718bc646229"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__brandingSet/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__brandingSet/Build_Your_Own_LWR/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__brandingSet/Build_Your_Own_LWR/_meta.json",
+      "size": 99,
+      "sha256": "ce1260d2df55ef2eb5cb76e502966c793f504470834bf33c00700852d2373840"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__brandingSet/Build_Your_Own_LWR/content.json",
+      "size": 7571,
+      "sha256": "54c94a7e659026f6bc69d28758218fcb62f1b1cc55bd7d90a1f78f9ccf818892"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__languageSettings/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__languageSettings/languages/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__languageSettings/languages/_meta.json",
+      "size": 92,
+      "sha256": "99bd0ceef3111fe23c5667fe847b8e1353fe2c7a667a97f7d950ddd2d240005e"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__languageSettings/languages/content.json",
+      "size": 414,
+      "sha256": "eb5905ad84a5d610e11236b40d24faba9d7fc8e64b56c74c6ebdccb7de2b1d81"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Check_Password/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Check_Password/_meta.json",
+      "size": 83,
+      "sha256": "9e0df5b4d8c084a7aa4faf5bde369e32edca4b700f73bd190b3c570e9eff5e5b"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Check_Password/content.json",
+      "size": 270,
+      "sha256": "1fe8ffe4f7bce4ab293594aa00c0b98f8dab430b96e3a7cd0f7afbd42525e039"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Error/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Error/_meta.json",
+      "size": 74,
+      "sha256": "7bab3ee08755995472d94aa92da93769e2618f880865bf387b94467d137248e2"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Error/content.json",
+      "size": 216,
+      "sha256": "12ad973d46124c2993fe9aedfdd7c63d8dadaf75102a2b1d1e921b4c23d598d7"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Forgot_Password/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Forgot_Password/_meta.json",
+      "size": 84,
+      "sha256": "09c478806d360a46ee1882f0e39d201de191336286083b0e6c12342fcd50f735"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Forgot_Password/content.json",
+      "size": 254,
+      "sha256": "039e3ca1a08239b5fce1eea61cb5b254396b1d5a24db4244b5ef06062b40027c"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Home/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Home/_meta.json",
+      "size": 73,
+      "sha256": "f92422dcf2e259a22ea0be767b5d45413f2a709853cecd36de3c8d1e9d18b534"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Home/content.json",
+      "size": 208,
+      "sha256": "77fe0e905d39bcc9ca54f16d1f1c0dc3a5681cb93dacfea20cd3d5ff2dc1d9c1"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Login/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Login/_meta.json",
+      "size": 74,
+      "sha256": "2616b8fc4d295fbe6e2a9b6917e22d3365ddd13a66753fa84ab359202c205eaf"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Login/content.json",
+      "size": 221,
+      "sha256": "c643ce4c2716c4dd767cfc55ffb5f22cc2bcfcb17f75e70679e32b29c776a21f"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/News_Detail__c/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/News_Detail__c/_meta.json",
+      "size": 83,
+      "sha256": "dfdad3af11f443cc9a55f0b8db21e5cc67c746b583c3fe7fab08f4ff315cbb24"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/News_Detail__c/content.json",
+      "size": 251,
+      "sha256": "530b467de70fa509e041369c35a666ede0d338ec66ffc82205eb7ca15613b47d"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Register/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Register/_meta.json",
+      "size": 77,
+      "sha256": "a66cf81eabf13bd4d2b2bce1a577a419a668c299728191ffcc9e4c15bc7c330c"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Register/content.json",
+      "size": 237,
+      "sha256": "88ff2eeed368743a39ea6c7a8e995da15c6c08d3948beec509480d6e35ae2f7c"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Service_Not_Available/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Service_Not_Available/_meta.json",
+      "size": 90,
+      "sha256": "0bbbfd3c080eca0ebc82e841346fc774096a3f121b88dde6deb803a44948b5d6"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Service_Not_Available/content.json",
+      "size": 300,
+      "sha256": "b410baeda968f987ea5763fcb114066715d3e907cb85716beb5cb43ef421f034"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Too_Many_Requests/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Too_Many_Requests/_meta.json",
+      "size": 86,
+      "sha256": "f99ba1dba53d00446a89c953357c54e963be13c12466dd4812cd86373f767164"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__route/Too_Many_Requests/content.json",
+      "size": 305,
+      "sha256": "09644c19ab698711250e0810bfe71afffe0effc5acab4cf8b214a2ca5d8bb9df"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__site/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__site/Capricorn_Coffee_A1/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__site/Capricorn_Coffee_A1/_meta.json",
+      "size": 81,
+      "sha256": "798c7a301bdc7cb6e3d6f7b0030171546f3c1dc059d20091ffcb5814fbcbc970"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__site/Capricorn_Coffee_A1/content.json",
+      "size": 130,
+      "sha256": "32703b90a9f8f98a487a96891b82a845daa0fbeb3c363384b5eb8c204965cb63"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__theme/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__theme/Build_Your_Own_LWR/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__theme/Build_Your_Own_LWR/_meta.json",
+      "size": 87,
+      "sha256": "bd789fa423c40167e5e2b08d4383789baac5516a159efbc98915e31d2cb1289e"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__theme/Build_Your_Own_LWR/content.json",
+      "size": 382,
+      "sha256": "2a2742a823bf535791ada407e51bf13c4562304d41a752f9d305a4ddfd886e4e"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__themeLayout/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__themeLayout/scopedHeaderAndFooter/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__themeLayout/scopedHeaderAndFooter/_meta.json",
+      "size": 102,
+      "sha256": "cdc291a695f4edaeb21764bb59f1a850068e08b8e2ce9dcd02abc155a76f322c"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__themeLayout/scopedHeaderAndFooter/content.json",
+      "size": 2433,
+      "sha256": "196ea1f5590e4c95f737be94fb4672a68457ca9a8d65bdaffe865965b1e8e6cd"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__themeLayout/snaThemeLayout/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__themeLayout/snaThemeLayout/_meta.json",
+      "size": 95,
+      "sha256": "0d5d77cf80b4079abf4733ad1b83b149b6ed61fe7addb22daf2ff32d3c162bf0"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__themeLayout/snaThemeLayout/content.json",
+      "size": 658,
+      "sha256": "4e7ba253e6082d5b72c9bfd20fd1d0e2f196c3190c8a08c97f5d9ae4abecf2e0"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/checkPasswordResetEmail/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/checkPasswordResetEmail/_meta.json",
+      "size": 90,
+      "sha256": "7ad0247a39806569b319349d139d0b4e1db68c814b1c5feb3dd91497afd725ba"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/checkPasswordResetEmail/content.json",
+      "size": 3032,
+      "sha256": "40e1aaa524d6d2e9ab8f7ccf2c0a4e0dc35d6086aeb0e88aa863aa63cccab037"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/error/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/error/_meta.json",
+      "size": 72,
+      "sha256": "de9105dd1300bf64e5a5c163d5cb33ede530bf5743e49c5b439b582b7b287b2b"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/error/content.json",
+      "size": 2394,
+      "sha256": "5251b4f27028216100aa700b5695880b6f448d758cef38d01a9a0b78aca275de"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/forgotPassword/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/forgotPassword/_meta.json",
+      "size": 81,
+      "sha256": "f98fc7614ad531bf249f95b7054a51ecb26f53b07e137ddf84280131f3a012cc"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/forgotPassword/content.json",
+      "size": 3165,
+      "sha256": "556fd299de8d55890a4a88762eba8cfd4fcee14ef10dfb435fa3f8657e0b1aaf"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/home/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/home/_meta.json",
+      "size": 71,
+      "sha256": "3334287ff26e2fa4d6f074759f95c57cba14c0d44affa6bcc5f7dd35fb52fe3f"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/home/content.json",
+      "size": 2813,
+      "sha256": "cb5c3d62151c7cc0d517eda31652116b1f3c70f3eccf817ef6a8deeea5317ebb"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/home/fr.json",
+      "size": 756,
+      "sha256": "28f61ee1be43a690f3eaa6b126b9458ceaa2d41123a814083bf5a5e1a68f2de8"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/login/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/login/_meta.json",
+      "size": 72,
+      "sha256": "edbbcd3cf3497d106c6469bdcdc1f180acd11ca3bbb994d4fa4557fcac9c3367"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/login/content.json",
+      "size": 3492,
+      "sha256": "77b365776f649b8f72b8656c31b2e5f24af1e1fd7cafa0664d124e45c56e6ed5"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/newsDetail/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/newsDetail/_meta.json",
+      "size": 77,
+      "sha256": "4c46b2670e396817903cff92d39d63bf141f8dbd17f524566b31beede91b2b7d"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/newsDetail/content.json",
+      "size": 2025,
+      "sha256": "5bf36e3d1a5ce3a9c1527eb1eb66aa2dc00aa1b4cb776cb8f167daf69d50bdf4"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/register/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/register/_meta.json",
+      "size": 75,
+      "sha256": "fb689affedcb02a55fe30bb6399d0c95374ce8804e8d851051e391fccfeb59f6"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/register/content.json",
+      "size": 3211,
+      "sha256": "2139a652d56bb3798e060d6de8ded29182aff122b34b656647447ec0de092610"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/serviceNotAvailable/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/serviceNotAvailable/_meta.json",
+      "size": 86,
+      "sha256": "69166901bae855a77c722246fa44b788b47e123b502da9275dca01c98647eab2"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/serviceNotAvailable/content.json",
+      "size": 2301,
+      "sha256": "cd85f8f9dcb4f5861cadc70a893b5ed3990ddcbf5880d08122d2e72fa5c7ef78"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/tooManyRequests/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/tooManyRequests/_meta.json",
+      "size": 82,
+      "sha256": "3aa518abda86b132a2cd4727f2a32a83be1801b8bfcbc2a0056045cc44d91c55"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/tooManyRequests/content.json",
+      "size": 2620,
+      "sha256": "9fefb1a80cd6743c9b1eb8547aeefecf9d4a97a14ae8f95bd7d68775ca271e98"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/tooManyRequests/tablet/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_A1/sfdc_cms__view/tooManyRequests/tablet/tablet.json",
+      "size": 468,
+      "sha256": "aad2ad92a308a011f965e68c7bf952749aa5d6396d4bf12d67cfec198ef5eab5"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/Capricorn_Coffee_B1.digitalExperience-meta.xml",
+      "size": 219,
+      "sha256": "9f6812121825858ec833c5bd68ac3229f98eb96c1c9e3d1625096be59dfb3488"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__appPage/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__appPage/mainAppPage/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__appPage/mainAppPage/_meta.json",
+      "size": 76,
+      "sha256": "cc17b0575de0c18609c3a960fb70d72529a210f4ec6781dfb630b2536744c43f"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__appPage/mainAppPage/content.json",
+      "size": 1053,
+      "sha256": "d44dc88222d47288c3ce78412e51ac7a47c173ae207c742b7c3e7718bc646229"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__brandingSet/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__brandingSet/Build_Your_Own_LWR/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__brandingSet/Build_Your_Own_LWR/_meta.json",
+      "size": 99,
+      "sha256": "ce1260d2df55ef2eb5cb76e502966c793f504470834bf33c00700852d2373840"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__brandingSet/Build_Your_Own_LWR/content.json",
+      "size": 7571,
+      "sha256": "54c94a7e659026f6bc69d28758218fcb62f1b1cc55bd7d90a1f78f9ccf818892"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__languageSettings/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__languageSettings/languages/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__languageSettings/languages/_meta.json",
+      "size": 92,
+      "sha256": "99bd0ceef3111fe23c5667fe847b8e1353fe2c7a667a97f7d950ddd2d240005e"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__languageSettings/languages/content.json",
+      "size": 414,
+      "sha256": "eb5905ad84a5d610e11236b40d24faba9d7fc8e64b56c74c6ebdccb7de2b1d81"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Check_Password/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Check_Password/_meta.json",
+      "size": 83,
+      "sha256": "9e0df5b4d8c084a7aa4faf5bde369e32edca4b700f73bd190b3c570e9eff5e5b"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Check_Password/content.json",
+      "size": 270,
+      "sha256": "1fe8ffe4f7bce4ab293594aa00c0b98f8dab430b96e3a7cd0f7afbd42525e039"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Error/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Error/_meta.json",
+      "size": 74,
+      "sha256": "7bab3ee08755995472d94aa92da93769e2618f880865bf387b94467d137248e2"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Error/content.json",
+      "size": 216,
+      "sha256": "12ad973d46124c2993fe9aedfdd7c63d8dadaf75102a2b1d1e921b4c23d598d7"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Forgot_Password/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Forgot_Password/_meta.json",
+      "size": 84,
+      "sha256": "09c478806d360a46ee1882f0e39d201de191336286083b0e6c12342fcd50f735"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Forgot_Password/content.json",
+      "size": 254,
+      "sha256": "039e3ca1a08239b5fce1eea61cb5b254396b1d5a24db4244b5ef06062b40027c"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Home/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Home/_meta.json",
+      "size": 73,
+      "sha256": "f92422dcf2e259a22ea0be767b5d45413f2a709853cecd36de3c8d1e9d18b534"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Home/content.json",
+      "size": 208,
+      "sha256": "77fe0e905d39bcc9ca54f16d1f1c0dc3a5681cb93dacfea20cd3d5ff2dc1d9c1"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Login/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Login/_meta.json",
+      "size": 74,
+      "sha256": "2616b8fc4d295fbe6e2a9b6917e22d3365ddd13a66753fa84ab359202c205eaf"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Login/content.json",
+      "size": 221,
+      "sha256": "c643ce4c2716c4dd767cfc55ffb5f22cc2bcfcb17f75e70679e32b29c776a21f"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/News_Detail__c/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/News_Detail__c/_meta.json",
+      "size": 83,
+      "sha256": "dfdad3af11f443cc9a55f0b8db21e5cc67c746b583c3fe7fab08f4ff315cbb24"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/News_Detail__c/content.json",
+      "size": 251,
+      "sha256": "530b467de70fa509e041369c35a666ede0d338ec66ffc82205eb7ca15613b47d"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Register/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Register/_meta.json",
+      "size": 77,
+      "sha256": "a66cf81eabf13bd4d2b2bce1a577a419a668c299728191ffcc9e4c15bc7c330c"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Register/content.json",
+      "size": 237,
+      "sha256": "88ff2eeed368743a39ea6c7a8e995da15c6c08d3948beec509480d6e35ae2f7c"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Service_Not_Available/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Service_Not_Available/_meta.json",
+      "size": 90,
+      "sha256": "0bbbfd3c080eca0ebc82e841346fc774096a3f121b88dde6deb803a44948b5d6"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Service_Not_Available/content.json",
+      "size": 300,
+      "sha256": "b410baeda968f987ea5763fcb114066715d3e907cb85716beb5cb43ef421f034"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Too_Many_Requests/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Too_Many_Requests/_meta.json",
+      "size": 86,
+      "sha256": "f99ba1dba53d00446a89c953357c54e963be13c12466dd4812cd86373f767164"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__route/Too_Many_Requests/content.json",
+      "size": 305,
+      "sha256": "09644c19ab698711250e0810bfe71afffe0effc5acab4cf8b214a2ca5d8bb9df"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__site/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__site/Capricorn_Coffee_B1/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__site/Capricorn_Coffee_B1/_meta.json",
+      "size": 81,
+      "sha256": "0346cc3d0d8e2d26bd0033f7e17a5dc00bb1b2f5dfbc27152305a07cc74d394c"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__site/Capricorn_Coffee_B1/content.json",
+      "size": 130,
+      "sha256": "68ddc3e5a75d8c1c7df7ec08c8b0250d7c6004eab9f06481937f0319e7258958"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__theme/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__theme/Build_Your_Own_LWR/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__theme/Build_Your_Own_LWR/_meta.json",
+      "size": 87,
+      "sha256": "bd789fa423c40167e5e2b08d4383789baac5516a159efbc98915e31d2cb1289e"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__theme/Build_Your_Own_LWR/content.json",
+      "size": 382,
+      "sha256": "2a2742a823bf535791ada407e51bf13c4562304d41a752f9d305a4ddfd886e4e"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__themeLayout/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__themeLayout/scopedHeaderAndFooter/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__themeLayout/scopedHeaderAndFooter/_meta.json",
+      "size": 102,
+      "sha256": "cdc291a695f4edaeb21764bb59f1a850068e08b8e2ce9dcd02abc155a76f322c"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__themeLayout/scopedHeaderAndFooter/content.json",
+      "size": 2433,
+      "sha256": "5fe28b91709dc65a6d9541f249aacc005fee82e660fb0fcf485e4049c1224651"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__themeLayout/snaThemeLayout/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__themeLayout/snaThemeLayout/_meta.json",
+      "size": 95,
+      "sha256": "0d5d77cf80b4079abf4733ad1b83b149b6ed61fe7addb22daf2ff32d3c162bf0"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__themeLayout/snaThemeLayout/content.json",
+      "size": 658,
+      "sha256": "414144c563db155f8c119aeed1d273684629a212df2c180de88332b57b384510"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/checkPasswordResetEmail/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/checkPasswordResetEmail/_meta.json",
+      "size": 90,
+      "sha256": "7ad0247a39806569b319349d139d0b4e1db68c814b1c5feb3dd91497afd725ba"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/checkPasswordResetEmail/content.json",
+      "size": 3032,
+      "sha256": "7e1660b4eb77d08650e299fb040e5ec29b2b007f1b0acbd167f8144c947307dc"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/error/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/error/_meta.json",
+      "size": 72,
+      "sha256": "de9105dd1300bf64e5a5c163d5cb33ede530bf5743e49c5b439b582b7b287b2b"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/error/content.json",
+      "size": 2394,
+      "sha256": "f37ba23783f0886128e3dd1548109a3ceb3b60797604216fc338a6a455a0ffbc"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/forgotPassword/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/forgotPassword/_meta.json",
+      "size": 81,
+      "sha256": "f98fc7614ad531bf249f95b7054a51ecb26f53b07e137ddf84280131f3a012cc"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/forgotPassword/content.json",
+      "size": 3165,
+      "sha256": "3fd90585171d9d1bea1ddc9a5085ad8000d45135d06e651d152a703c9410ee50"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/home/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/home/_meta.json",
+      "size": 71,
+      "sha256": "3334287ff26e2fa4d6f074759f95c57cba14c0d44affa6bcc5f7dd35fb52fe3f"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/home/content.json",
+      "size": 2813,
+      "sha256": "24997bd782daa5d711a17b1c30b20d4120533048c733c50e05d359d974243364"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/home/fr.json",
+      "size": 756,
+      "sha256": "c1c69d670307676297509650c9b9f7bddd1bfb9c25fbe82f53b5011be1fd0bd6"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/login/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/login/_meta.json",
+      "size": 72,
+      "sha256": "edbbcd3cf3497d106c6469bdcdc1f180acd11ca3bbb994d4fa4557fcac9c3367"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/login/content.json",
+      "size": 3492,
+      "sha256": "7357541ec2557717e59ce25d86bc7a39e19c72e04110429381537f4fc202286f"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/newsDetail/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/newsDetail/_meta.json",
+      "size": 77,
+      "sha256": "4c46b2670e396817903cff92d39d63bf141f8dbd17f524566b31beede91b2b7d"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/newsDetail/content.json",
+      "size": 2025,
+      "sha256": "bd6a724bbbba8382e38807733ef1df4a59a681ece42cb924a8c527657e112e30"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/register/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/register/_meta.json",
+      "size": 75,
+      "sha256": "fb689affedcb02a55fe30bb6399d0c95374ce8804e8d851051e391fccfeb59f6"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/register/content.json",
+      "size": 3211,
+      "sha256": "6db7242cbb8bc6deeb1b93b50e72bcfc9fba5fbf1ac3807fe8603ae7031f3e85"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/serviceNotAvailable/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/serviceNotAvailable/_meta.json",
+      "size": 86,
+      "sha256": "69166901bae855a77c722246fa44b788b47e123b502da9275dca01c98647eab2"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/serviceNotAvailable/content.json",
+      "size": 2301,
+      "sha256": "054c1f819e264c9b55ba256e3d82e3815339e878841da3659d43f4616b4e73a3"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/tooManyRequests/",
+      "size": 0
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/tooManyRequests/_meta.json",
+      "size": 82,
+      "sha256": "3aa518abda86b132a2cd4727f2a32a83be1801b8bfcbc2a0056045cc44d91c55"
+    },
+    {
+      "name": "digitalExperiences/site/Capricorn_Coffee_B1/sfdc_cms__view/tooManyRequests/content.json",
+      "size": 2620,
+      "sha256": "d3b5dc30cec93b012b76234ea5f6902f2612a011f4468905f7e2a952a1001d27"
+    },
+    {
+      "name": "networks/",
+      "size": 0
+    },
+    {
+      "name": "networks/Capricorn_Coffee_A.network",
+      "size": 3018,
+      "sha256": "829aa8658858d4a42f6ec3bf8fba4d053316f47709f7b9cec86cd7ba5029d727"
+    },
+    {
+      "name": "networks/Capricorn_Coffee_B.network",
+      "size": 3018,
+      "sha256": "f0cd8529326f1a6d3a41d9b0288e73662887ce31c3327280dd0e7ef403206821"
+    },
+    {
+      "name": "package.xml",
+      "size": 5170,
+      "sha256": "6c0a25e3febe334e5871de233739211b3a9b02c2ed4dd7b6d90ac9cd9f36a707"
+    },
+    {
+      "name": "pages/",
+      "size": 0
+    },
+    {
+      "name": "pages/CommunitiesLanding.page",
+      "size": 169,
+      "sha256": "b76f0303bab84f7f3601fde81711442c0b451e33dc31f8ffdd2903f491f70477"
+    },
+    {
+      "name": "pages/CommunitiesLanding.page-meta.xml",
+      "size": 348,
+      "sha256": "dfa563159a6b8bfac304df43787b09035e4cff6dc10e71db1f4c6b621973acf8"
+    },
+    {
+      "name": "sites/",
+      "size": 0
+    },
+    {
+      "name": "sites/Capricorn_Coffee_A.site",
+      "size": 1518,
+      "sha256": "57552d9cc9b409054545e45649ee3e98bb45eafa01b506333843ba3fd60aba9e"
+    },
+    {
+      "name": "sites/Capricorn_Coffee_B.site",
+      "size": 1518,
+      "sha256": "8b8883eef108b0b3196858fc6f212870dddd1b4dc7150f7d9cd7c5d309a86371"
+    }
+  ]
+}

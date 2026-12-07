@@ -1,0 +1,66 @@
+{
+  "entryCount": 13,
+  "entries": [
+    {
+      "name": "groups/",
+      "size": 0
+    },
+    {
+      "name": "groups/Group1.group",
+      "size": 175,
+      "sha256": "a27733d6840713a7ed84b376e563e61b4d401299d7407acc7e46c277a5cd0edc"
+    },
+    {
+      "name": "groups/Group2.group",
+      "size": 176,
+      "sha256": "3bf0dbd98f87a7577d4638572ab355d94acfec12c4ffc91069a349aee14934ed"
+    },
+    {
+      "name": "groups/Internal_Users_Public_Group.group",
+      "size": 196,
+      "sha256": "854de15147021c862eaaac4d52f12980cd885d575e751a064b0f5ec1e7ed52bf"
+    },
+    {
+      "name": "package.xml",
+      "size": 4009,
+      "sha256": "d96250b6aeafa6f5cd579529d232bc8e4788a12a05b290d033ff44e3c0ed834e"
+    },
+    {
+      "name": "roles/",
+      "size": 0
+    },
+    {
+      "name": "roles/role1_sub_role.role",
+      "size": 381,
+      "sha256": "67729c65e437e7c79ea823bcfd7016fd11cfd9bf59bf6bd8e9bf4fa2681b3aef"
+    },
+    {
+      "name": "roles/role1.role",
+      "size": 337,
+      "sha256": "eac88bd6fc875fadf0ffa951cccd2553e7c64dcdf1ff43b7391cb7757adc2bd3"
+    },
+    {
+      "name": "roles/ur1507245197985.role",
+      "size": 347,
+      "sha256": "439ac19bc5a0fe0f41a024045ce3f89a74ee30154b289f782bfbbb562cff6e2b"
+    },
+    {
+      "name": "sharingRules/",
+      "size": 0
+    },
+    {
+      "name": "sharingRules/account.sharingRules",
+      "size": 37309,
+      "sha256": "6a2c28c89dda8ca81605a06092ef29f89ac11afb5ee678c8b73c6559bf411039"
+    },
+    {
+      "name": "territories/",
+      "size": 0
+    },
+    {
+      "name": "territories/Territory_1.territory",
+      "size": 439,
+      "sha256": "d8e0ef892770a850a2dd806a45efd8bf9e015b44b14c83396dbb339389a3d5e5"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "entryCount": 9,
+  "entries": [
+    {
+      "name": "email/",
+      "size": 0
+    },
+    {
+      "name": "email/emailtest/",
+      "size": 0
+    },
+    {
+      "name": "email/emailtest/MarketingProductInquiryResponse.email",
+      "size": 142,
+      "sha256": "9ed06e24c3d1f5a909a826fd618b2e86ff31894d082a38dd6998b18cf0c4086f"
+    },
+    {
+      "name": "email/emailtest/MarketingProductInquiryResponse.email-meta.xml",
+      "size": 455,
+      "sha256": "2e1ca40dc1ce7387e36152855101696cd42582db033ea516afd920a3e18c0eb3"
+    },
+    {
+      "name": "objects/",
+      "size": 0
+    },
+    {
+      "name": "objects/Account.object",
+      "size": 1102,
+      "sha256": "48fa715c60f21c8bb16a7c6a30ce059ca239fa5ff968d14b92eb067edd7b3375"
+    },
+    {
+      "name": "package.xml",
+      "size": 955,
+      "sha256": "b59f63d3edd70f07348f1e78e356dc8487ee26e6f97cd6e69e33f4ae0baa3a52"
+    },
+    {
+      "name": "workflows/",
+      "size": 0
+    },
+    {
+      "name": "workflows/Account.workflow",
+      "size": 1976,
+      "sha256": "fa7906724e6dc118059c504d9b61e2e0f3af4882d3047c76030acbdeec437fe8"
+    }
+  ]
+}

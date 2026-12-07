@@ -19,6 +19,8 @@ import {
   compareTwoXml,
   fileSnap,
   mdapiToSource,
+  zipSnap,
+  expectMergeIsNoop,
   sourceToMdapi,
   MDAPI_OUT,
   dirsAreIdentical,
@@ -57,6 +59,14 @@ describe('decomposed custom labels', () => {
       fs.promises.readFile(path.join(testDir, MDAPI_OUT, 'labels', 'CustomLabels.labels'), 'utf8'),
     ]);
     compareTwoXml(old, updated);
+  });
+
+  it('verify zip contents', async () => {
+    await zipSnap(testDir);
+  });
+
+  it('retrieving unchanged metadata over existing source is a no-op', async () => {
+    await expectMergeIsNoop(testDir);
   });
 
   after(async () => {

@@ -1,0 +1,24 @@
+{
+  "entryCount": 4,
+  "entries": [
+    {
+      "name": "objects/",
+      "size": 0
+    },
+    {
+      "name": "objects/Broker__c.object",
+      "size": 4567,
+      "sha256": "b90b636ba3430c19b008bcfa2f591da8d84f38190640c12ab5002421f216226f"
+    },
+    {
+      "name": "objects/Property__c.object",
+      "size": 14189,
+      "sha256": "fccb4d7658f48c57e0ca13be7a6eb4935a2229d5b2323e6f01d63d37bafcb7be"
+    },
+    {
+      "name": "package.xml",
+      "size": 2282,
+      "sha256": "17dbfdb2b02faba975e773358e70e9ca4884fc3f78413e44d15500b9e5e21e55"
+    }
+  ]
+}

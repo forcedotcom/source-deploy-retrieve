@@ -22,6 +22,8 @@ import {
   dirEntsToPaths,
   fileSnap,
   mdapiToSource,
+  zipSnap,
+  expectMergeIsNoop,
   sourceToMdapi,
 } from '../../helper/conversions';
 import { MetadataConverter } from '../../../../src/convert/metadataConverter';
@@ -53,6 +55,14 @@ describe('Sharing Rules', () => {
       sourceFiles = await mdapiToSource(testDir);
       mdFiles = await sourceToMdapi(testDir);
     });
+    it('verify zip contents', async () => {
+      await zipSnap(testDir);
+    });
+
+    it('retrieving unchanged metadata over existing source is a no-op', async () => {
+      await expectMergeIsNoop(testDir);
+    });
+
     after(async () => {
       await Promise.all([
         fs.promises.rm(path.join(testDir, FORCE_APP), { recursive: true, force: true }),

@@ -1,0 +1,42 @@
+{
+  "entryCount": 8,
+  "entries": [
+    {
+      "name": "package.xml",
+      "size": 226,
+      "sha256": "592504763bc77a041bf70a2cc36b860b51076f7cc85113698c91ae75709da6ac"
+    },
+    {
+      "name": "uiBundles/",
+      "size": 0
+    },
+    {
+      "name": "uiBundles/SnapApp/",
+      "size": 0
+    },
+    {
+      "name": "uiBundles/SnapApp/SnapApp.uibundle-meta.xml",
+      "size": 260,
+      "sha256": "9f0cddb050fc341935b5f46dfe4877149dd1e4f52c59851ca6f79f143b0dd707"
+    },
+    {
+      "name": "uiBundles/SnapApp/src/",
+      "size": 0
+    },
+    {
+      "name": "uiBundles/SnapApp/src/app.js",
+      "size": 32,
+      "sha256": "d32ce6faf1a9196a561fe0447216ad9d12ed2adb00e9d975a9715e50d0d643c1"
+    },
+    {
+      "name": "uiBundles/SnapApp/src/index.html",
+      "size": 183,
+      "sha256": "7d661bd7c16e5348d5591295fe58462c87248a5f326b615f2d6f6764489b932f"
+    },
+    {
+      "name": "uiBundles/SnapApp/ui-bundle.json",
+      "size": 25,
+      "sha256": "90598e0689c6821c5b1b482b61bf865ae5a6d3d4f5a43a15dac1b4ff80c9dbac"
+    }
+  ]
+}

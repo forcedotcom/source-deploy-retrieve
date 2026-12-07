@@ -19,6 +19,8 @@ import {
   compareTwoXml,
   fileSnap,
   mdapiToSource,
+  zipSnap,
+  expectMergeIsNoop,
   sourceToMdapi,
   MDAPI_OUT,
   dirsAreIdentical,
@@ -40,7 +42,7 @@ describe('fully decomposed permission set via preset', () => {
     for (const file of sourceFiles) {
       await fileSnap(file, testDir);
     }
-    dirsAreIdentical(
+    await dirsAreIdentical(
       path.join(testDir, 'force-app'),
       path.join(testDir, '__snapshots__', 'verify-source-files.expected', 'force-app')
     );
@@ -56,6 +58,14 @@ describe('fully decomposed permission set via preset', () => {
       fs.promises.readFile(path.join(testDir, MDAPI_OUT, 'permissionsets', 'dreamhouse.permissionset'), 'utf8'),
     ]);
     compareTwoXml(old, updated);
+  });
+
+  it('verify zip contents', async () => {
+    await zipSnap(testDir);
+  });
+
+  it('retrieving unchanged metadata over existing source is a no-op', async () => {
+    await expectMergeIsNoop(testDir);
   });
 
   after(async () => {

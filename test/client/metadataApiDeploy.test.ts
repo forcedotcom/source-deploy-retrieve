@@ -1067,6 +1067,60 @@ describe('MetadataApiDeploy', () => {
         warnSpy.restore();
         emitSpy.restore();
       });
+
+      const gvsType = registry.types.globalvalueset;
+      const gvsXml = (name: string): string =>
+        join('path', 'to', 'globalValueSets', `${name}.${gvsType.suffix}${META_XML_SUFFIX}`);
+      const gvsDeployResult = (localNames: string[], apiFullName: string): DeployResult => {
+        const apiStatus: Partial<MetadataApiDeployStatus> = {
+          details: {
+            componentSuccesses: {
+              changed: 'true',
+              created: 'false',
+              deleted: 'false',
+              success: 'true',
+              fullName: apiFullName,
+              fileName: `globalValueSets/${apiFullName}.${gvsType.suffix}`,
+              componentType: gvsType.name,
+            } as DeployMessage,
+          },
+        };
+        const deployedSet = new ComponentSet(
+          localNames.map((name) => new SourceComponent({ name, type: gvsType, xml: gvsXml(name) }))
+        );
+        return new DeployResult(apiStatus as MetadataApiDeployStatus, deployedSet);
+      };
+
+      it('should match a GlobalValueSet message whose fullName has the __gvs suffix', () => {
+        const warnSpy = $$.SANDBOX.stub(Lifecycle.prototype, 'emitWarning');
+        const result = gvsDeployResult(['Start_End_Time'], 'Start_End_Time__gvs');
+
+        expect(result.getFileResponses()).to.deep.equal([
+          {
+            fullName: 'Start_End_Time',
+            type: 'GlobalValueSet',
+            state: ComponentStatus.Changed,
+            filePath: gvsXml('Start_End_Time'),
+          },
+        ]);
+        expect(warnSpy.args).to.deep.equal([]);
+      });
+
+      it('should keep the exact match for a local GlobalValueSet named with __gvs', () => {
+        const warnSpy = $$.SANDBOX.stub(Lifecycle.prototype, 'emitWarning');
+        const result = gvsDeployResult(['Foo', 'Foo__gvs'], 'Foo__gvs');
+
+        expect(result.getFileResponses()).to.deep.equal([
+          {
+            fullName: 'Foo__gvs',
+            type: 'GlobalValueSet',
+            state: ComponentStatus.Changed,
+            filePath: gvsXml('Foo__gvs'),
+          },
+        ]);
+        expect(warnSpy.args).to.deep.equal([]);
+      });
+
       it('should NOT warn when deleted component is not found in deployed set', () => {
         // everything is an emit.  Warn calls emit, too.
         const warnSpy = $$.SANDBOX.stub(Lifecycle.prototype, 'emitWarning');

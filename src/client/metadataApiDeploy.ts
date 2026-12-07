@@ -23,7 +23,7 @@ import { Messages } from '@salesforce/core/messages';
 import { SfError } from '@salesforce/core/sfError';
 import { envVars } from '@salesforce/core/envVars';
 import { ensureArray } from '@salesforce/kit';
-import { RegistryAccess } from '../registry';
+import { RegistryAccess, registry } from '../registry';
 import { SourceComponent } from '../resolve';
 import { ReplacementEvent } from '../convert/types';
 import { MetadataConverter } from '../convert';
@@ -605,10 +605,29 @@ const buildFileResponses = (response: MetadataApiDeployStatus): FileResponse[] =
         } as FileResponse)
     );
 
+// API 57+ returns GlobalValueSet fullNames with a `__gvs` suffix that local file names lack.
+// Re-key rather than add a fallback lookup, so warnIfUnmatchedServerResult also sees the match.
+// https://github.com/forcedotcom/cli/issues/2870
+const rekeyGvsSuffixMessages = (messageMap: Map<string, DeployMessage[]>, cs: ComponentSet): void => {
+  const type = registry.types.globalvalueset.name;
+  const prefix = `${type}#`;
+  const suffix = '__gvs';
+  const isLocal = (fullName: string): boolean => cs.getComponentFilenamesByNameAndType({ fullName, type }).length > 0;
+  for (const [key, msgs] of messageMap) {
+    if (!key.endsWith(suffix) || !key.startsWith(prefix)) continue;
+    const fullName = key.slice(prefix.length, -suffix.length);
+    const localKey = toKey({ fullName, type });
+    if (messageMap.has(localKey) || !isLocal(fullName) || isLocal(`${fullName}${suffix}`)) continue;
+    messageMap.set(localKey, msgs);
+    messageMap.delete(key);
+  }
+};
+
 const buildFileResponsesFromComponentSet =
   (cs: ComponentSet) =>
   (response: MetadataApiDeployStatus): FileResponse[] => {
     const responseMessages = getDeployMessages(response);
+    rekeyGvsSuffixMessages(responseMessages, cs);
 
     const fileResponses: FileResponse[] = [...cs.getSourceComponents()]
       .flatMap((deployedComponent): FileResponse[] => {

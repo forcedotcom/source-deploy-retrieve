@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796677041794,
+  "lastUpdate": 1796684659039,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -125706,6 +125706,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-linux",
             "value": 4286,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "4013877+lukecotter@users.noreply.github.com",
+            "name": "Luke Cotter",
+            "username": "lukecotter"
+          },
+          "committer": {
+            "email": "4013877+lukecotter@users.noreply.github.com",
+            "name": "Luke Cotter",
+            "username": "lukecotter"
+          },
+          "distinct": true,
+          "id": "48e765ead62eb8101d7ed5ca60f7f4493ef7c93c",
+          "message": "perf(resolve): read each directory once when resolving source\n\nResolving a large project spent most of its time in readdirSync and\nstatSync. The resolver read the same directories more than once, called\nstatSync twice for each directory entry, and ForceIgnore called statSync\non each path before it checked the pattern.\n\n- Cache directory reads for one getComponentsFromPath call. readdirSync\n  with withFileTypes gives the entry types, so most statSync calls are\n  not necessary. Symlinks still use statSync. The cache is cleared when\n  the call returns, so later calls see changes on disk.\n- Use the directory check that getComponentsFromPathRecursive already\n  made for each entry.\n- Check the directory-only ForceIgnore pattern before statSync.\n\nOn a project with 30,877 files, resolution goes from 1.9 s to 1.0 s.\nThe resolved components are identical.",
+          "timestamp": "2026-12-04T21:00:04Z",
+          "tree_id": "a987b9f33dc98d5421f49cd01d650e1874d0bb43",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/48e765ead62eb8101d7ed5ca60f7f4493ef7c93c"
+        },
+        "date": 1796684644646,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-linux",
+            "value": 330,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-linux",
+            "value": 2050,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-linux",
+            "value": 2038,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-linux",
+            "value": 3432,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-linux",
+            "value": 485,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-linux",
+            "value": 3853,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-linux",
+            "value": 3819,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-linux",
+            "value": 4044,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-linux",
+            "value": 787,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-linux",
+            "value": 6754,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-linux",
+            "value": 7851,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-linux",
+            "value": 7410,
             "unit": "ms"
           }
         ]

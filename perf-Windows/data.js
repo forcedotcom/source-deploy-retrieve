@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796587449627,
+  "lastUpdate": 1796659830409,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -120266,6 +120266,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-win32",
             "value": 9394,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "146126869+SwatiMudgal@users.noreply.github.com",
+            "name": "smudgal",
+            "username": "SwatiMudgal"
+          },
+          "committer": {
+            "email": "146126869+SwatiMudgal@users.noreply.github.com",
+            "name": "smudgal",
+            "username": "SwatiMudgal"
+          },
+          "distinct": true,
+          "id": "e55824894ffaecdc56d32d70ce6a51b456e49d64",
+          "message": "feat: add AppContainer metadata type\n\nRefs: W-25144863",
+          "timestamp": "2026-12-04T13:07:47-08:00",
+          "tree_id": "55fd43e6336e68e985c9adc6a0528fe364bd50aa",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/e55824894ffaecdc56d32d70ce6a51b456e49d64"
+        },
+        "date": 1796659803600,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-win32",
+            "value": 513,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-win32",
+            "value": 4375,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-win32",
+            "value": 3270,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-win32",
+            "value": 7980,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-win32",
+            "value": 949,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-win32",
+            "value": 9121,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-win32",
+            "value": 7192,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-win32",
+            "value": 9969,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-win32",
+            "value": 1602,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-win32",
+            "value": 16262,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-win32",
+            "value": 13363,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-win32",
+            "value": 18852,
             "unit": "ms"
           }
         ]

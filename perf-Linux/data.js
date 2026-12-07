@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796587226303,
+  "lastUpdate": 1796659404035,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -125538,6 +125538,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-linux",
             "value": 5785,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "146126869+SwatiMudgal@users.noreply.github.com",
+            "name": "smudgal",
+            "username": "SwatiMudgal"
+          },
+          "committer": {
+            "email": "146126869+SwatiMudgal@users.noreply.github.com",
+            "name": "smudgal",
+            "username": "SwatiMudgal"
+          },
+          "distinct": true,
+          "id": "e55824894ffaecdc56d32d70ce6a51b456e49d64",
+          "message": "feat: add AppContainer metadata type\n\nRefs: W-25144863",
+          "timestamp": "2026-12-04T13:07:47-08:00",
+          "tree_id": "55fd43e6336e68e985c9adc6a0528fe364bd50aa",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/e55824894ffaecdc56d32d70ce6a51b456e49d64"
+        },
+        "date": 1796659390988,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-linux",
+            "value": 263,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-linux",
+            "value": 1596,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-linux",
+            "value": 1624,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-linux",
+            "value": 3171,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-linux",
+            "value": 408,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-linux",
+            "value": 3004,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-linux",
+            "value": 3377,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-linux",
+            "value": 3196,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-linux",
+            "value": 656,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-linux",
+            "value": 5235,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-linux",
+            "value": 6208,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-linux",
+            "value": 5617,
             "unit": "ms"
           }
         ]

@@ -32,6 +32,12 @@ import { COMPONENT, CONTENT_NAMES, TYPE_DIRECTORY, XML_NAMES } from '../mock/typ
 import { BaseMetadataTransformer } from '../../src/convert/transformers/baseMetadataTransformer';
 
 const env = createSandbox();
+
+/** Ends the writer through the public stream API, which runs _final */
+const finish = (writer: Writable): Promise<void> =>
+  new Promise((resolve, reject) => {
+    writer.end((err?: Error | null) => (err ? reject(err) : resolve()));
+  });
 const registryAccess = new RegistryAccess();
 
 class TestTransformer extends BaseMetadataTransformer {
@@ -576,55 +582,60 @@ describe('Streams', () => {
 
       it('should add entries to zip based on given write infos', async () => {
         writer = new streams.ZipWriter(`${rootDestination}.zip`);
-        const jsZipFileStub = env.stub(JSZip.prototype, 'file');
         env.stub(streams, 'stream2buffer').resolves(Buffer.from('hi'));
 
         await writer._write(chunk, '', (err: Error | undefined) => {
           expect(err).to.be.undefined;
         });
+        await finish(writer);
+        assert(writer.buffer);
+        const zipped = await JSZip.loadAsync(writer.buffer);
         // NOTE: Zips must only contain files with posix paths
-        expect(jsZipFileStub.firstCall.args[0]).to.equal('classes/myComponent.cls-meta.xml');
-        expect(jsZipFileStub.firstCall.args[1]).to.deep.equal(Buffer.from('hi'));
+        expect(await zipped.file('classes/myComponent.cls-meta.xml')?.async('string')).to.equal('hi');
         expect(writer.fileCount).to.equal(3);
       });
 
       it('should add entries to zip based on given write infos when zip is in-memory only', async () => {
         writer = new streams.ZipWriter();
-        const jsZipFileStub = env.stub(JSZip.prototype, 'file');
         env.stub(streams, 'stream2buffer').resolves(Buffer.from('hi'));
 
         await writer._write(chunk, '', (err: Error | undefined) => {
           expect(err).to.be.undefined;
         });
-        expect(jsZipFileStub.firstCall.args[0]).to.equal('classes/myComponent.cls-meta.xml');
-        expect(jsZipFileStub.firstCall.args[1]).to.deep.equal(Buffer.from('hi'));
+        await finish(writer);
+        assert(writer.buffer);
+        const zipped = await JSZip.loadAsync(writer.buffer);
+        // NOTE: Zips must only contain files with posix paths
+        expect(await zipped.file('classes/myComponent.cls-meta.xml')?.async('string')).to.equal('hi');
         expect(writer.fileCount).to.equal(3);
       });
 
-      it('should count files and directory entries in entryCount', () => {
+      it('should count files and directory entries in entryCount', async () => {
         writer = new streams.ZipWriter();
-        env.stub(JSZip.prototype, 'file');
         writer.addToZip(Buffer.from('a'), 'pkg/classes/Foo.cls');
         writer.addToZip(Buffer.from('b'), 'pkg/classes/Foo.cls-meta.xml');
         writer.addToZip(Buffer.from('c'), 'pkg/lwc/bar/bar.js');
         expect(writer.fileCount).to.equal(3);
         // dirs: pkg/, pkg/classes/, pkg/lwc/, pkg/lwc/bar/
         expect(writer.entryCount).to.equal(7);
+
+        await finish(writer);
+        assert(writer.buffer);
+        expect(Object.keys((await JSZip.loadAsync(writer.buffer)).files)).to.have.length(writer.entryCount);
       });
 
-      it('should generateAsync zip when stream is finished', async () => {
-        const generateAsyncStub = env.stub(JSZip.prototype, 'generateAsync').resolves();
-        const expectedArgs = {
-          type: 'nodebuffer',
-          compression: 'DEFLATE',
-          compressionOptions: { level: 3 },
-        };
+      it('should keep string, Buffer and stream contents', async () => {
+        writer = new streams.ZipWriter();
+        writer.addToZip('from string', 'a.txt');
+        writer.addToZip(Buffer.from('from buffer'), 'b.txt');
+        writer.addToZip(Readable.from([Buffer.from('from stream')]), 'c.txt');
 
-        await writer._final((err: Error | undefined) => {
-          expect(err).to.be.undefined;
-          expect(generateAsyncStub.calledOnce).to.be.true;
-          expect(generateAsyncStub.firstCall.args[0]).to.deep.equal(expectedArgs);
-        });
+        await finish(writer);
+        assert(writer.buffer);
+        const zipped = await JSZip.loadAsync(writer.buffer);
+        expect(
+          await Promise.all(['a.txt', 'b.txt', 'c.txt'].map((name) => zipped.files[name].async('string')))
+        ).to.deep.equal(['from string', 'from buffer', 'from stream']);
       });
 
       it('should write zip to buffer if no fs destination given', async () => {
@@ -638,8 +649,7 @@ describe('Streams', () => {
 
       it('should pass errors to _write callback', async () => {
         const whoops = new Error('whoops!');
-        env.stub(JSZip.prototype, 'file').throws(whoops);
-        env.stub(streams, 'stream2buffer').resolves(Buffer.from('hi'));
+        env.stub(streams, 'stream2buffer').rejects(whoops);
 
         await writer._write(chunk, '', (err: Error | undefined) => {
           assert(err instanceof Error);
@@ -650,7 +660,14 @@ describe('Streams', () => {
 
       it('should pass errors to _final callback', async () => {
         const whoops = new Error('whoops!');
-        env.stub(JSZip.prototype, 'generateAsync').throws(whoops);
+        writer.addToZip(
+          new Readable({
+            read() {
+              this.destroy(whoops);
+            },
+          }),
+          'reports/broken.report'
+        );
 
         await writer._final((err: Error | undefined) => {
           assert(err instanceof Error);

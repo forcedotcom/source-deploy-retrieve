@@ -16,7 +16,6 @@
 import { isAbsolute, join, normalize, relative, resolve as pathResolve, sep } from 'node:path';
 import { pipeline as cbPipeline, Readable, Transform, Writable, Stream } from 'node:stream';
 import { promisify } from 'node:util';
-import JSZip from 'jszip';
 import { createWriteStream, existsSync, promises as fsPromises } from 'graceful-fs';
 import { JsonMap } from '@salesforce/ts-types';
 import { XMLBuilder } from 'fast-xml-parser';
@@ -33,6 +32,7 @@ import { ForceIgnore } from '../resolve';
 import { MetadataTransformerFactory } from './transformers/metadataTransformerFactory';
 import { ConvertContext } from './convertContext/convertContext';
 import { SfdxFileFormat, WriteInfo, WriterFormat } from './types';
+import { ZipBuilder } from './zip';
 
 Messages.importMessagesDirectory(__dirname);
 const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sdr');
@@ -227,9 +227,8 @@ export class ZipWriter extends ComponentWriter {
    * Count of files (not directories) added to the zip file.
    */
   public fileCount: number = 0;
-  private zip = JSZip();
+  private zip = new ZipBuilder();
   private zipBuffer?: Buffer;
-  private dirEntries = new Set<string>();
 
   public constructor(rootDestination?: SourcePath) {
     super(rootDestination);
@@ -243,7 +242,7 @@ export class ZipWriter extends ComponentWriter {
 
   /** Total zip entries (files + auto-created directory entries). Matches the server's count. */
   public get entryCount(): number {
-    return this.fileCount + this.dirEntries.size;
+    return this.fileCount + this.zip.folderCount;
   }
 
   public async _write(chunk: WriterFormat, encoding: string, callback: (err?: Error) => void): Promise<void> {
@@ -270,11 +269,7 @@ export class ZipWriter extends ComponentWriter {
   public async _final(callback: (err?: Error) => void): Promise<void> {
     let err: Error | undefined;
     try {
-      this.zipBuffer = await this.zip.generateAsync({
-        type: 'nodebuffer',
-        compression: 'DEFLATE',
-        compressionOptions: { level: 3 },
-      });
+      this.zipBuffer = await this.zip.build();
       this.logger.debug('Generated zip complete');
     } catch (e) {
       err = e as Error;
@@ -285,13 +280,8 @@ export class ZipWriter extends ComponentWriter {
   public addToZip(contents: string | Readable | Buffer, path: SourcePath): void {
     // Ensure only posix paths are added to zip files
     const posixPath = path.replace(/\\/g, '/');
-    this.zip.file(posixPath, contents);
+    this.zip.add(posixPath, typeof contents === 'string' ? Buffer.from(contents) : contents);
     this.fileCount++;
-    // Track parent directory entries that JSZip auto-creates (createFolders defaults to true)
-    const parts = posixPath.split('/');
-    for (let i = 1; i < parts.length; i++) {
-      this.dirEntries.add(parts.slice(0, i).join('/') + '/');
-    }
   }
 }
 

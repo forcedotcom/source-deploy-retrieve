@@ -27,6 +27,7 @@ import {
 import { SourceAdapterFactory } from '../../../src/resolve/adapters/sourceAdapterFactory';
 import { DigitalExperienceSourceAdapter } from '../../../src/resolve/adapters';
 import { PartialDecomposedAdapter } from '../../../src/resolve/adapters/partialDecomposedAdapter';
+import { EnrichmentSourceAdapter } from '../../../src/resolve/adapters/enrichmentSourceAdapter';
 
 Messages.importMessagesDirectory(__dirname);
 const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sdr');
@@ -51,6 +52,12 @@ describe('SourceAdapterFactory', () => {
     const type = registry.types.customlabels;
     const adapter = factory.getAdapter(type);
     expect(adapter).to.deep.equal(new DefaultSourceAdapter(type, registryAccess, undefined, tree));
+  });
+
+  it('Should return EnrichmentSourceAdapter for enrichment AdapterId', () => {
+    const type = registryAccess.getTypeByName('CustomObject.PilotAIGeneratedDescriptionEnrichment');
+    const adapter = factory.getAdapter(type);
+    expect(adapter).to.deep.equal(new EnrichmentSourceAdapter(type, registryAccess, undefined, tree));
   });
 
   it('Should return MixedContentSourceAdapter for mixedContent AdapterId', () => {

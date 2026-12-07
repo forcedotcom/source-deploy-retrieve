@@ -1,3 +1,48 @@
+# [13.16.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.15.3...13.16.0) (2026-12-07)
+
+
+### Features
+
+* add AppContainer metadata type ([#1885](https://github.com/forcedotcom/source-deploy-retrieve/issues/1885)) ([98860b5](https://github.com/forcedotcom/source-deploy-retrieve/commit/98860b51f739b0f9945baf5a5df8e314c4210aff))
+
+
+
+## [13.15.3](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.15.2...13.15.3) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** bump minimatch from 11.0.8 to 11.0.10 ([#1887](https://github.com/forcedotcom/source-deploy-retrieve/issues/1887)) ([4d619ab](https://github.com/forcedotcom/source-deploy-retrieve/commit/4d619ab464b867ce6a7cee273377df6c973c7872))
+
+
+
+## [13.15.2](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.15.1...13.15.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* keep .python-version and .gitignore in compute app uploads ([#1884](https://github.com/forcedotcom/source-deploy-retrieve/issues/1884)) ([2fc4f0c](https://github.com/forcedotcom/source-deploy-retrieve/commit/2fc4f0c978edfd48d253e7ff085b3b04c5878080))
+
+
+
+## [13.15.1](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.15.0...13.15.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* dedupe profile merge entries in linear time and skip merging single-piece profiles ([#1867](https://github.com/forcedotcom/source-deploy-retrieve/issues/1867)) ([a9bb678](https://github.com/forcedotcom/source-deploy-retrieve/commit/a9bb6786ab63d279a289c773104dfd5fcf3cb28a))
+
+
+
+# [13.15.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.14.5...13.15.0) (2026-12-03)
+
+
+### Features
+
+* **W-24908697:** support enrichment metadata (resolve and convert) ([#1883](https://github.com/forcedotcom/source-deploy-retrieve/issues/1883)) ([a181b28](https://github.com/forcedotcom/source-deploy-retrieve/commit/a181b28a0b703f5a894380efadb4e4d2e1955684)), closes [#1875](https://github.com/forcedotcom/source-deploy-retrieve/issues/1875) [#1882](https://github.com/forcedotcom/source-deploy-retrieve/issues/1882)
+
+
+
 ## [13.14.5](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.14.4...13.14.5) (2026-12-02)
 
 

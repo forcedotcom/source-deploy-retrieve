@@ -23,6 +23,7 @@ import { DecomposedMetadataTransformer } from '../../../src/convert/transformers
 import { NonDecomposedMetadataTransformer } from '../../../src/convert/transformers/nonDecomposedMetadataTransformer';
 import { DefaultMetadataTransformer } from '../../../src/convert/transformers/defaultMetadataTransformer';
 import { StaticResourceMetadataTransformer } from '../../../src/convert/transformers/staticResourceMetadataTransformer';
+import { EnrichmentMetadataTransformer } from '../../../src/convert/transformers/enrichmentMetadataTransformer';
 import { UiBundleMetadataTransformer } from '../../../src/convert/transformers/uiBundleMetadataTransformer';
 import { matchingContentFile, mixedContentSingleFile } from '../../mock';
 import { DECOMPOSED_COMPONENT } from '../../mock/type-constants/customObjectConstant';
@@ -54,6 +55,13 @@ describe('MetadataTransformerFactory', () => {
     expect(factory.getTransformer(component)).to.deep.equal(
       new NonDecomposedMetadataTransformer(registryAccess, context)
     );
+  });
+
+  it('should return EnrichmentMetadataTransformer', () => {
+    const type = registryAccess.getTypeByName('CustomObject.PilotAIGeneratedDescriptionEnrichment');
+    const component = new SourceComponent({ name: 'Foo__c', type });
+    const factory = new MetadataTransformerFactory(registryAccess);
+    expect(factory.getTransformer(component)).to.be.instanceOf(EnrichmentMetadataTransformer);
   });
 
   it('should return StaticResourceMetadataTransformer', () => {

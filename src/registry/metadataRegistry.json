@@ -146,6 +146,7 @@
     "aiapplicationconfig": "aiapplicationconfig",
     "animationRule": "animationrule",
     "app": "customapplication",
+    "appContainer": "appcontainer",
     "appMenu": "appmenu",
     "applicationRecordTypeConfig": "applicationrecordtypeconfig",
     "applicationSubtypeDefinition": "applicationsubtypedefinition",
@@ -982,6 +983,14 @@
       "strictDirectoryName": false,
       "suffix": "trigger"
     },
+    "appcontainer": {
+      "directoryName": "appContainers",
+      "id": "appcontainer",
+      "inFolder": false,
+      "name": "AppContainer",
+      "strictDirectoryName": false,
+      "suffix": "appContainer"
+    },
     "applicationrecordtypeconfig": {
       "directoryName": "ApplicationRecordTypeConfig",
       "id": "applicationrecordtypeconfig",
@@ -1778,6 +1787,22 @@
       "strictDirectoryName": true,
       "suffix": "object",
       "supportsWildcardAndName": true
+    },
+    "customobject.pilotaigenerateddescriptionenrichment": {
+      "directoryName": "objects/enrichments/aiGeneratedDescriptions",
+      "enrichment": {
+        "directory": "aiGeneratedDescriptions",
+        "targetDirectory": "objects",
+        "targetType": "CustomObject"
+      },
+      "id": "customobject.pilotaigenerateddescriptionenrichment",
+      "inFolder": false,
+      "name": "CustomObject.PilotAIGeneratedDescriptionEnrichment",
+      "strategies": {
+        "adapter": "enrichment",
+        "transformer": "enrichment"
+      },
+      "suffix": "aigenerateddescription"
     },
     "customobjecttranslation": {
       "children": {

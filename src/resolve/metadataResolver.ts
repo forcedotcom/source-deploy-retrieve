@@ -135,7 +135,17 @@ export class MetadataResolver {
           // for mixed content types and ensures we don't add duplicates of the component.
           const typeDir = basename(dirname(component.type.inFolder ? dirname(fsPath) : fsPath));
           if (component.type.strictDirectoryName && typeDir !== component.type.directoryName) {
-            return components;
+            // the only folder worth walking below a resolved strict component holds its enrichments
+            const hasEnrichments = this.registry
+              .getEnrichmentTypes()
+              .some((type) => type.enrichment?.targetDirectory === component.type.directoryName);
+            return hasEnrichments
+              ? components.concat(
+                  dirQueue
+                    .filter((d) => basename(d) === 'enrichments')
+                    .flatMap((d) => this.getComponentsFromPathRecursive(d, inclusiveFilter))
+                )
+              : components;
           }
         }
       }
@@ -250,7 +260,8 @@ const isMetadata =
     !!parseMetadataXml(fsPath) ||
     parseAsContentMetadataXml(registry)(fsPath) ||
     !!parseAsFolderMetadataXml(registry)(fsPath) ||
-    !!parseAsMetadata(registry)(tree)(fsPath);
+    !!parseAsMetadata(registry)(tree)(fsPath) ||
+    !!resolveEnrichmentType(registry)(fsPath);
 /**
  * Attempt to find similar types for types that could not be inferred
  * To be used after executing the resolveType() method
@@ -334,6 +345,9 @@ const resolveType =
     // attempt 1 - check if the file is part of a component that requires a strict type folder
     let resolvedType = resolveTypeFromStrictFolder(registry)(fsPath);
 
+    // attempt 1.5 - check if it's an enrichment file in an enrichments folder
+    resolvedType ??= resolveEnrichmentType(registry)(fsPath);
+
     // attempt 2 - check if it's a metadata xml file
     if (!resolvedType) {
       const parsedMetaXml = parseMetadataXml(fsPath);
@@ -375,6 +389,24 @@ const resolveType =
 
     return resolvedType;
   };
+/**
+ * Find the enrichment type of a file from its folders and extension.
+ *
+ * Source layout: `objects/<Obj>/enrichments/<dir>/<Obj>[.<Field>].<suffix>`
+ * Metadata layout: `<targetDirectory>/enrichments/<dir>/<Name>.<suffix>`
+ *
+ * @param registry the registry holding the enrichment types
+ */
+const resolveEnrichmentType =
+  (registry: RegistryAccess) =>
+  (fsPath: string): MetadataType | undefined => {
+    const [directory, enrichments, ownerOrTarget, sourceTarget] = dirname(fsPath).split(sep).reverse();
+    if (enrichments !== 'enrichments') return undefined;
+    const type =
+      registry.getEnrichmentType(ownerOrTarget, directory) ?? registry.getEnrichmentType(sourceTarget, directory);
+    return type?.suffix === extName(fsPath) ? type : undefined;
+  };
+
 /**
  * Any file with a registered suffix is potentially a content metadata file.
  *

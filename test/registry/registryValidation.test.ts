@@ -163,7 +163,11 @@ describe('will run preset tests', () => {
           Object.values(registry.types)
             .filter(
               (type) =>
-                type.suffix && !type.aliasFor && !type.strictDirectoryName && !knownExceptions.includes(type.name)
+                type.suffix &&
+                !type.aliasFor &&
+                !type.strictDirectoryName &&
+                !type.enrichment && // enrichment types share a suffix, so the resolver picks them by target directory
+                !knownExceptions.includes(type.name)
             )
             .map((type) => {
               assert(type.suffix);
@@ -306,6 +310,7 @@ describe('will run preset tests', () => {
                 'uiBundles',
                 'computeApp',
                 'd360',
+                'enrichment',
               ]).includes(type.strategies?.adapter);
             });
           });

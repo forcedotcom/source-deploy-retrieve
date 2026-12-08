@@ -399,15 +399,19 @@ export class SourceComponent implements MetadataComponent {
     if (!this.treeContainer.isDirectory(fsPath)) {
       yield fsPath;
     } else {
-      for (const child of this.treeContainer.readDirectory(fsPath)) {
-        const childPath = join(fsPath, child);
-        if (this.forceIgnore.denies(childPath)) {
-          continue;
-        } else if (this.treeContainer.isDirectory(childPath)) {
-          yield* this.walk(childPath);
-        } else {
-          yield childPath;
-        }
+      yield* this.walkDirectory(fsPath);
+    }
+  }
+
+  private *walkDirectory(dirPath: string): IterableIterator<string> {
+    for (const entry of this.treeContainer.readDirectoryEntries(dirPath)) {
+      const childPath = join(dirPath, entry.name);
+      if (this.forceIgnore.denies(childPath)) {
+        continue;
+      } else if (entry.isDirectory()) {
+        yield* this.walkDirectory(childPath);
+      } else {
+        yield childPath;
       }
     }
   }

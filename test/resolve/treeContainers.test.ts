@@ -15,6 +15,7 @@
  */
 /* eslint-disable class-methods-use-this */
 
+import { tmpdir } from 'node:os';
 import { join, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import { Messages, SfError } from '@salesforce/core';
@@ -84,6 +85,17 @@ describe('Tree Containers', () => {
     it('should find first matching content file', () => {
       expect(tree.find('content', 'c', '')).to.equal('c.z');
     });
+    it('should list directory entries through readDirectory and isDirectory', () => {
+      const virtualTree = new VirtualTreeContainer([
+        { dirPath: 'root', children: ['a.txt', 'sub'] },
+        { dirPath: join('root', 'sub'), children: ['b.txt'] },
+      ]);
+
+      expect(virtualTree.readDirectoryEntries('root').map((entry) => [entry.name, entry.isDirectory()])).to.deep.equal([
+        ['a.txt', false],
+        ['sub', true],
+      ]);
+    });
   });
 
   describe('NodeFSTreeContainer', () => {
@@ -148,6 +160,60 @@ describe('Tree Containers', () => {
       env.stub(fs, 'createReadStream').returns(readable);
       env.stub(fs, 'existsSync').returns(true);
       expect(sharedTree.stream(sharedPath)).to.deep.equal(readable);
+    });
+
+    describe('readDirectoryEntries', () => {
+      let dir: string;
+
+      before(function () {
+        dir = fs.mkdtempSync(join(tmpdir(), 'sdr-entries-'));
+        fs.writeFileSync(join(dir, 'file.txt'), 'x');
+        fs.mkdirSync(join(dir, 'folder'));
+        try {
+          fs.symlinkSync(join(dir, 'folder'), join(dir, 'folderLink'), 'dir');
+          fs.symlinkSync(join(dir, 'missing'), join(dir, 'brokenLink'));
+        } catch {
+          // creating symlinks needs extra rights on Windows
+          this.skip();
+        }
+      });
+
+      after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+      it('lists the same names as readDirectory, each a directory exactly when isDirectory says so', () => {
+        const tree = new NodeFSTreeContainer();
+        const entries = tree.readDirectoryEntries(dir).filter((entry) => entry.name !== 'brokenLink');
+
+        expect(entries.map((entry) => [entry.name, entry.isDirectory()])).to.deep.equal(
+          tree
+            .readDirectory(dir)
+            .filter((name) => name !== 'brokenLink')
+            .map((name) => [name, tree.isDirectory(join(dir, name))])
+        );
+        expect(Object.fromEntries(entries.map((entry) => [entry.name, entry.isDirectory()]))).to.deep.equal({
+          'file.txt': false,
+          folder: true,
+          folderLink: true,
+        });
+      });
+
+      it('lists a broken symlink, and throws only when asked if it is a directory, as isDirectory does', () => {
+        const tree = new NodeFSTreeContainer();
+        const broken = tree.readDirectoryEntries(dir).find((entry) => entry.name === 'brokenLink');
+
+        assert(broken);
+        expect(() => broken.isDirectory()).to.throw();
+        expect(() => tree.isDirectory(join(dir, 'brokenLink'))).to.throw();
+      });
+
+      it('returns no entries for a missing path or a file, as readDirectory does', () => {
+        const tree = new NodeFSTreeContainer();
+
+        expect([
+          tree.readDirectoryEntries(join(dir, 'missing')),
+          tree.readDirectoryEntries(join(dir, 'file.txt')),
+        ]).to.deep.equal([[], []]);
+      });
     });
 
     describe('with projectPath/cwd', () => {

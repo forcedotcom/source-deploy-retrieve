@@ -92,8 +92,10 @@ export class MetadataResolver {
       return components;
     }
 
-    const entries = this.tree.readDirectory(dir).map(fnJoin(dir));
-    const isDirByPath = new Map(entries.map((entry) => [entry, this.tree.isDirectory(entry)]));
+    const isDirByPath = new Map(
+      this.tree.readDirectoryEntries(dir).map((entry) => [fnJoin(dir)(entry.name), entry.isDirectory()])
+    );
+    const entries = Array.from(isDirByPath.keys());
     // this method isn't truly recursive, we need to sort directories before files so we look as far down as possible
     // before finding the parent and returning only it - by sorting, we make it as recursive as possible
     for (const fsPath of entries.sort(directoriesFirst(isDirByPath))) {
@@ -101,7 +103,7 @@ export class MetadataResolver {
         continue;
       }
 
-      if (this.tree.isDirectory(fsPath)) {
+      if (isDirByPath.get(fsPath)) {
         if (resolveDirectoryAsComponent(this.registry)(this.tree)(fsPath)) {
           // Filter out empty directories to prevent deployment issues
           if (this.tree.readDirectory(fsPath).length === 0) {

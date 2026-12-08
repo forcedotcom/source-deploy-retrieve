@@ -35,6 +35,9 @@ const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sd
  *
  * Extend this base class to implement a custom container.
  */
+/** A directory entry; isDirectory follows symlinks, as TreeContainer.isDirectory does. */
+export type DirectoryEntry = { name: string; isDirectory: () => boolean };
+
 export abstract class TreeContainer {
   protected cwd?: string;
 
@@ -59,6 +62,19 @@ export abstract class TreeContainer {
     if (fileName) {
       return this.getUpdatedFsPath(join(directory, fileName));
     }
+  }
+
+  /**
+   * Reads the entries of a directory, each able to say whether it is a directory.
+   *
+   * @param fsPath Path to directory
+   * @returns The entries, in the order of {@link readDirectory}
+   */
+  public readDirectoryEntries(fsPath: SourcePath): DirectoryEntry[] {
+    return this.readDirectory(fsPath).map((name) => ({
+      name,
+      isDirectory: () => this.isDirectory(join(fsPath, name)),
+    }));
   }
 
   /** if the container has cwd set, apply it to the path */
@@ -126,6 +142,22 @@ export class NodeFSTreeContainer extends TreeContainer {
   public readDirectory(fsPath: SourcePath): string[] {
     try {
       return readdirSync(this.getUpdatedFsPath(fsPath));
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (code === 'ENOTDIR' || code === 'ENOENT') return [];
+      throw e;
+    }
+  }
+
+  public readDirectoryEntries(fsPath: SourcePath): DirectoryEntry[] {
+    try {
+      // The listing knows each entry's type, so only symlinks need a stat to follow them
+      return readdirSync(this.getUpdatedFsPath(fsPath), { withFileTypes: true }).map((dirent) => ({
+        name: dirent.name,
+        isDirectory: dirent.isSymbolicLink()
+          ? (): boolean => this.isDirectory(join(fsPath, dirent.name))
+          : (): boolean => dirent.isDirectory(),
+      }));
     } catch (e) {
       const code = (e as NodeJS.ErrnoException).code;
       if (code === 'ENOTDIR' || code === 'ENOENT') return [];

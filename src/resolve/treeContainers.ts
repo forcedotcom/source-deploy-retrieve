@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 /* eslint-disable class-methods-use-this */
+import type { Dirent } from 'node:fs';
 import { join, dirname, basename, sep, posix } from 'node:path';
 import { Readable } from 'node:stream';
 import { statSync, existsSync, readdirSync, createReadStream, readFileSync } from 'graceful-fs';
@@ -110,13 +111,70 @@ export abstract class TreeContainer {
   public abstract stream(fsPath: SourcePath): Readable;
 }
 
+type Listing = { names: string[]; entries: Dirent[]; isDir?: Map<string, boolean> };
+const directoryCaches = new WeakMap<TreeContainer, Map<string, Listing>>();
+
+/**
+ * Run `fn` with directory reads of a NodeFSTreeContainer cached, so one synchronous resolve pass
+ * reads each directory once. The cache is cleared when `fn` returns, so later calls see changes on disk.
+ *
+ * @internal
+ */
+export const withDirectoryCache = <T>(tree: TreeContainer, fn: () => T): T => {
+  // other trees have no cache, and a nested call reuses the open one
+  if (!(tree instanceof NodeFSTreeContainer) || directoryCaches.has(tree)) return fn();
+  directoryCaches.set(tree, new Map());
+  try {
+    return fn();
+  } finally {
+    directoryCaches.delete(tree);
+  }
+};
+
+const emptyIfMissing = <T>(read: () => T[]): T[] => {
+  try {
+    return read();
+  } catch (e) {
+    const code = (e as NodeJS.ErrnoException).code;
+    if (code === 'ENOTDIR' || code === 'ENOENT') return [];
+    throw e;
+  }
+};
+
+// keyed by the path as given: normalizing would merge paths that differ through symlinks, such as `link/..`
+const readListing = (cache: Map<string, Listing>, fullPath: string): Listing => {
+  let listing = cache.get(fullPath);
+  if (!listing) {
+    const entries = emptyIfMissing(() => readdirSync(fullPath, { withFileTypes: true }));
+    listing = { names: entries.map((entry) => entry.name), entries };
+    cache.set(fullPath, listing);
+  }
+  return listing;
+};
+
+const cachedIsDirectory = (cache: Map<string, Listing>, fullPath: string): boolean | undefined => {
+  if (fullPath.endsWith('/') || fullPath.endsWith(sep)) return undefined;
+  const listing = cache.get(dirname(fullPath));
+  if (!listing) return undefined;
+  // built on first lookup, so a resolve that only lists the folder pays nothing for it;
+  // symlinks are left out, so isDirectory still follows them with stat
+  listing.isDir ??= new Map(
+    listing.entries.filter((entry) => !entry.isSymbolicLink()).map((entry) => [entry.name, entry.isDirectory()])
+  );
+  return listing.isDir.get(basename(fullPath));
+};
+
 /**
  * A {@link TreeContainer} that wraps the NodeJS `fs` module.
  */
 export class NodeFSTreeContainer extends TreeContainer {
   public isDirectory(fsPath: SourcePath): boolean {
+    const fullPath = this.getUpdatedFsPath(fsPath);
+    const cache = directoryCaches.get(this);
+    const cached = cache ? cachedIsDirectory(cache, fullPath) : undefined;
+    if (cached !== undefined) return cached;
     // use stat instead of lstat to follow symlinks
-    return statSync(this.getUpdatedFsPath(fsPath)).isDirectory();
+    return statSync(fullPath).isDirectory();
   }
 
   public exists(fsPath: SourcePath): boolean {
@@ -124,13 +182,9 @@ export class NodeFSTreeContainer extends TreeContainer {
   }
 
   public readDirectory(fsPath: SourcePath): string[] {
-    try {
-      return readdirSync(this.getUpdatedFsPath(fsPath));
-    } catch (e) {
-      const code = (e as NodeJS.ErrnoException).code;
-      if (code === 'ENOTDIR' || code === 'ENOENT') return [];
-      throw e;
-    }
+    const cache = directoryCaches.get(this);
+    if (cache) return [...readListing(cache, this.getUpdatedFsPath(fsPath)).names];
+    return emptyIfMissing(() => readdirSync(this.getUpdatedFsPath(fsPath)));
   }
 
   public readFile(fsPath: SourcePath): Promise<Buffer> {

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>MyAuthoring</members>
+        <name>AiAuthoringBundle</name>
+    </types>
+    <types>
+        <members>MyContent</members>
+        <name>ContentTypeBundle</name>
+    </types>
+    <types>
+        <members>MyProp</members>
+        <name>ExperiencePropertyTypeBundle</name>
+    </types>
+    <types>
+        <members>MyPlanner</members>
+        <name>GenAiPlannerBundle</name>
+    </types>
+    <types>
+        <members>MyDef</members>
+        <name>IntegArtifactDef</name>
+    </types>
+    <types>
+        <members>MyType</members>
+        <name>LightningTypeBundle</name>
+    </types>
+    <types>
+        <members>myWidget</members>
+        <name>UiWidgetBundle</name>
+    </types>
+    <version>62.0</version>
+</Package>

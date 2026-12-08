@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Lead.Default Lead Rule</members>
+        <members>Lead.Second Rule</members>
+        <name>AssignmentRule</name>
+    </types>
+    <types>
+        <members>Lead</members>
+        <name>AssignmentRules</name>
+    </types>
+    <types>
+        <members>MyLink</members>
+        <name>CustomPageWebLink</name>
+    </types>
+    <types>
+        <members>MySite</members>
+        <name>SiteDotCom</name>
+    </types>
+    <version>62.0</version>
+</Package>

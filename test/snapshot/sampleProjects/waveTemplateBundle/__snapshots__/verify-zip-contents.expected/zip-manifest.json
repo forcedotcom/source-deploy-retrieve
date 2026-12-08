@@ -1,0 +1,171 @@
+{
+  "entryCount": 35,
+  "entries": [
+    {
+      "name": "package.xml",
+      "size": 283,
+      "sha256": "c243ee2bdd2d296eb72c68b8d1616882c932dc03414071481e8d538e3825bb77"
+    },
+    {
+      "name": "waveTemplates/",
+      "size": 0
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/",
+      "size": 0
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/app-to-template-rules.json",
+      "size": 53,
+      "sha256": "f9922a73ef5299e50c647306fe6cfdf405a42c7d12a07efaf3d4eae0dbedc871"
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/dashboards/",
+      "size": 0
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/dashboards/OpsPanda_Actuals_to_Quota.json",
+      "size": 35532,
+      "sha256": "c3249b367aa0384d181757b2bc29a2685b129977b1ac2071fad3457103b78e16"
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/dashboards/OpsPanda_Sales_Capacity_Plan.json",
+      "size": 47496,
+      "sha256": "b5dad207ef0e24246cd12ce33bb5ae603f29165a9d8db9567402ecb960e0a98e"
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/dataflow/",
+      "size": 0
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/dataflow/OpsPandaWaveApp.json",
+      "size": 3507,
+      "sha256": "bf5c6390905818f4040df7e227f97920a630c166c954e94f9d9a9b641d265038"
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/dataflow/OpsPandaWaveAppDataflow.json",
+      "size": 3523,
+      "sha256": "bc5b3938661c81d6d3e76dd52236492077a0f482deb1d54bc94079f446efbf84"
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/dataset_files/",
+      "size": 0
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/dataset_files/Opportunities_Closed_Won_XMD.json",
+      "size": 165,
+      "sha256": "a5584c25ca89686b442f089fba5ba6437531a6645c2fad363fa78d069a2003b4"
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/external_files/",
+      "size": 0
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/external_files/OpsPanda_Sales_Capacity_Plan_XMD.json",
+      "size": 165,
+      "sha256": "a5584c25ca89686b442f089fba5ba6437531a6645c2fad363fa78d069a2003b4"
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/external_files/OpsPanda_Sales_Capacity_Plan.csv",
+      "size": 47099,
+      "sha256": "056eee59611af56c6f23485016cc7299e19004b7cb69e171f86123c9a8a22059"
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/external_files/OpsPanda_Sales_Capacity_Plan.json",
+      "size": 7882,
+      "sha256": "ad4092f4c0c2c530b1d177f144ee58573d78b1b0d9a7e3ffde0e03ecc74b86b6"
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/folder.json",
+      "size": 99,
+      "sha256": "bcb44ad4428d0cc0491356ccd3449803d08eb818fb1f29cffb94022bd5bd5501"
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/template-info.json",
+      "size": 2836,
+      "sha256": "1f8d349960fbe0666ab0c870c9ee5050184866952ea13efe7278d5a3e957c117"
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/template-to-app-rules.json",
+      "size": 2267,
+      "sha256": "6cdbfcb736e1e0421573b9ec51e0559e069242fd6cc2b5e837c96c0d3c8ca4c1"
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/ui.json",
+      "size": 202,
+      "sha256": "a7af7d3cd3fa9c98d0823c915574418dc17acbf4aca1de1ee22d9558328f4ea4"
+    },
+    {
+      "name": "waveTemplates/OpsPandaWaveApp_v43/variables.json",
+      "size": 1620,
+      "sha256": "810013501ec99fcd88a3d96f36f197f98332369271dcc828a4e1f53d3124551b"
+    },
+    {
+      "name": "waveTemplates/WaveXMD/",
+      "size": 0
+    },
+    {
+      "name": "waveTemplates/WaveXMD/app-to-template-rules.json",
+      "size": 53,
+      "sha256": "f9922a73ef5299e50c647306fe6cfdf405a42c7d12a07efaf3d4eae0dbedc871"
+    },
+    {
+      "name": "waveTemplates/WaveXMD/external_files/",
+      "size": 0
+    },
+    {
+      "name": "waveTemplates/WaveXMD/external_files/Regional_Sales_Info_XMD.json",
+      "size": 165,
+      "sha256": "a5584c25ca89686b442f089fba5ba6437531a6645c2fad363fa78d069a2003b4"
+    },
+    {
+      "name": "waveTemplates/WaveXMD/external_files/Regional_Sales_Info.csv",
+      "size": 60,
+      "sha256": "bd462d20be62a91979bcc53efd4027f8d9f136ec50c965aa047443c35c86fc4a"
+    },
+    {
+      "name": "waveTemplates/WaveXMD/external_files/Regional_Sales_Info.json",
+      "size": 1898,
+      "sha256": "c8de84f49f97f015babc4f7f6cfa6db01244ee707a12b742b0fc7e3f0c1dabea"
+    },
+    {
+      "name": "waveTemplates/WaveXMD/folder.json",
+      "size": 109,
+      "sha256": "2a1ac1c2acc676e29ce3c8a2284d4f956e951312b4311530339a0dcb0bdee5f0"
+    },
+    {
+      "name": "waveTemplates/WaveXMD/lenses/",
+      "size": 0
+    },
+    {
+      "name": "waveTemplates/WaveXMD/lenses/Lens_With_Xmd.json",
+      "size": 4723,
+      "sha256": "97ff1cd441e19ef1facdce620f6e4fa0b8c9dfadee51cb0df073cb631f66c836"
+    },
+    {
+      "name": "waveTemplates/WaveXMD/releaseNotes.html",
+      "size": 36,
+      "sha256": "0637e2685d498c028d227f85034ff100c68c9678e67b85ea0e7ed21ce56c2fcb"
+    },
+    {
+      "name": "waveTemplates/WaveXMD/template-info.json",
+      "size": 1361,
+      "sha256": "2d0cd081cb56e7414e9591adca70b3d99110613abe653b26b4923595301d1f6e"
+    },
+    {
+      "name": "waveTemplates/WaveXMD/template-to-app-rules.json",
+      "size": 53,
+      "sha256": "f9922a73ef5299e50c647306fe6cfdf405a42c7d12a07efaf3d4eae0dbedc871"
+    },
+    {
+      "name": "waveTemplates/WaveXMD/ui.json",
+      "size": 43,
+      "sha256": "6adfe658f81056f035fe447a2eafa2a6293862064602af6f1318152f869a93bb"
+    },
+    {
+      "name": "waveTemplates/WaveXMD/variables.json",
+      "size": 1435,
+      "sha256": "ae7d2e9e5f24885f0ed77feb4c60b981fc8d37b1b28881ff4945af6207f33685"
+    }
+  ]
+}

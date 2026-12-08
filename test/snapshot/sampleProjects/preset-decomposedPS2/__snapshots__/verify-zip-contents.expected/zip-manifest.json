@@ -1,0 +1,48 @@
+{
+  "entryCount": 9,
+  "entries": [
+    {
+      "name": "customPermissions/",
+      "size": 0
+    },
+    {
+      "name": "customPermissions/MYCP.customPermission",
+      "size": 324,
+      "sha256": "fafa453e381631f1c4d0309382f1910c6232052060888372d783180dd9f539f0"
+    },
+    {
+      "name": "customPermissions/MYCP2.customPermission",
+      "size": 185,
+      "sha256": "2961dc86136fda16508b9a2f15d1293a784157219abf24e19ca9fdf38e2f72e5"
+    },
+    {
+      "name": "package.xml",
+      "size": 488,
+      "sha256": "045cb4ad5f46050731a432fb2aef80c0ea5a706a378b5fe3f13cf25ec99a1a94"
+    },
+    {
+      "name": "permissionsets/",
+      "size": 0
+    },
+    {
+      "name": "permissionsets/dreamhouse.permissionset",
+      "size": 4850,
+      "sha256": "f130a2bd0c440c59e408eecac06c2ede1a78f6394e4d7d96eba3da270bd8692b"
+    },
+    {
+      "name": "permissionsets/ebikes.permissionset",
+      "size": 7666,
+      "sha256": "d8d1f4e6b33cae464cc840e0effe9fbc81bb97159d395079b93e98e63abe386a"
+    },
+    {
+      "name": "permissionsets/noObjectSettings.permissionset",
+      "size": 1975,
+      "sha256": "7ae1c1a3a92dc617988fed362168fa3c2744276eaf165ea83144547ea2fffd35"
+    },
+    {
+      "name": "permissionsets/withCustomPermission.permissionset",
+      "size": 961,
+      "sha256": "e42e393f8ceef9b9e4c6529c7b2a87c135f44e5ae3ebfca1b445e47cae8c12e7"
+    }
+  ]
+}

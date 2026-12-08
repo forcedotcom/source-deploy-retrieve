@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPageWebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <availability>online</availability>
+    <displayType>link</displayType>
+    <linkType>url</linkType>
+    <masterLabel>MyLink</masterLabel>
+    <openType>newWindow</openType>
+    <protected>false</protected>
+    <url>https://example.com</url>
+</CustomPageWebLink>

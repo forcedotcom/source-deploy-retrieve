@@ -1,0 +1,38 @@
+{
+  "componentType": "DataLakeObject",
+  "componentName": "orders__dll",
+  "requires": [],
+  "deploysWith": [
+    {
+      "componentType": "DataspaceMember",
+      "name": "orders__dll",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObject",
+      "name": "Order__dlm",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObjectMapping",
+      "name": "orders_map_Order",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObject",
+      "name": "Account__dlm",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObjectRelationship",
+      "name": "Order_to_Account",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "SecondaryIndex",
+      "name": "orders_idx"
+    }
+  ],
+  "dependsOn": [],
+  "outputObjects": []
+}

@@ -1,0 +1,83 @@
+{
+  "componentType": "DataLakeObject",
+  "componentName": "testDLO__dll",
+  "requires": [],
+  "deploysWith": [
+    {
+      "componentType": "DataspaceMember",
+      "name": "testDLO__dll",
+      "dataspaceName": "custom_ds"
+    },
+    {
+      "componentType": "DataModelObject",
+      "name": "ds1_testDLO__dlm",
+      "dataspaceName": "custom_ds"
+    },
+    {
+      "componentType": "DataModelObjectMapping",
+      "name": "testDLO_map_ds1_testDLO_1793087384585",
+      "dataspaceName": "custom_ds"
+    },
+    {
+      "componentType": "DataModelObject",
+      "name": "ds1_Individual__dlm",
+      "dataspaceName": "custom_ds"
+    },
+    {
+      "componentType": "DataModelObjectMapping",
+      "name": "testDLO_map_ds1_Individual_1793087160207",
+      "dataspaceName": "custom_ds"
+    },
+    {
+      "componentType": "DataModelObject",
+      "name": "ds1_JourneyDecisioningAgentDecision_std__dlm",
+      "dataspaceName": "custom_ds"
+    },
+    {
+      "componentType": "DataModelObjectMapping",
+      "name": "testDLO_map_ds1_JourneyDecisioningAgentDecision_std_1793087181778",
+      "dataspaceName": "custom_ds"
+    },
+    {
+      "componentType": "DataspaceMember",
+      "name": "testDLO__dll",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObject",
+      "name": "testDLO__dlm",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObjectMapping",
+      "name": "testDLO_map_testDLO_1793086870307",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObject",
+      "name": "AccountPlan_std__dlm",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObjectMapping",
+      "name": "testDLO_map_AccountPlan_std_1790117203188",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObject",
+      "name": "ssot__Account__dlm",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "DataModelObjectMapping",
+      "name": "testDLO_map_Account_1791766440388",
+      "dataspaceName": "default"
+    },
+    {
+      "componentType": "SecondaryIndex",
+      "name": "testSecIdx"
+    }
+  ],
+  "dependsOn": [],
+  "outputObjects": []
+}

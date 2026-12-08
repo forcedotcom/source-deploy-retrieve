@@ -19,6 +19,8 @@ import {
   compareTwoXml,
   fileSnap,
   mdapiToSource,
+  zipSnap,
+  expectMergeIsNoop,
   sourceToMdapi,
   MDAPI_OUT,
   dirsAreIdentical,
@@ -83,6 +85,14 @@ describe('fully decomposed permission set via decomposePermissionSetBeta2', () =
       ),
     ]);
     compareTwoXml(old4, updated4);
+  });
+
+  it('verify zip contents', async () => {
+    await zipSnap(testDir);
+  });
+
+  it('retrieving unchanged metadata over existing source is a no-op', async () => {
+    await expectMergeIsNoop(testDir);
   });
 
   after(async () => {

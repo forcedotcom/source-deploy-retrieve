@@ -1,0 +1,9 @@
+{
+  "componentType": "DataModelObjectMapping",
+  "componentName": "orders_map_Account",
+  "dataspaceName": "default",
+  "requires": [],
+  "deploysWith": [],
+  "dependsOn": [],
+  "outputObjects": []
+}

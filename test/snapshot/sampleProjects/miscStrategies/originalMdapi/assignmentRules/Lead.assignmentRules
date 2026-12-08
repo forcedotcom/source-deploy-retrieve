@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssignmentRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <assignmentRule>
+        <fullName>Default Lead Rule</fullName>
+        <active>true</active>
+    </assignmentRule>
+    <assignmentRule>
+        <fullName>Second Rule</fullName>
+        <active>false</active>
+    </assignmentRule>
+</AssignmentRules>

@@ -1,0 +1,92 @@
+{
+  "entryCount": 19,
+  "entries": [
+    {
+      "name": "documents/",
+      "size": 0
+    },
+    {
+      "name": "documents/MyFolder-meta.xml",
+      "size": 238,
+      "sha256": "9d79e0f9ad16d8827f0b62361d4e0b0351ce1bf895f381c2ed057fc7dc6aa150"
+    },
+    {
+      "name": "documents/MyFolder/",
+      "size": 0
+    },
+    {
+      "name": "documents/MyFolder/data.csv",
+      "size": 8,
+      "sha256": "492d5ea496056f1a6a6592241032fab764c321596317930b4fa0e1e8bc3b7470"
+    },
+    {
+      "name": "documents/MyFolder/data.csv-meta.xml",
+      "size": 203,
+      "sha256": "7001599c2178bbe1de147e5f0909db076831b04686a15ff593ba384919f68275"
+    },
+    {
+      "name": "documents/MyFolder/readme.txt",
+      "size": 20,
+      "sha256": "64ba0243d2d6e7318fd942f5fe9c546b92a6e98e0fe50fe5f7e09e45822bdcce"
+    },
+    {
+      "name": "documents/MyFolder/readme.txt-meta.xml",
+      "size": 274,
+      "sha256": "5dc7f5527a9586be29974d4838dd65faf2b8e7b23ff56d7a4be67538a429cff0"
+    },
+    {
+      "name": "experiences/",
+      "size": 0
+    },
+    {
+      "name": "experiences/E_Bikes1.site-meta.xml",
+      "size": 174,
+      "sha256": "5a997072120dc12eb62ce8d7b594d612a44ac49c6c9a7a783b6e939f9e258aba"
+    },
+    {
+      "name": "experiences/E_Bikes1/",
+      "size": 0
+    },
+    {
+      "name": "experiences/E_Bikes1/config/",
+      "size": 0
+    },
+    {
+      "name": "experiences/E_Bikes1/config/e_bikes1.json",
+      "size": 71,
+      "sha256": "687026857525efe4f55db1ae030494ab041a6a5432a8885277415047497b934e"
+    },
+    {
+      "name": "experiences/E_Bikes1/routes/",
+      "size": 0
+    },
+    {
+      "name": "experiences/E_Bikes1/routes/home.json",
+      "size": 40,
+      "sha256": "b9e46d4042949f88609be655a18321d8d99d3cbb168439f6a6c4cb0e1133f3a4"
+    },
+    {
+      "name": "experiences/E_Bikes1/themes/",
+      "size": 0
+    },
+    {
+      "name": "experiences/E_Bikes1/themes/theme.json",
+      "size": 22,
+      "sha256": "5eba2210849cff975db324e45275f73e1cf7e56f83ba9694d66e46642a69cc88"
+    },
+    {
+      "name": "experiences/E_Bikes1/views/",
+      "size": 0
+    },
+    {
+      "name": "experiences/E_Bikes1/views/home.json",
+      "size": 39,
+      "sha256": "464ec530ad15ab1ae62910f4803d15688a0ad81bfbdd4ebf837707989ae338dc"
+    },
+    {
+      "name": "package.xml",
+      "size": 410,
+      "sha256": "a302a3b771a275c4f4c4422c1c0359ef375f14327f0918df175520d2721dc9ca"
+    }
+  ]
+}

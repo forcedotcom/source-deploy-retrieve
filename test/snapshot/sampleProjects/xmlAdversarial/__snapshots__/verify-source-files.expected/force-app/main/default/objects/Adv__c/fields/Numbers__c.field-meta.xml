@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Numbers__c</fullName>
+    <label>Numbers</label>
+    <precision>18</precision>
+    <scale>2</scale>
+    <defaultValue>0.10</defaultValue>
+    <description>+1 -0 1,000 .5 5.</description>
+    <type>Number</type>
+</CustomField>

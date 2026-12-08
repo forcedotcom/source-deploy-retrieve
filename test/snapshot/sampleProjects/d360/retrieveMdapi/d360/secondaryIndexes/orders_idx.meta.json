@@ -1,0 +1,8 @@
+{
+  "componentType": "SecondaryIndex",
+  "componentName": "orders_idx",
+  "requires": [],
+  "deploysWith": [],
+  "dependsOn": [],
+  "outputObjects": []
+}

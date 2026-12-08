@@ -1,0 +1,94 @@
+{
+  "entryCount": 19,
+  "entries": [
+    {
+      "name": "aura/",
+      "size": 0
+    },
+    {
+      "name": "aura/helloApp/",
+      "size": 0
+    },
+    {
+      "name": "aura/helloApp/helloApp.app",
+      "size": 56,
+      "sha256": "e6c0055f2b1cc1be515df4e6200d1e506e47ae8919b7578bd9f6f3fecdcaf4ca"
+    },
+    {
+      "name": "aura/helloApp/helloApp.app-meta.xml",
+      "size": 168,
+      "sha256": "2006684afa89aeaccbec69f7c3c7d2a8652390c314b21d165c13e036769a095b"
+    },
+    {
+      "name": "aura/helloAura/",
+      "size": 0
+    },
+    {
+      "name": "aura/helloAura/helloAura.cmp",
+      "size": 55,
+      "sha256": "6afc6f9bc803dfa949b4e85f9bbaad372ac96e40eb8921b6753feccaf471a589"
+    },
+    {
+      "name": "aura/helloAura/helloAura.cmp-meta.xml",
+      "size": 223,
+      "sha256": "0d204e1ae2e44789a8004a00532dc63afed5de0b258b8b1a44a3383279496cdd"
+    },
+    {
+      "name": "aura/helloAura/helloAura.css",
+      "size": 24,
+      "sha256": "8f2c79117ee9c3b8c90fd7de4e2c57b342d1768417ae6eb15713999e81480990"
+    },
+    {
+      "name": "aura/helloAura/helloAuraController.js",
+      "size": 36,
+      "sha256": "c2f21ba41ffa5f7ce2fbd4c21bddb7873ca759350245744172b1d59bd8f70140"
+    },
+    {
+      "name": "aura/helloAura/helloAuraHelper.js",
+      "size": 33,
+      "sha256": "47f95fe5213d470b81abe81b070c04d1f8fe7df60b2dc51b425d60400fc15c7d"
+    },
+    {
+      "name": "lwc/",
+      "size": 0
+    },
+    {
+      "name": "lwc/hello/",
+      "size": 0
+    },
+    {
+      "name": "lwc/hello/__tests__/",
+      "size": 0
+    },
+    {
+      "name": "lwc/hello/__tests__/hello.test.js",
+      "size": 55,
+      "sha256": "c12cc22ed2659724172dede7eda9bc07c1b9bd02cff6aa8278e402d2ace4c241"
+    },
+    {
+      "name": "lwc/hello/hello.css",
+      "size": 28,
+      "sha256": "ec2c89fde913caff741baa0b0f3cf68a9acb5e85467e4f21b6c824fdad201394"
+    },
+    {
+      "name": "lwc/hello/hello.html",
+      "size": 47,
+      "sha256": "0f9edf88afd8691e523dec74be70b950bb5178e51e98e8cf9b6a1cfa34c66bfe"
+    },
+    {
+      "name": "lwc/hello/hello.js",
+      "size": 124,
+      "sha256": "17ab23f111bf89c636205b88f10c102b9c3c28a822b636f7b0798a1ca1edfc03"
+    },
+    {
+      "name": "lwc/hello/hello.js-meta.xml",
+      "size": 281,
+      "sha256": "34b0f048a96ba30a17c8ab61342d15311d3561161d46a9ec40963a9562483d28"
+    },
+    {
+      "name": "package.xml",
+      "size": 380,
+      "sha256": "02141e90f1c7bcdbf06861e666296981d6b15d7588be42f4e19d17afa3d1d39a"
+    }
+  ]
+}

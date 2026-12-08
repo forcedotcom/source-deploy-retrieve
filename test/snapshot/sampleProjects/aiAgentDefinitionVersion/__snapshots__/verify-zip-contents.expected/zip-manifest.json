@@ -1,0 +1,32 @@
+{
+  "entryCount": 6,
+  "entries": [
+    {
+      "name": "aiAgentDefinitionVersions/",
+      "size": 0
+    },
+    {
+      "name": "aiAgentDefinitionVersions/ASA1#1/",
+      "size": 0
+    },
+    {
+      "name": "aiAgentDefinitionVersions/ASA1#1/ASA1#1.aiAgentDefinitionVersion-meta.xml",
+      "size": 287,
+      "sha256": "2ffac82fc090f2f4e879b3d1e58bbd6b0bd35e224c722364c6ced341011c9230"
+    },
+    {
+      "name": "aiAgentDefinitionVersions/ASA1#2/",
+      "size": 0
+    },
+    {
+      "name": "aiAgentDefinitionVersions/ASA1#2/ASA1#2.aiAgentDefinitionVersion-meta.xml",
+      "size": 287,
+      "sha256": "67a31adb86c45a314da1a155429ea2df8f4e397512945cf6ebf60b05cc0997eb"
+    },
+    {
+      "name": "package.xml",
+      "size": 275,
+      "sha256": "c4f97e98cbb1cf15d0db805f6f8e98780b333de284db19ea0e135c582b8451fe"
+    }
+  ]
+}

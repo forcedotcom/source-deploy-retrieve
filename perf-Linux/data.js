@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796685131316,
+  "lastUpdate": 1796749647355,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -125874,6 +125874,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-linux",
             "value": 8164,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "4013877+lukecotter@users.noreply.github.com",
+            "name": "Luke Cotter",
+            "username": "lukecotter"
+          },
+          "committer": {
+            "email": "4013877+lukecotter@users.noreply.github.com",
+            "name": "Luke Cotter",
+            "username": "lukecotter"
+          },
+          "distinct": true,
+          "id": "8de1eaceddeb47ab02376e153c4f81ac403c9879",
+          "message": "perf(convert): compress the deploy zip at level 6\n\nCompression runs beside the main thread, so the higher level costs no convert time. On a\n27,583-entry project the zip drops from 39.6 MB to 37.1 MB (6% smaller); convert time is unchanged.",
+          "timestamp": "2026-12-08T11:04:41Z",
+          "tree_id": "0111ab74db670927f03c5fb16e9ca6f1f945746a",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/8de1eaceddeb47ab02376e153c4f81ac403c9879"
+        },
+        "date": 1796749633291,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-linux",
+            "value": 264,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-linux",
+            "value": 1601,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-linux",
+            "value": 1058,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-linux",
+            "value": 2622,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-linux",
+            "value": 519,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-linux",
+            "value": 3071,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-linux",
+            "value": 1415,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-linux",
+            "value": 3341,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-linux",
+            "value": 673,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-linux",
+            "value": 5351,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-linux",
+            "value": 3099,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-linux",
+            "value": 5738,
             "unit": "ms"
           }
         ]

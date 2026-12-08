@@ -1,3 +1,12 @@
+## [13.16.3](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.16.2...13.16.3) (2026-12-08)
+
+
+### Performance Improvements
+
+* **resolve:** read each directory once per resolve ([#1886](https://github.com/forcedotcom/source-deploy-retrieve/issues/1886)) ([589313f](https://github.com/forcedotcom/source-deploy-retrieve/commit/589313fa9495ea3761f896170effdd8f282cd04c))
+
+
+
 ## [13.16.2](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.16.1...13.16.2) (2026-12-08)
 
 

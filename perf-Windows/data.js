@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796685484337,
+  "lastUpdate": 1796750070745,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -120602,6 +120602,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-win32",
             "value": 15863,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "4013877+lukecotter@users.noreply.github.com",
+            "name": "Luke Cotter",
+            "username": "lukecotter"
+          },
+          "committer": {
+            "email": "4013877+lukecotter@users.noreply.github.com",
+            "name": "Luke Cotter",
+            "username": "lukecotter"
+          },
+          "distinct": true,
+          "id": "8de1eaceddeb47ab02376e153c4f81ac403c9879",
+          "message": "perf(convert): compress the deploy zip at level 6\n\nCompression runs beside the main thread, so the higher level costs no convert time. On a\n27,583-entry project the zip drops from 39.6 MB to 37.1 MB (6% smaller); convert time is unchanged.",
+          "timestamp": "2026-12-08T11:04:41Z",
+          "tree_id": "0111ab74db670927f03c5fb16e9ca6f1f945746a",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/8de1eaceddeb47ab02376e153c4f81ac403c9879"
+        },
+        "date": 1796750055918,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-win32",
+            "value": 359,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-win32",
+            "value": 3671,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-win32",
+            "value": 1924,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-win32",
+            "value": 5737,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-win32",
+            "value": 755,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-win32",
+            "value": 7023,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-win32",
+            "value": 3217,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-win32",
+            "value": 7954,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-win32",
+            "value": 1180,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-win32",
+            "value": 11855,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-win32",
+            "value": 6238,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-win32",
+            "value": 12912,
             "unit": "ms"
           }
         ]

@@ -1,0 +1,51 @@
+{
+  "entryCount": 10,
+  "entries": [
+    {
+      "name": "bots/",
+      "size": 0
+    },
+    {
+      "name": "bots/Astro_Bot.bot",
+      "size": 6948,
+      "sha256": "661e235a5f1053dec6e5145a7623283693e806f977baa4180fb65f7b6e234b1f"
+    },
+    {
+      "name": "liveChatButtons/",
+      "size": 0
+    },
+    {
+      "name": "liveChatButtons/bot1ChatButton1.liveChatButton",
+      "size": 848,
+      "sha256": "ce108f4b41b60faf7e7a38759636e57e65d6809f334fa622f65250b825e933ed"
+    },
+    {
+      "name": "package.xml",
+      "size": 636,
+      "sha256": "7b1977c7846a1967a8d9f5b03f33f9a23ea48ba45f7de26269c639b7f55a41d1"
+    },
+    {
+      "name": "settings/",
+      "size": 0
+    },
+    {
+      "name": "settings/Bot.settings",
+      "size": 150,
+      "sha256": "ce15ef6c89ce40984cd8772a469ae7e3cda7ba2175d23b4a25698bab75a50972"
+    },
+    {
+      "name": "settings/LiveAgent.settings",
+      "size": 172,
+      "sha256": "2dcfdef2d51bf24ed5f2c7d15565037c14988f11cc0bb441ed30985883c452a0"
+    },
+    {
+      "name": "skills/",
+      "size": 0
+    },
+    {
+      "name": "skills/TestSkill.skill",
+      "size": 133,
+      "sha256": "5cfe478fbb42ad9b4ebb51e44d01e8fa30d2cec0822c5df1aa885a351337aabc"
+    }
+  ]
+}

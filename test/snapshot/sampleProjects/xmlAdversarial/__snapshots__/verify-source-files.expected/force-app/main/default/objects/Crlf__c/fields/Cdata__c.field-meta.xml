@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cdata__c</fullName>
+    <label>Cdata</label>
+    <inlineHelpText>
+        <![CDATA[<b>bold</b> & raw < > "text"]]>
+    </inlineHelpText>
+    <length>80</length>
+    <type>Text</type>
+</CustomField>

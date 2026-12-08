@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Entities__c</fullName>
+    <label>Tom &amp; Jerry &lt;3 &gt; &quot;quoted&quot; &apos;single&apos;</label>
+    <description>nbsp&#160;here, hex &#x2603; snowman, dec &#39;apos&#39;, &#38; amp</description>
+    <length>255</length>
+    <type>Text</type>
+</CustomField>

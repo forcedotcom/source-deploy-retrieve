@@ -1,0 +1,120 @@
+{
+  "entryCount": 24,
+  "entries": [
+    {
+      "name": "components/",
+      "size": 0
+    },
+    {
+      "name": "components/MyComp.component",
+      "size": 47,
+      "sha256": "cf6dcb43c23bff4e9f85283b9c72e93d9a3213fbe722f39518793f145445a33b"
+    },
+    {
+      "name": "components/MyComp.component-meta.xml",
+      "size": 180,
+      "sha256": "51c3abb8ca61cff7012d3db883a11e11cecba8ec1fb30a80e90368bab894a90c"
+    },
+    {
+      "name": "contentassets/",
+      "size": 0
+    },
+    {
+      "name": "contentassets/logo.asset",
+      "size": 26,
+      "sha256": "08207a90d946b3d0fcedf1431ff7406da1a8a7a041cad43fef6fcbfb030f6e9f"
+    },
+    {
+      "name": "contentassets/logo.asset-meta.xml",
+      "size": 519,
+      "sha256": "6eb35bc0c9ee36cb5eb7c145283391d341002137fcbc723f0f3e3ac906653c34"
+    },
+    {
+      "name": "package.xml",
+      "size": 977,
+      "sha256": "ecf15f54797f381618f7259ab4b11d206109bd35a6b51848e5d80e31e560b197"
+    },
+    {
+      "name": "scontrols/",
+      "size": 0
+    },
+    {
+      "name": "scontrols/MyScontrol.scf",
+      "size": 35,
+      "sha256": "651488cfbad8feb96715f22c48a55b1dc050effe12c021b4c37364fc91ec4c70"
+    },
+    {
+      "name": "scontrols/MyScontrol.scf-meta.xml",
+      "size": 178,
+      "sha256": "317baa44482e7871de101f449dfaac3050f4c95f3ceb683aef5b5f7b4aab5db5"
+    },
+    {
+      "name": "triggers/",
+      "size": 0
+    },
+    {
+      "name": "triggers/AccountTrigger.trigger",
+      "size": 54,
+      "sha256": "8ba8b995d450d20de605e4224c0b0be5555e3932c990a55c30bc064e886a3197"
+    },
+    {
+      "name": "triggers/AccountTrigger.trigger-meta.xml",
+      "size": 178,
+      "sha256": "9ef57cc9348b8f173cedb2c0e37baffd9d0076f33bc7ef66d94a40501e990de3"
+    },
+    {
+      "name": "wave/",
+      "size": 0
+    },
+    {
+      "name": "wave/MyComp.wcomp",
+      "size": 50,
+      "sha256": "d8a6bb047dee09e0b3ea8af1146aa7e6a7dcae39fe81a558d680be62096d4adf"
+    },
+    {
+      "name": "wave/MyComp.wcomp-meta.xml",
+      "size": 195,
+      "sha256": "9b99669cd10ff579af16a00892592fda5461b6a5e33496b8f3e5b9235417f0e9"
+    },
+    {
+      "name": "wave/MyDash.wdash",
+      "size": 50,
+      "sha256": "77bb30fd453d617d63136275f1611c3945dfad29ec3c6531ab75c20f3aa65b87"
+    },
+    {
+      "name": "wave/MyDash.wdash-meta.xml",
+      "size": 195,
+      "sha256": "55f649168ffa369ff1fa2e463493ae1af93cd9935999ee4327cf5ba153d5004d"
+    },
+    {
+      "name": "wave/MyFlow.wdf",
+      "size": 49,
+      "sha256": "90e647a9d4543c3c1485608db7cbca244bd6727e43d8fb785b7393e38f0f2f23"
+    },
+    {
+      "name": "wave/MyFlow.wdf-meta.xml",
+      "size": 193,
+      "sha256": "b392a91ae0d20fbe83446a172bb6835d566db979bbcdca2785b6454d60a02553"
+    },
+    {
+      "name": "wave/MyLens.wlens",
+      "size": 45,
+      "sha256": "a410ba7690d710d215846b1bf55519be28bd3cf098efd88b9f77bc4978a17607"
+    },
+    {
+      "name": "wave/MyLens.wlens-meta.xml",
+      "size": 185,
+      "sha256": "8c4fadb6993b728b52e0e87e594b9ae6c468a278052d3b667f35e19cf289c198"
+    },
+    {
+      "name": "wave/MyRecipe.wdpr",
+      "size": 49,
+      "sha256": "c92e1996984a04a2e2ec26cbbddf7d13b08f8203edaa7fb81845fd8bcad1cdc1"
+    },
+    {
+      "name": "wave/MyRecipe.wdpr-meta.xml",
+      "size": 191,
+      "sha256": "b66579d3bed2e8b341470467cf932fdc629ce2e0d62a21fad870c5bacb72184d"
+    }
+  ]
+}

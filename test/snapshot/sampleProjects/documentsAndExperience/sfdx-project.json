@@ -1,0 +1,11 @@
+{
+  "packageDirectories": [
+    {
+      "default": true,
+      "path": "force-app"
+    }
+  ],
+  "name": "documentsAndExperienceTestProject",
+  "namespace": "",
+  "sourceApiVersion": "62.0"
+}

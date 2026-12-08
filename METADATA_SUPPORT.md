@@ -4,7 +4,7 @@ This list compares metadata types found in Salesforce v68 with the [metadata reg
 
 This repository is used by both the Salesforce CLIs and Salesforce's VSCode Extensions.
 
-Currently, there are 823/1001 supported metadata types.
+Currently, there are 835/1001 supported metadata types.
 For status on any existing gaps, please search or file an issue in the [Salesforce CLI issues only repo](https://github.com/forcedotcom/cli/issues).
 To contribute a new metadata type, please see the [Contributing Metadata Types to the Registry](./contributing/metadata.md)
 
@@ -36,7 +36,7 @@ To contribute a new metadata type, please see the [Contributing Metadata Types t
 |ActionableListDefinition|✅||
 |ActionsSettings|✅||
 |ActivationPlatform|✅||
-|ActivationTarget|❌|Not supported, but support could be added (but not for tracking)|
+|ActivationTarget|⚠️|Supports deploy/retrieve but not source tracking|
 |ActivitiesSettings|✅||
 |ActnblListKeyPrfmIndDef|✅||
 |AddressSettings|✅||
@@ -142,7 +142,7 @@ To contribute a new metadata type, please see the [Contributing Metadata Types t
 |BusinessProcessTypeDefinition|✅||
 |BusinessValueMetricsSettings|✅||
 |CMSConnectSource|✅||
-|CalculatedInsight|❌|Not supported, but support could be added (but not for tracking)|
+|CalculatedInsight|⚠️|Supports deploy/retrieve but not source tracking|
 |CallCenter|✅||
 |CallCenterRoutingMap|✅||
 |CallCoachingMediaProvider|⚠️|Supports deploy/retrieve but not source tracking|
@@ -271,8 +271,8 @@ To contribute a new metadata type, please see the [Contributing Metadata Types t
 |DCOpportunityScoringSettings|✅||
 |Dashboard|✅||
 |DashboardFolder|✅||
-|DataAction|❌|Not supported, but support could be added (but not for tracking)|
-|DataActionTarget|❌|Not supported, but support could be added (but not for tracking)|
+|DataAction|⚠️|Supports deploy/retrieve but not source tracking|
+|DataActionTarget|⚠️|Supports deploy/retrieve but not source tracking|
 |DataCalcInsightTemplate|✅||
 |DataCategoryGroup|✅||
 |DataCategoryRule|❌|Not supported, but support could be added|
@@ -281,15 +281,15 @@ To contribute a new metadata type, please see the [Contributing Metadata Types t
 |DataConnectorIngestApi|✅||
 |DataConnectorS3|✅||
 |DataDotComSettings|✅||
-|DataGraph|❌|Not supported, but support could be added (but not for tracking)|
+|DataGraph|⚠️|Supports deploy/retrieve but not source tracking|
 |DataImportManagementSettings|✅||
 |DataKitObjectDependency|✅||
 |DataKitObjectTemplate|✅||
-|DataLakeObject|❌|Not supported, but support could be added (but not for tracking)|
+|DataLakeObject|⚠️|Supports deploy/retrieve but not source tracking|
 |DataMapperDefinition|✅||
 |DataMaskPolicy|❌|Not supported, but support could be added|
 |DataMaskSettings|✅||
-|DataModelObject|❌|Not supported, but support could be added (but not for tracking)|
+|DataModelObject|⚠️|Supports deploy/retrieve but not source tracking|
 |DataObjectBuildOrgTemplate|✅||
 |DataObjectSearchIndexConf|⚠️|Supports deploy/retrieve but not source tracking|
 |DataPackageKitDefinition|✅||
@@ -299,10 +299,10 @@ To contribute a new metadata type, please see the [Contributing Metadata Types t
 |DataSourceObject|✅||
 |DataSourceTenant|✅||
 |DataSrcDataModelFieldMap|✅||
-|DataStream|❌|Not supported, but support could be added (but not for tracking)|
+|DataStream|⚠️|Supports deploy/retrieve but not source tracking|
 |DataStreamDefinition|✅||
 |DataStreamTemplate|✅||
-|DataTransform|❌|Not supported, but support could be added (but not for tracking)|
+|DataTransform|⚠️|Supports deploy/retrieve but not source tracking|
 |DataWeaveResource|✅||
 |DebugLevel|✅||
 |DecisionMatrixDefinition|✅||
@@ -511,7 +511,7 @@ To contribute a new metadata type, please see the [Contributing Metadata Types t
 |Icon|✅||
 |IdeasSettings|✅||
 |IdentityProviderSettings|✅||
-|IdentityResolution|❌|Not supported, but support could be added (but not for tracking)|
+|IdentityResolution|⚠️|Supports deploy/retrieve but not source tracking|
 |IdentityRsolDataSyncDef|❌|Not supported, but support could be added|
 |IdentityVerificationProcDef|✅||
 |IdpConfiguration|⚠️|Supports deploy/retrieve but not source tracking|
@@ -616,8 +616,8 @@ To contribute a new metadata type, please see the [Contributing Metadata Types t
 |ManagedTopics|✅||
 |MapReportSettings|✅||
 |MapsAndLocationSettings|✅||
-|MarketSegment|❌|Not supported, but support could be added (but not for tracking)|
-|MarketSegmentActivation|❌|Not supported, but support could be added (but not for tracking)|
+|MarketSegment|⚠️|Supports deploy/retrieve but not source tracking|
+|MarketSegmentActivation|⚠️|Supports deploy/retrieve but not source tracking|
 |MarketSegmentDefinition|✅||
 |MarketingAppExtActivity|❌|Not supported, but support could be added|
 |MarketingAppExtension|✅||
@@ -1030,6 +1030,7 @@ To contribute a new metadata type, please see the [Contributing Metadata Types t
 
 - AccessControlPolicy
 - AIAssistantTemplate
+- AppContainer
 - AssignmentRule
 - AssistantRecommendationType
 - AutoResponseRule
@@ -1070,7 +1071,6 @@ To contribute a new metadata type, please see the [Contributing Metadata Types t
 - MLPredictionDefinition
 - MLRecommendationDefinition
 - MobileSecurityPolicySet
-- NtfcnDefinition
 - Orchestration
 - OrchestrationContext
 - Portal
@@ -1088,4 +1088,10 @@ To contribute a new metadata type, please see the [Contributing Metadata Types t
 - WorkSkillRoutingAttribute
 - XOrgHub
 - RuleLibraryDefinition
+- DataspaceMember
+- DataModelObjectMapping
+- SecondaryIndex
+- DataModelObjectRelationship
+- DataConnection
+- NtfcnDefinition
 - ExperienceContainer

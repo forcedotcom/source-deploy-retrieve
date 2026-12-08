@@ -1,0 +1,50 @@
+{
+  "entryCount": 10,
+  "entries": [
+    {
+      "name": "package.xml",
+      "size": 379,
+      "sha256": "36b315e0629a9f8f4f2bd947bbdf8d2c0d9e9d8d71d6719b88597e94065f8222"
+    },
+    {
+      "name": "staticresources/",
+      "size": 0
+    },
+    {
+      "name": "staticresources/leafletjs.resource",
+      "size": -1
+    },
+    {
+      "name": "staticresources/leafletjs.resource-meta.xml",
+      "size": 270,
+      "sha256": "caed1da23ecf25aa878f952b94644940c25771e4e79895ca4cbd01f80899067e"
+    },
+    {
+      "name": "staticresources/sample_data_brokers.resource",
+      "size": -1
+    },
+    {
+      "name": "staticresources/sample_data_brokers.resource-meta.xml",
+      "size": 290,
+      "sha256": "af931ca148e56722d5827acd834977c3190443972b554ea02523e426c9d12075"
+    },
+    {
+      "name": "staticresources/sample_data_contacts.resource",
+      "size": -1
+    },
+    {
+      "name": "staticresources/sample_data_contacts.resource-meta.xml",
+      "size": 288,
+      "sha256": "bca6ac930bfa5a8fc8aa89ce25d81ab1abc25d3ff108b6684a691482ca45f68c"
+    },
+    {
+      "name": "staticresources/sample_data_properties.resource",
+      "size": -1
+    },
+    {
+      "name": "staticresources/sample_data_properties.resource-meta.xml",
+      "size": 292,
+      "sha256": "141fe4b4c1bd764f2810fbde3093abbbd19b6a408eca6f9a2bf55f2d925d1c43"
+    }
+  ]
+}

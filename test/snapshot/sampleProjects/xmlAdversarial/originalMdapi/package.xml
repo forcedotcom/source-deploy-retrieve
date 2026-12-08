@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+  <types><members>Adv__c</members><members>Crlf__c</members><members>Bom__c</members><name>CustomObject</name></types>
+  <types>
+    <members>*</members>
+    <name>CustomLabels</name>
+  </types>
+  <version>62.0</version>
+</Package>

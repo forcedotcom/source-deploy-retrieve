@@ -1,0 +1,88 @@
+{
+  "entryCount": 18,
+  "entries": [
+    {
+      "name": "email/",
+      "size": 0
+    },
+    {
+      "name": "email/Top_Level_Folder-meta.xml",
+      "size": 241,
+      "sha256": "f6986f4425d9da92c805c1b30e7d779072b92ac77c0d137158be80590190bfe1"
+    },
+    {
+      "name": "email/Top_Level_Folder/",
+      "size": 0
+    },
+    {
+      "name": "email/Top_Level_Folder/Template_in_folder.email",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "email/Top_Level_Folder/Template_in_folder.email-meta.xml",
+      "size": 327,
+      "sha256": "6ec2500eb0671dc4d22cb38481c4249b9ef1afa49537929e3371590ac9c3cb2b"
+    },
+    {
+      "name": "email/unfiled$public/",
+      "size": 0
+    },
+    {
+      "name": "email/unfiled$public/Top_level_email.email",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "email/unfiled$public/Top_level_email.email-meta.xml",
+      "size": 323,
+      "sha256": "fcec037a503ee9ad33e1e761ad24b127a439b064374818efb3b64166988fffbc"
+    },
+    {
+      "name": "package.xml",
+      "size": 707,
+      "sha256": "1a556defc83467f048f5e40cd854e4fec239b6be990f4a1746ae4fcfbad6ae1f"
+    },
+    {
+      "name": "reports/",
+      "size": 0
+    },
+    {
+      "name": "reports/TopFolder-meta.xml",
+      "size": 328,
+      "sha256": "ce84c5a7755ff6b571654f08e270565cfd3cd3b052e9a31f27858a49d706b262"
+    },
+    {
+      "name": "reports/TopFolder/",
+      "size": 0
+    },
+    {
+      "name": "reports/TopFolder/ChildFolder-meta.xml",
+      "size": 148,
+      "sha256": "45ffbce605b2648a8573d828babfb73fd8462a2eff573a66d3a8e1644c727811"
+    },
+    {
+      "name": "reports/TopFolder/ChildFolder/",
+      "size": 0
+    },
+    {
+      "name": "reports/TopFolder/ChildFolder/Report_in_Child_Folder_qz4.report",
+      "size": 1048,
+      "sha256": "3fe3241f2caedde12d9656a59e9a1f5ac271a1e241c547ebc9db759af47945f6"
+    },
+    {
+      "name": "reports/TopFolder/Copy_of_Top_level_report_DOj.report",
+      "size": 1046,
+      "sha256": "68a8c4abd104ebaa6eb556342ef2c909f921f4a6e43e33f0745d6e7f7e82caff"
+    },
+    {
+      "name": "reports/unfiled$public/",
+      "size": 0
+    },
+    {
+      "name": "reports/unfiled$public/Top_level_report_cZJ.report",
+      "size": 1042,
+      "sha256": "98f5cb6c1b2730b9225e9645a5b7b7fe2c04d9bed0cb4b77174f2bfec37f5120"
+    }
+  ]
+}

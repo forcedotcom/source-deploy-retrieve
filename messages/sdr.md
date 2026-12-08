@@ -243,3 +243,31 @@ If the type is available via Metadata API but not in the registry
 
 - Open an issue <https://github.com/forcedotcom/cli/issues>
 - Add the type via PR. Instructions: <https://github.com/forcedotcom/source-deploy-retrieve/blob/main/contributing/metadata.md>
+
+# warning_d360_outside_root
+
+%s was skipped. A %s is only read from a d360 folder, as d360/%s/<name>.json or d360/dataspace/<dataspace>/%s/<name>.json
+
+# warning_d360_peer_not_found
+
+%s deploys together with %s, but that component wasn't found in %s, so the deploy doesn't include it. Components that deploy together are only looked up in the same d360 folder.
+
+# warning_d360_peer_ignored
+
+%s deploys together with %s, but .forceignore excludes %s, so the deploy doesn't include it.
+
+# error_d360_outside_root
+
+%s: A %s must be stored under a d360 folder, as d360/%s/<name>.json or d360/dataspace/<dataspace>/%s/<name>.json
+
+# error_d360_delete_unsupported
+
+D360 components can't be deleted: %s. Leave them out of the delete and try again.
+
+# error_d360_invalid_sidecar
+
+%s: The sidecar %s isn't valid JSON, so the components it deploys together with can't be read. Retrieve the component again to restore it.
+
+# error_d360_missing_sidecar
+
+%s: The %s sidecar %s is missing. A D360 component deploys as its .json file together with its .meta.json sidecar. Retrieve the component again to restore it.

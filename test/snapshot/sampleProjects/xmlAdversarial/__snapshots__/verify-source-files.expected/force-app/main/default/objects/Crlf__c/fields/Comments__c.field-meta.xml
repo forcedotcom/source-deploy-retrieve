@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Comments__c</fullName><!-- comment before label --><!-- comment between --><!-- trailing comment --><label>Comments</label>
+    <length>10</length>
+    <type>Text</type>
+</CustomField>

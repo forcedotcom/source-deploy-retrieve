@@ -1,0 +1,12 @@
+{
+  "developerName": "sales_Order__dlm",
+  "masterLabel": "Sales Order",
+  "dataObjectCategory": "Engagement",
+  "fields": [
+    {
+      "fullName": "Id__c",
+      "datatype": "Text",
+      "masterLabel": "Id"
+    }
+  ]
+}

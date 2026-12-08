@@ -1,0 +1,25 @@
+{
+  "name" : "testDLO_map_ds1_testDLO_1793087384585",
+  "label" : "testDLO_map_ds1_testDLO_1793087384585",
+  "sourceEntityDeveloperName" : "testDLO__dll",
+  "targetEntityDeveloperName" : "ds1_testDLO__dlm",
+  "fieldPairs" : [ {
+    "sourceFieldDeveloperName" : "cdp_sys_SourceVersion__c",
+    "targetFieldDeveloperName" : "cdp_sys_SourceVersion__c"
+  }, {
+    "sourceFieldDeveloperName" : "f2__c",
+    "targetFieldDeveloperName" : "f2__c"
+  }, {
+    "sourceFieldDeveloperName" : "DataSource__c",
+    "targetFieldDeveloperName" : "DataSource__c"
+  }, {
+    "sourceFieldDeveloperName" : "DataSourceObject__c",
+    "targetFieldDeveloperName" : "DataSourceObject__c"
+  }, {
+    "sourceFieldDeveloperName" : "f1__c",
+    "targetFieldDeveloperName" : "f1__c"
+  }, {
+    "sourceFieldDeveloperName" : "InternalOrganization__c",
+    "targetFieldDeveloperName" : "InternalOrganization__c"
+  } ]
+}

@@ -1,0 +1,70 @@
+{
+  "entryCount": 14,
+  "entries": [
+    {
+      "name": "package.xml",
+      "size": 744,
+      "sha256": "4ea6dbe9d879c0933ef22c811e0a58a2fd81879c45c51baec047ad88b9a9fce3"
+    },
+    {
+      "name": "territory2Models/",
+      "size": 0
+    },
+    {
+      "name": "territory2Models/SCW_Territory_Model/",
+      "size": 0
+    },
+    {
+      "name": "territory2Models/SCW_Territory_Model/rules/",
+      "size": 0
+    },
+    {
+      "name": "territory2Models/SCW_Territory_Model/rules/Fishing_Stores.territory2Rule",
+      "size": 358,
+      "sha256": "abce2ce0b0907f4ad89163ff325ee3675f745d8342554e8b57fa1945e974f464"
+    },
+    {
+      "name": "territory2Models/SCW_Territory_Model/SCW_Territory_Model.territory2Model",
+      "size": 161,
+      "sha256": "866d7edf4725df2f406f13cdb3139b967ffcbaead7c69ad23cac5d22b09c314f"
+    },
+    {
+      "name": "territory2Models/SCW_Territory_Model/territories/",
+      "size": 0
+    },
+    {
+      "name": "territory2Models/SCW_Territory_Model/territories/Austin.territory2",
+      "size": 427,
+      "sha256": "ae3f3c0764e4bfd7c6f05c8f2ac755ceddef9cbd0092d7ac53d9e98cd569b9fd"
+    },
+    {
+      "name": "territory2Models/SCW_Territory_Model/territories/Texas.territory2",
+      "size": 425,
+      "sha256": "281fafe6a35e3b8cc2c719c9c43fb0152985a9c92a6df534f14f5f8fdad855c0"
+    },
+    {
+      "name": "territory2Models/SCW_Territory_Model/territories/USA.territory2",
+      "size": 509,
+      "sha256": "403a0944e0bdb4092b8a2b7207992c1fed97917336f001e325a881c4c6697d2d"
+    },
+    {
+      "name": "territory2Types/",
+      "size": 0
+    },
+    {
+      "name": "territory2Types/City.territory2Type",
+      "size": 172,
+      "sha256": "9ac858d2ab93c49bd4ba7f8087ca5a01eb1f53dad4a1f9e69b5ab433af1f4ec2"
+    },
+    {
+      "name": "territory2Types/Country.territory2Type",
+      "size": 174,
+      "sha256": "f84766bacf0deb43abb252f3158b4c4816967ae83a643995370f0f3f68661a5d"
+    },
+    {
+      "name": "territory2Types/State.territory2Type",
+      "size": 172,
+      "sha256": "a7917337f0f51def460b790985d9c14c40d640cf3999245197f867fb59d2a6fd"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796753201296,
+  "lastUpdate": 1796753721802,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -126292,6 +126292,88 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-linux",
             "value": 5969,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Luke Cotter",
+            "username": "lukecotter",
+            "email": "4013877+lukecotter@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "Luke Cotter",
+            "username": "lukecotter",
+            "email": "4013877+lukecotter@users.noreply.github.com"
+          },
+          "id": "a13f74ba10a9d1802188976d88844bd2d50e0aff",
+          "message": "perf(resolve): read each directory once per resolve\n\nA resolve listed each folder, then ran stat on every entry, and adapters\nlisted the same folders again. The listing now carries the entry types,\nso most stat calls go away. Resolve of an 11,356-component project:\n1,227 ms -> 982 ms. One-file-at-a-time resolve is not slower.\n\n- cache lives for one getComponentsFromPath call and is cleared on return or throw\n- symlinks are not cached, so isDirectory still follows them with stat",
+          "timestamp": "2026-12-08T13:48:10Z",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/a13f74ba10a9d1802188976d88844bd2d50e0aff"
+        },
+        "date": 1796753709084,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-linux",
+            "value": 276,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-linux",
+            "value": 1747,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-linux",
+            "value": 1716,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-linux",
+            "value": 2514,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-linux",
+            "value": 395,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-linux",
+            "value": 3262,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-linux",
+            "value": 3351,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-linux",
+            "value": 3153,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-linux",
+            "value": 610,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-linux",
+            "value": 5401,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-linux",
+            "value": 6649,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-linux",
+            "value": 5667,
             "unit": "ms"
           }
         ]

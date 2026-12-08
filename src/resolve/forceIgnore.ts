@@ -127,12 +127,11 @@ export class ForceIgnore {
       const relativePath = relative(this.forceIgnoreDirectory, absoluteFsPath);
       // node-ignore requires callers to append `/` for directory-only patterns like `node_modules/`:
       // https://github.com/kaelzhang/node-ignore#2-filenames-and-dirnames
-      // Known files on disk skip the trailing-slash test to avoid false positives
-      // (e.g. a file named `build` matching `build/`).
+      // A path that matches a directory-only pattern is then statted, so a known file on disk is not denied
+      // (e.g. a file named `build` matching `build/`). The pattern test runs first because few paths match.
       // Virtual/zip tree paths that don't exist on disk are assumed to be potential directories.
       const res =
         this.parser.ignores(relativePath) ||
-        // Pattern check first: it is cheap, and few paths match a directory-only pattern, so most skip the stat
         (this.parser.ignores(`${relativePath}/`) && couldBeDirectory(absoluteFsPath));
       if (res) {
         Logger.childFromRoot('forceIgnore.denies').debug(

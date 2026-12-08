@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { mkdirSync, mkdtempSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import type { Stats } from 'node:fs';
 import { join } from 'node:path';
 import * as os from 'node:os';
@@ -234,6 +234,19 @@ describe('ForceIgnore', () => {
       // ForceIgnore also tests `.../build/`, which matches the directory-only pattern—so
       // this file is incorrectly treated as ignored (false positive).
       expect(fi.denies(filePath)).to.be.false;
+    });
+
+    it('denies a real folder whose name matches a directory-only rule', () => {
+      const tmp = mkdtempSync(join(os.tmpdir(), 'sdr-fi-builddir-'));
+      const dirPath = join(tmp, 'force-app', 'main', 'default', 'build');
+      mkdirSync(dirPath, { recursive: true });
+      writeFileSync(join(tmp, ForceIgnore.FILE_NAME), 'build/\n');
+      const fi = new ForceIgnore(join(tmp, ForceIgnore.FILE_NAME));
+
+      const denied = fi.denies(dirPath);
+      rmSync(tmp, { recursive: true, force: true });
+
+      expect(denied).to.be.true;
     });
   });
 

@@ -180,16 +180,10 @@ describe('Tree Containers', () => {
 
       after(() => fs.rmSync(dir, { recursive: true, force: true }));
 
-      it('lists the same names as readDirectory, each a directory exactly when isDirectory says so', () => {
+      it('gives each entry its type from the listing, following a symlink to a folder', () => {
         const tree = new NodeFSTreeContainer();
         const entries = tree.readDirectoryEntries(dir).filter((entry) => entry.name !== 'brokenLink');
 
-        expect(entries.map((entry) => [entry.name, entry.isDirectory()])).to.deep.equal(
-          tree
-            .readDirectory(dir)
-            .filter((name) => name !== 'brokenLink')
-            .map((name) => [name, tree.isDirectory(join(dir, name))])
-        );
         expect(Object.fromEntries(entries.map((entry) => [entry.name, entry.isDirectory()]))).to.deep.equal({
           'file.txt': false,
           folder: true,
@@ -204,6 +198,32 @@ describe('Tree Containers', () => {
         assert(broken);
         expect(() => broken.isDirectory()).to.throw();
         expect(() => tree.isDirectory(join(dir, 'brokenLink'))).to.throw();
+      });
+
+      it('honors a subclass that overrides readDirectory', () => {
+        class HidesFiles extends NodeFSTreeContainer {
+          public readDirectory(fsPath: string): string[] {
+            return super.readDirectory(fsPath).filter((name) => name !== 'file.txt');
+          }
+        }
+
+        expect(new HidesFiles().readDirectoryEntries(dir).map((entry) => entry.name)).to.deep.equal([
+          'brokenLink',
+          'folder',
+          'folderLink',
+        ]);
+      });
+
+      it('honors a stub of isDirectory', () => {
+        env.stub(NodeFSTreeContainer.prototype, 'isDirectory').returns(false);
+        const entries = new NodeFSTreeContainer().readDirectoryEntries(dir);
+
+        expect(Object.fromEntries(entries.map((entry) => [entry.name, entry.isDirectory()]))).to.deep.equal({
+          brokenLink: false,
+          'file.txt': false,
+          folder: false,
+          folderLink: false,
+        });
       });
 
       it('returns no entries for a missing path or a file, as readDirectory does', () => {
@@ -241,6 +261,13 @@ describe('Tree Containers', () => {
         const path = 'test.txt';
         expect(tree.exists(path)).to.be.true;
         expect(tree.readDirectory(projectPath)).to.deep.equal(['test.txt']);
+      });
+
+      it('reads the entries of a path relative to the project path', () => {
+        const tree = new NodeFSTreeContainer(projectPath);
+        expect(tree.readDirectoryEntries('.').map((entry) => [entry.name, entry.isDirectory()])).to.deep.equal([
+          ['test.txt', false],
+        ]);
       });
     });
   });

@@ -24,10 +24,21 @@ import { isString } from '@salesforce/ts-types';
 import { Global } from '@salesforce/core/global';
 import { baseName, parseMetadataXml } from '../utils/path';
 import type { SourcePath } from '../common/types';
-import type { VirtualDirectory } from './types';
+import type { DirectoryEntry, VirtualDirectory } from './types';
 
 Messages.importMessagesDirectory(__dirname);
 const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sdr');
+
+// A missing path or a file reads as an empty directory
+const emptyIfNotDirectory = <T>(read: () => T[]): T[] => {
+  try {
+    return read();
+  } catch (e) {
+    const code = (e as NodeJS.ErrnoException).code;
+    if (code === 'ENOTDIR' || code === 'ENOENT') return [];
+    throw e;
+  }
+};
 
 /**
  * A container for interacting with a file system. Operations such as component resolution,
@@ -35,9 +46,6 @@ const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sd
  *
  * Extend this base class to implement a custom container.
  */
-/** A directory entry; isDirectory follows symlinks, as TreeContainer.isDirectory does. */
-export type DirectoryEntry = { name: string; isDirectory: () => boolean };
-
 export abstract class TreeContainer {
   protected cwd?: string;
 
@@ -140,29 +148,25 @@ export class NodeFSTreeContainer extends TreeContainer {
   }
 
   public readDirectory(fsPath: SourcePath): string[] {
-    try {
-      return readdirSync(this.getUpdatedFsPath(fsPath));
-    } catch (e) {
-      const code = (e as NodeJS.ErrnoException).code;
-      if (code === 'ENOTDIR' || code === 'ENOENT') return [];
-      throw e;
-    }
+    return emptyIfNotDirectory(() => readdirSync(this.getUpdatedFsPath(fsPath)));
   }
 
+  /**
+   * Takes each entry's type from the listing and stats only symlinks. When readDirectory or
+   * isDirectory is overridden, stubbed or patched, uses the base version so that change applies.
+   */
   public readDirectoryEntries(fsPath: SourcePath): DirectoryEntry[] {
-    try {
-      // The listing knows each entry's type, so only symlinks need a stat to follow them
-      return readdirSync(this.getUpdatedFsPath(fsPath), { withFileTypes: true }).map((dirent) => ({
+    if (this.readDirectory !== nodeFsReadDirectory || this.isDirectory !== nodeFsIsDirectory) {
+      return super.readDirectoryEntries(fsPath);
+    }
+    return emptyIfNotDirectory(() =>
+      readdirSync(this.getUpdatedFsPath(fsPath), { withFileTypes: true }).map((dirent) => ({
         name: dirent.name,
         isDirectory: dirent.isSymbolicLink()
           ? (): boolean => this.isDirectory(join(fsPath, dirent.name))
           : (): boolean => dirent.isDirectory(),
-      }));
-    } catch (e) {
-      const code = (e as NodeJS.ErrnoException).code;
-      if (code === 'ENOTDIR' || code === 'ENOENT') return [];
-      throw e;
-    }
+      }))
+    );
   }
 
   public readFile(fsPath: SourcePath): Promise<Buffer> {
@@ -181,6 +185,12 @@ export class NodeFSTreeContainer extends TreeContainer {
     return createReadStream(this.getUpdatedFsPath(fsPath));
   }
 }
+
+// Captured at load, so readDirectoryEntries can tell when either method is overridden, stubbed or patched
+const original = (name: 'readDirectory' | 'isDirectory'): unknown =>
+  Object.getOwnPropertyDescriptor(NodeFSTreeContainer.prototype, name)?.value;
+const nodeFsReadDirectory = original('readDirectory');
+const nodeFsIsDirectory = original('isDirectory');
 
 /**
  * A {@link TreeContainer} that performs I/O without unzipping it to the disk first.

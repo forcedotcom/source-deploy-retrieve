@@ -92,10 +92,10 @@ export {
   MetadataXml,
   VirtualFile,
   VirtualDirectory,
+  DirectoryEntry,
   SourceAdapter,
   ForceIgnore,
 } from './resolve';
-export type { DirectoryEntry } from './resolve';
 export { SourcePath, TreeOptions, OptionalTreeRegistryOptions, RegistryOptions } from './common';
 export {
   LazyCollection,

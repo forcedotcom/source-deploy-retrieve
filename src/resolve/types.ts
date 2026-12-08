@@ -67,3 +67,6 @@ export type SourceAdapter = {
    */
   allowMetadataWithContent(): boolean;
 };
+
+/** A directory entry; isDirectory follows symlinks, as TreeContainer.isDirectory does. */
+export type DirectoryEntry = { name: string; isDirectory: () => boolean };

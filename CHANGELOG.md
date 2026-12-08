@@ -1,3 +1,12 @@
+## [13.16.2](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.16.1...13.16.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* stop redeploying GlobalValueSets returned with a __gvs suffix ([#1888](https://github.com/forcedotcom/source-deploy-retrieve/issues/1888)) ([1f7fabb](https://github.com/forcedotcom/source-deploy-retrieve/commit/1f7fabbcc16e3da263ff9f03e9789ae40248dd9d)), closes [forcedotcom/cli#2870](https://github.com/forcedotcom/cli/issues/2870)
+
+
+
 ## [13.16.1](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.16.0...13.16.1) (2026-12-07)
 
 

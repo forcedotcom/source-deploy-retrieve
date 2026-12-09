@@ -55,6 +55,35 @@ describe('DecomposedCustomLabelTransformer', () => {
             expect(result[1].output).to.match(/KeepMe1.label-meta.xml$/);
             expect(result[2].output).to.match(/KeepMe2.label-meta.xml$/);
           });
+          it('write order does not depend on the order of the labels in the xml', async () => {
+            const xf = new LabelsMetadataTransformer(regAcc);
+            const names = (await xf.toSourceFormat({ component: THREE_CUSTOM_LABELS_CMP })).map((w) => w.output);
+            const reversedXml = (await THREE_CUSTOM_LABELS_CMP.parseXml()) as { CustomLabels: { labels: unknown[] } };
+            reversedXml.CustomLabels.labels.reverse();
+            const stubbed = Object.create(THREE_CUSTOM_LABELS_CMP, {
+              parseXml: { value: () => Promise.resolve(reversedXml) },
+            }) as typeof THREE_CUSTOM_LABELS_CMP;
+            const reversed = (await xf.toSourceFormat({ component: stubbed })).map((w) => w.output);
+            expect(reversed).to.deep.equal(names);
+          });
+          it('handles 5000 labels: one file each, deterministic order', async () => {
+            const labels = Array.from({ length: 5000 }, (_, i) => ({
+              fullName: `Label_${String(i).padStart(5, '0')}`,
+              language: 'en_US',
+              protected: false,
+              shortDescription: `desc ${i}`,
+              value: `value ${i}`,
+            }));
+            const xml = { CustomLabels: { labels: [...labels].reverse() } };
+            const stubbed = Object.create(THREE_CUSTOM_LABELS_CMP, {
+              parseXml: { value: () => Promise.resolve(xml) },
+            }) as typeof THREE_CUSTOM_LABELS_CMP;
+            const result = await new LabelsMetadataTransformer(regAcc).toSourceFormat({ component: stubbed });
+            expect(result).to.have.length(5000);
+            expect(new Set(result.map((r) => r.output)).size).to.equal(5000);
+            expect(result[0].output).to.match(/Label_00000.label-meta.xml$/);
+            expect(result[4999].output).to.match(/Label_04999.label-meta.xml$/);
+          });
           it('single label in  customLabels', async () => {
             const component = ONE_CUSTOM_LABELS_CMP;
             const xf = new LabelsMetadataTransformer(regAcc);

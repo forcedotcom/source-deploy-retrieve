@@ -26,6 +26,10 @@ import * as decomposeWorkflowBeta from './decomposeWorkflowBeta.json';
 import * as decomposeExternalServiceRegistrationBeta from './decomposeExternalServiceRegistrationBeta.json';
 
 export const presetMap = new Map<string, MetadataRegistry>([
+  // GA presets
+  ['decomposeCustomLabels', decomposeCustomLabelsBeta2 as MetadataRegistry],
+  ['decomposePermissionSet', decomposePermissionSetBeta2 as MetadataRegistry],
+  // deprecated aliases of the GA presets, see deprecatedPresetNames
   ['decomposeCustomLabelsBeta2', decomposeCustomLabelsBeta2 as MetadataRegistry],
   ['decomposeCustomLabelsBeta', decomposeCustomLabelsBeta as MetadataRegistry],
   ['decomposePermissionSetBeta', decomposePermissionSetBeta as MetadataRegistry],
@@ -33,4 +37,14 @@ export const presetMap = new Map<string, MetadataRegistry>([
   ['decomposeSharingRulesBeta', decomposeSharingRulesBeta as MetadataRegistry],
   ['decomposeWorkflowBeta', decomposeWorkflowBeta as MetadataRegistry],
   ['decomposeExternalServiceRegistrationBeta', decomposeExternalServiceRegistrationBeta as MetadataRegistry],
+]);
+
+/**
+ * Beta preset names that were promoted to GA.  They keep working so existing projects don't break,
+ * but users get a warning telling them to switch to the new name.
+ * key: deprecated name, value: GA name
+ */
+export const deprecatedPresetNames = new Map<string, string>([
+  ['decomposeCustomLabelsBeta2', 'decomposeCustomLabels'],
+  ['decomposePermissionSetBeta2', 'decomposePermissionSet'],
 ]);

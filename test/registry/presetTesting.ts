@@ -28,17 +28,17 @@ type RegistryIterator = {
 const registriesFromPresets = fs
   .readdirSync(presetFolder, { withFileTypes: true })
   .filter((file) => file.name.endsWith('.json'))
-  // we don't want to test the original preset since it conflicts with the CustomLabelsBeta2
+  // we don't want to test the original preset since it conflicts with the GA decomposeCustomLabels
   .filter((file) => !file.name.endsWith('CustomLabelsBeta.json'))
   .map((file) => ({
     name: file.name,
     registry: JSON.parse(fs.readFileSync(path.join(file.parentPath, file.name), 'utf-8')) as MetadataRegistry,
   })) /*
-  decomposedPermissionSetBeta2 has an invalid registry configured.
+  decomposePermissionSet has an invalid registry configured.
   this is because multiple children will map to the .objectSettings suffix, and currently, the registry only supports 1:1 suffix mapping
   TODO: W-10113922
    */
-  .filter((preset) => !preset.name.endsWith('decomposePermissionSetBeta2.json'));
+  .filter((preset) => !preset.name.endsWith('decomposePermissionSet.json'));
 
 const allMerged = registriesFromPresets.reduce<MetadataRegistry>(
   (acc, { registry }) => firstLevelMerge(acc, registry),

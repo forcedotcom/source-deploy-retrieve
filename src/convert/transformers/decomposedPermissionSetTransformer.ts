@@ -111,7 +111,14 @@ export class DecomposedPermissionSetTransformer extends BaseMetadataTransformer 
     const writeInfosForChildren = combineChildWriteInfos([
       // children whose type don't have a directory assigned will be written to the top level, separate them into individual WriteInfo[] with only one entry
       // a [WriteInfo] with one entry, will result in one file
-      ...preparedMetadata.filter((c) => !c.childComponent.type.directoryName).map((c) => [c]),
+      ...preparedMetadata
+        .filter((c) => !c.childComponent.type.directoryName)
+        .sort(
+          (a, b) =>
+            compareStrings(a.childComponent.type.name, b.childComponent.type.name) ||
+            compareStrings(a.entryName, b.entryName)
+        )
+        .map((c) => [c]),
       // children whose type have a directory name will be grouped accordingly, bundle these together as a WriteInfo[][] with length > 1
       // a [WriteInfo, WriteInfo, ...] will be combined into a [WriteInfo] with combined contents
       preparedMetadata.filter((c) => c.childComponent.type.directoryName),
@@ -143,6 +150,24 @@ const getComposedMetadataEntries = async (component: SourceComponent): Promise<C
       childTypeId: tagToChildTypeId({ tagKey, type: component.type }),
     })
   );
+
+/** plain code-unit comparison.  Unlike localeCompare, it gives the same result regardless of OS/locale */
+const compareStrings = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
+const sortKey = (v: AnyJson | undefined): string => (typeof v === 'string' ? v : JSON.stringify(v ?? ''));
+
+/**
+ * returns a sorted copy, keyed by the child type's uniqueIdElement (falls back to `name`, which is what userPermissions use).
+ * Entries with the same key are ordered by their serialized content so ties are still deterministic
+ */
+const sortByUniqueId =
+  (uniqueIdElement?: string) =>
+  (entries: JsonMap[]): JsonMap[] => {
+    const key = uniqueIdElement ?? 'name';
+    return [...entries].sort(
+      (a, b) => compareStrings(sortKey(a[key]), sortKey(b[key])) || compareStrings(JSON.stringify(a), JSON.stringify(b))
+    );
+  };
 
 /** where the file goes if there's nothing to merge with */
 const getDefaultOutput = (component: MetadataComponent): SourcePath => {
@@ -185,6 +210,8 @@ const combineChildWriteInfos = (containers: InfoContainer[][]): WriteInfo[] => {
     );
 
     nameWriteInfoMap.forEach((info) => {
+      // children of different types share a file (ex: an object's fieldPermissions and objectPermissions); keep their order stable
+      info.sort((a, b) => compareStrings(a.childComponent.type.name, b.childComponent.type.name));
       // all children share the same parent type, grab the first entry for top-level parent name
       const childDirectories = Object.entries(
         info[0].parentComponent.type.children?.directories as Record<string, string>
@@ -214,7 +241,10 @@ const toInfoContainer =
   (parent: SourceComponent) =>
   (childType: MetadataType) =>
   (tagValue: JsonMap): InfoContainer[] => {
-    const tagEntry: JsonMap[] = Array.isArray(tagValue) ? tagValue : [tagValue];
+    // sort so the output doesn't depend on the order of the incoming xml
+    const tagEntry: JsonMap[] = sortByUniqueId(childType.uniqueIdElement)(
+      Array.isArray(tagValue) ? tagValue : [tagValue]
+    );
 
     const buildInfoContainer = (entryName: string, value: JsonMap): InfoContainer => ({
       parentComponent: parent,
@@ -247,7 +277,7 @@ const toInfoContainer =
           infoContainers.set(entryName, buildInfoContainer(entryName, entry));
         }
       });
-      return Array.from(infoContainers.values());
+      return Array.from(infoContainers.values()).sort((a, b) => compareStrings(a.entryName, b.entryName));
     }
-    return [buildInfoContainer(parent.name, tagValue)];
+    return [buildInfoContainer(parent.name, Array.isArray(tagValue) ? (tagEntry as unknown as JsonMap) : tagValue)];
   };

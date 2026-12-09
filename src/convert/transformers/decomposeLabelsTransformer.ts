@@ -33,16 +33,20 @@ export class LabelsMetadataTransformer extends DefaultMetadataTransformer {
       self: labelType,
     });
     const xml = unwrapAndOmitNS('CustomLabels')(await component.parseXml()) as { labels: CustomLabel | CustomLabel[] };
-    return ensureArray(xml.labels) // labels could parse to a single object and not an array if there's only 1 label
-      .filter(customLabelHasFullName)
-      .map((l) => ({
-        // split each label into a separate label file
-        output:
-          // if present in the merge set, use that xml path, otherwise use the default path
-          mergeSet?.getComponentFilenamesByNameAndType({ fullName: l.fullName, type: labelType.name })?.[0] ??
-          partiallyAppliedPathCalculator(l.fullName)(`${l.fullName}.label-meta.xml`),
-        source: new JsToXml({ CustomLabel: l }),
-      }));
+    return (
+      ensureArray(xml.labels) // labels could parse to a single object and not an array if there's only 1 label
+        .filter(customLabelHasFullName)
+        // stable output order regardless of the order of the incoming xml
+        .sort((a, b) => (a.fullName < b.fullName ? -1 : a.fullName > b.fullName ? 1 : 0))
+        .map((l) => ({
+          // split each label into a separate label file
+          output:
+            // if present in the merge set, use that xml path, otherwise use the default path
+            mergeSet?.getComponentFilenamesByNameAndType({ fullName: l.fullName, type: labelType.name })?.[0] ??
+            partiallyAppliedPathCalculator(l.fullName)(`${l.fullName}.label-meta.xml`),
+          source: new JsToXml({ CustomLabel: l }),
+        }))
+    );
   }
 }
 

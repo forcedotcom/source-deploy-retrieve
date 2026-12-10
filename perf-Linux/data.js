@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796857413269,
+  "lastUpdate": 1796942341046,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -126710,6 +126710,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-linux",
             "value": 5628,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "dchinnam@salesforce.com",
+            "name": "dchinnam",
+            "username": "dchinnam-salesforce"
+          },
+          "committer": {
+            "email": "dchinnam@salesforce.com",
+            "name": "dchinnam",
+            "username": "dchinnam-salesforce"
+          },
+          "distinct": true,
+          "id": "651febdf73377a42031c29a1ba2139622ce51106",
+          "message": "feat(registry): add EngagementChannelType, CommunicationSubscription, CommSubscriptionChannelType\n\nAdd the three consent packaging metadata types to the registry so the\nSalesforce CLI can package, retrieve and deploy them.\n\nW-24820366\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T13:47:22-08:00",
+          "tree_id": "678eff62e5f54d7c9e98ffbb16d4caccc4f8e5d9",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/651febdf73377a42031c29a1ba2139622ce51106"
+        },
+        "date": 1796942329236,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-linux",
+            "value": 259,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-linux",
+            "value": 1627,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-linux",
+            "value": 1690,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-linux",
+            "value": 2720,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-linux",
+            "value": 355,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-linux",
+            "value": 3423,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-linux",
+            "value": 3364,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-linux",
+            "value": 3221,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-linux",
+            "value": 600,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-linux",
+            "value": 5252,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-linux",
+            "value": 6486,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-linux",
+            "value": 5924,
             "unit": "ms"
           }
         ]

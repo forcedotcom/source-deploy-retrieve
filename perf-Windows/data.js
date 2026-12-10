@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796857759839,
+  "lastUpdate": 1796942672403,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -121438,6 +121438,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-win32",
             "value": 17320,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "dchinnam@salesforce.com",
+            "name": "dchinnam",
+            "username": "dchinnam-salesforce"
+          },
+          "committer": {
+            "email": "dchinnam@salesforce.com",
+            "name": "dchinnam",
+            "username": "dchinnam-salesforce"
+          },
+          "distinct": true,
+          "id": "651febdf73377a42031c29a1ba2139622ce51106",
+          "message": "feat(registry): add EngagementChannelType, CommunicationSubscription, CommSubscriptionChannelType\n\nAdd the three consent packaging metadata types to the registry so the\nSalesforce CLI can package, retrieve and deploy them.\n\nW-24820366\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T13:47:22-08:00",
+          "tree_id": "678eff62e5f54d7c9e98ffbb16d4caccc4f8e5d9",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/651febdf73377a42031c29a1ba2139622ce51106"
+        },
+        "date": 1796942658589,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-win32",
+            "value": 331,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-win32",
+            "value": 2948,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-win32",
+            "value": 2307,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-win32",
+            "value": 5355,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-win32",
+            "value": 498,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-win32",
+            "value": 6532,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-win32",
+            "value": 4945,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-win32",
+            "value": 6645,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-win32",
+            "value": 967,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-win32",
+            "value": 11292,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-win32",
+            "value": 10884,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-win32",
+            "value": 12080,
             "unit": "ms"
           }
         ]

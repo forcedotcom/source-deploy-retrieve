@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796942672403,
+  "lastUpdate": 1797009095976,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -121522,6 +121522,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-win32",
             "value": 12080,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "william.ruemmele@salesforce.com",
+            "name": "Willie Ruemmele",
+            "username": "WillieRuemmele"
+          },
+          "committer": {
+            "email": "william.ruemmele@salesforce.com",
+            "name": "Willie Ruemmele",
+            "username": "WillieRuemmele"
+          },
+          "distinct": true,
+          "id": "4deab7df10fb2227c0d6a1d30c098d2908c54d12",
+          "message": "test: add parity baseline for split profiles, binary content and malformed input @W-25246942@\n\nAdds tests that record what SDR does today in areas the existing snapshot\nsuite did not exercise, so a rewrite or refactor has a baseline to compare against.\nNo source changes.\n\n- splitProfiles sample project: fragments in two package directories merge on\n  deploy; retrieve updates the owning fragment and keeps xmlns:xsi; conflicting\n  singleton values are rejected with no profile written.\n- binaryFidelity: nested static resource archive entries, PNG bytes and\n  single-file resources survive source <-> mdapi byte for byte. The zip manifest\n  only records that .resource entries exist.\n- characterization: package directory precedence, retrieve merge leaving\n  unrelated files alone, a missing source path, and how eleven kinds of\n  malformed metadata XML are handled.\n\nThe characterization tests describe current behavior, not desired behavior.\nCases marked \"(decision pending)\" (lenient XML parsing, a partial package.xml left\nafter a failed conversion) can be changed on purpose, but the change should update\nthe test and explain why.",
+          "timestamp": "2026-12-11T10:04:32-07:00",
+          "tree_id": "c776ab4e3ebcedab6bd3e3e761a65319cc76c2ea",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/4deab7df10fb2227c0d6a1d30c098d2908c54d12"
+        },
+        "date": 1797009079300,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-win32",
+            "value": 249,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-win32",
+            "value": 3100,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-win32",
+            "value": 2541,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-win32",
+            "value": 5284,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-win32",
+            "value": 572,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-win32",
+            "value": 6241,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-win32",
+            "value": 5405,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-win32",
+            "value": 6572,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-win32",
+            "value": 894,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-win32",
+            "value": 11153,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-win32",
+            "value": 9761,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-win32",
+            "value": 11974,
             "unit": "ms"
           }
         ]

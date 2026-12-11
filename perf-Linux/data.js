@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796942341046,
+  "lastUpdate": 1797008880982,
   "repoUrl": "https://github.com/forcedotcom/source-deploy-retrieve",
   "entries": {
     "Benchmark": [
@@ -126794,6 +126794,90 @@ window.BENCHMARK_DATA = {
           {
             "name": "lotsOfClassesOneDir-mdapiToSource-linux",
             "value": 5924,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "william.ruemmele@salesforce.com",
+            "name": "Willie Ruemmele",
+            "username": "WillieRuemmele"
+          },
+          "committer": {
+            "email": "william.ruemmele@salesforce.com",
+            "name": "Willie Ruemmele",
+            "username": "WillieRuemmele"
+          },
+          "distinct": true,
+          "id": "4deab7df10fb2227c0d6a1d30c098d2908c54d12",
+          "message": "test: add parity baseline for split profiles, binary content and malformed input @W-25246942@\n\nAdds tests that record what SDR does today in areas the existing snapshot\nsuite did not exercise, so a rewrite or refactor has a baseline to compare against.\nNo source changes.\n\n- splitProfiles sample project: fragments in two package directories merge on\n  deploy; retrieve updates the owning fragment and keeps xmlns:xsi; conflicting\n  singleton values are rejected with no profile written.\n- binaryFidelity: nested static resource archive entries, PNG bytes and\n  single-file resources survive source <-> mdapi byte for byte. The zip manifest\n  only records that .resource entries exist.\n- characterization: package directory precedence, retrieve merge leaving\n  unrelated files alone, a missing source path, and how eleven kinds of\n  malformed metadata XML are handled.\n\nThe characterization tests describe current behavior, not desired behavior.\nCases marked \"(decision pending)\" (lenient XML parsing, a partial package.xml left\nafter a failed conversion) can be changed on purpose, but the change should update\nthe test and explain why.",
+          "timestamp": "2026-12-11T10:04:32-07:00",
+          "tree_id": "c776ab4e3ebcedab6bd3e3e761a65319cc76c2ea",
+          "url": "https://github.com/forcedotcom/source-deploy-retrieve/commit/4deab7df10fb2227c0d6a1d30c098d2908c54d12"
+        },
+        "date": 1797008867013,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "eda-componentSetCreate-linux",
+            "value": 322,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToMdapi-linux",
+            "value": 2168,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-sourceToZip-linux",
+            "value": 2034,
+            "unit": "ms"
+          },
+          {
+            "name": "eda-mdapiToSource-linux",
+            "value": 3507,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-componentSetCreate-linux",
+            "value": 498,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToMdapi-linux",
+            "value": 4242,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-sourceToZip-linux",
+            "value": 4166,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClasses-mdapiToSource-linux",
+            "value": 4338,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-componentSetCreate-linux",
+            "value": 785,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToMdapi-linux",
+            "value": 7323,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-sourceToZip-linux",
+            "value": 8609,
+            "unit": "ms"
+          },
+          {
+            "name": "lotsOfClassesOneDir-mdapiToSource-linux",
+            "value": 8118,
             "unit": "ms"
           }
         ]

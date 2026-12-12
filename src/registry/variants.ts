@@ -19,7 +19,7 @@ import { MetadataRegistry } from './types';
 // The static import of json file should never be changed,
 // other read methods might make esbuild fail to bundle the json file
 import * as registryData from './metadataRegistry.json';
-import { presetMap } from './presets/presetMap';
+import { presetMap, deprecatedPresetNames } from './presets/presetMap';
 
 Messages.importMessagesDirectory(__dirname);
 const messages = Messages.loadMessages('@salesforce/source-deploy-retrieve', 'sdr');
@@ -104,9 +104,17 @@ const maybeGetProject = (projectDir?: string): SfProjectJson | undefined => {
   }
 };
 
+// only warn once per deprecated name per process
+const warnedDeprecatedPresets = new Set<string>();
+
 const loadPreset = (preset: string): MetadataRegistry => {
   const matchedPreset = presetMap.get(preset);
   if (matchedPreset) {
+    const replacement = deprecatedPresetNames.get(preset);
+    if (replacement && !warnedDeprecatedPresets.has(preset)) {
+      warnedDeprecatedPresets.add(preset);
+      void Lifecycle.getInstance().emitWarning(messages.getMessage('warning_deprecated_preset', [preset, replacement]));
+    }
     return matchedPreset;
   }
   throw SfError.create({

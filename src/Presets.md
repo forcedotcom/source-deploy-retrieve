@@ -22,7 +22,9 @@ Simple fields (ex: `description`, `userLicense`) remain in the top-level `myPS.p
 
 FieldPermissions for all objects are in the same folder (they're not in sub-folders by object). This is intentional
 
-## `decomposePermissionSetBeta2`
+## `decomposePermissionSet` (GA)
+
+> `decomposePermissionSetBeta2` is the former name of this preset. It still works and behaves identically, but emits a deprecation warning. Update `sourceBehaviorOptions` in `sfdx-project.json` to `decomposePermissionSet`.
 
 PermissionSet is decomposed to a folder named after the PermissionSet with one file containing grouped children - there will also be a new directory "objectSettings" grouping similar objectSettings child types.
 
@@ -98,7 +100,7 @@ Simple fields (ex: `fullName`) can remain in the top-level `Account.workflow-met
 
 ## `decomposeCustomLabelsBeta`
 
-> This will definitely not become GA. Based on user feedback, we replaced it with `decomposeCustomLabelsBeta2`
+> This will definitely not become GA. Based on user feedback, we replaced it with `decomposeCustomLabels`
 
 CustomLabels are decomposed to a folder named `CustomLabels` the labels are then placed into individual files
 
@@ -114,7 +116,9 @@ source format
 /labels/CustomLabels/c.label-meta.xml
 ```
 
-## `decomposeCustomLabelsBeta2`
+## `decomposeCustomLabels` (GA)
+
+> `decomposeCustomLabelsBeta2` is the former name of this preset. It still works and behaves identically, but emits a deprecation warning. Update `sourceBehaviorOptions` in `sfdx-project.json` to `decomposeCustomLabels`.
 
 CustomLabels are decomposed to a folder named `labels`; the labels are then placed into individual files. There is no top-level file.
 

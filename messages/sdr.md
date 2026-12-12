@@ -271,3 +271,7 @@ D360 components can't be deleted: %s. Leave them out of the delete and try again
 # error_d360_missing_sidecar
 
 %s: The %s sidecar %s is missing. A D360 component deploys as its .json file together with its .meta.json sidecar. Retrieve the component again to restore it.
+
+# warning_deprecated_preset
+
+The sourceBehaviorOptions value "%s" is deprecated because the preset is now generally available. Use "%s" instead; the behavior is identical.

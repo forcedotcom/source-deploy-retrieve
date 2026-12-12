@@ -37,7 +37,7 @@ import { getEffectiveRegistry } from '../../../src/registry/variants';
 import { presetMap } from '../../../src/registry/presets/presetMap';
 
 describe('DecomposedCustomLabelTransformer', () => {
-  const regAcc = new RegistryAccess(getEffectiveRegistry({ presets: [presetMap.get('decomposeCustomLabelsBeta2')!] }));
+  const regAcc = new RegistryAccess(getEffectiveRegistry({ presets: [presetMap.get('decomposeCustomLabels')!] }));
 
   describe('LabelsMetadataTransformer', () => {
     describe('toSourceFormat', () => {

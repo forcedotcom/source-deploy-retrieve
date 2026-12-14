@@ -76,4 +76,22 @@ describe('GA presets and deprecated Beta2 names', () => {
     expect(messages.some((m) => m.includes('decomposeCustomLabelsBeta2') && m.includes('decomposeCustomLabels"'))).to.be
       .true;
   });
+
+  it('warns only once per deprecated name when the same Beta2 name is loaded repeatedly', () => {
+    const dir = makeProject(['decomposePermissionSetBeta2']);
+    dirs.push(dir);
+    getEffectiveRegistry({ projectDir: dir });
+    getEffectiveRegistry({ projectDir: dir });
+    expect(warnStub.callCount).to.equal(1);
+    expect(String(warnStub.firstCall.args[0])).to.include('decomposePermissionSetBeta2');
+  });
+
+  it('warns again for a deprecated name after the warning state is reset', () => {
+    const dir = makeProject(['decomposeCustomLabelsBeta2']);
+    dirs.push(dir);
+    getEffectiveRegistry({ projectDir: dir });
+    resetDeprecatedPresetWarnings();
+    getEffectiveRegistry({ projectDir: dir });
+    expect(warnStub.callCount).to.equal(2);
+  });
 });

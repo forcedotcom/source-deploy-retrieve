@@ -1,3 +1,12 @@
+# [13.17.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.16.3...13.17.0) (2026-12-14)
+
+
+### Features
+
+* promote PermissionSet and CustomLabels decomposition presets to GA names @W-25111895@ ([#1893](https://github.com/forcedotcom/source-deploy-retrieve/issues/1893)) ([2563b06](https://github.com/forcedotcom/source-deploy-retrieve/commit/2563b067fcb74bb7fda2f643c93e7bf3d1824690))
+
+
+
 ## [13.16.3](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.16.2...13.16.3) (2026-12-08)
 
 

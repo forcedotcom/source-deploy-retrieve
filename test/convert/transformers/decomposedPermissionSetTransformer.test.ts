@@ -28,7 +28,7 @@ import {
 } from '../../mock/type-constants/decomposedPermissionSetConstant';
 
 describe('DecomposedPermissionSetTransformer', () => {
-  const regAcc = new RegistryAccess(getEffectiveRegistry({ presets: [presetMap.get('decomposePermissionSetBeta2')!] }));
+  const regAcc = new RegistryAccess(getEffectiveRegistry({ presets: [presetMap.get('decomposePermissionSet')!] }));
 
   describe('toSourceFormat', () => {
     describe('WriteInfo output (where the file will write to)', () => {

@@ -18,7 +18,7 @@ import { SourceComponent, VirtualTreeContainer, presetMap, RegistryAccess } from
 import { getEffectiveRegistry } from '../../../src/registry/variants';
 
 // Constants for a matching content file type
-const regAcc = new RegistryAccess(getEffectiveRegistry({ presets: [presetMap.get('decomposePermissionSetBeta2')!] }));
+const regAcc = new RegistryAccess(getEffectiveRegistry({ presets: [presetMap.get('decomposePermissionSet')!] }));
 
 const externalServiceRegistration = regAcc.getTypeByName('ExternalServiceRegistration');
 

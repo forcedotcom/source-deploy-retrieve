@@ -19,7 +19,7 @@ import path from 'node:path';
 import { expect } from 'chai';
 import sinon from 'sinon';
 import { Lifecycle } from '@salesforce/core';
-import { getEffectiveRegistry } from '../../src/registry/variants';
+import { getEffectiveRegistry, resetDeprecatedPresetWarnings } from '../../src/registry/variants';
 import { presetMap, deprecatedPresetNames } from '../../src/registry/presets/presetMap';
 
 const makeProject = (sourceBehaviorOptions: string[]): string => {
@@ -36,6 +36,8 @@ describe('GA presets and deprecated Beta2 names', () => {
   const dirs: string[] = [];
 
   beforeEach(() => {
+    // the warn-once state is process-wide; earlier tests/snapshots may already have loaded a Beta2 name
+    resetDeprecatedPresetWarnings();
     warnStub = sinon.stub(Lifecycle.prototype, 'emitWarning').resolves();
   });
   afterEach(() => {

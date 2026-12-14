@@ -107,6 +107,12 @@ const maybeGetProject = (projectDir?: string): SfProjectJson | undefined => {
 // only warn once per deprecated name per process
 const warnedDeprecatedPresets = new Set<string>();
 
+/**
+ * @internal Exported for testing purposes
+ * Clears the once-per-process deprecation warning state so tests don't depend on the order they run in.
+ */
+export const resetDeprecatedPresetWarnings = (): void => warnedDeprecatedPresets.clear();
+
 const loadPreset = (preset: string): MetadataRegistry => {
   const matchedPreset = presetMap.get(preset);
   if (matchedPreset) {

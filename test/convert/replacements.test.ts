@@ -66,6 +66,19 @@ describe('file matching', () => {
     expect(fn({ glob: 'foo', ...base })).to.be.false;
     expect(fn({ glob: '**/*', ...base })).to.be.true;
   });
+  it('glob matches absolute paths that contain a dot-named directory', () => {
+    const fn = matchesFile(
+      path.join('/home', 'user', '.projects', 'app', 'force-app', 'main', 'default', 'classes', 'a.cls')
+    );
+    expect(fn({ glob: 'force-app/**', ...base })).to.be.true;
+    expect(fn({ glob: '**/classes/*.cls', ...base })).to.be.true;
+    expect(fn({ glob: 'force-app/**/*.trigger', ...base })).to.be.false;
+  });
+  it('glob also matches a dot-named directory inside the package (intended side effect of dot: true)', () => {
+    const fn = matchesFile(path.join('/home', 'user', 'proj', 'force-app', '.hidden', 'a.cls'));
+    expect(fn({ glob: 'force-app/**/*.cls', ...base })).to.be.true;
+    expect(fn({ glob: 'force-app/**/*.trigger', ...base })).to.be.false;
+  });
 });
 
 describe('env filters', () => {

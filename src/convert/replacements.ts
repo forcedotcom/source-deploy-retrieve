@@ -252,7 +252,7 @@ export const matchesFile =
     // filenames will be absolute.  We don't have convenient access to the pkgDirs,
     // so we need to be more open than an exact match
     (typeof r.filename === 'string' && posixifyPaths(filename).endsWith(r.filename)) ||
-    (typeof r.glob === 'string' && minimatch(filename, `**/${r.glob}`));
+    (typeof r.glob === 'string' && minimatch(filename, `**/${r.glob}`, { dot: true }));
 
 /**
  * Regardless of any components, return the ReplacementConfig that are valid with the current env.

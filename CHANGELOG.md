@@ -1,3 +1,12 @@
+# [13.18.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.17.0...13.18.0) (2026-12-18)
+
+
+### Features
+
+* **registry:** add EngagementChannelType, CommunicationSubscription, CommSubscriptionChannelType ([#1895](https://github.com/forcedotcom/source-deploy-retrieve/issues/1895)) ([fa98bf1](https://github.com/forcedotcom/source-deploy-retrieve/commit/fa98bf1b85f043f7e3d1b9e6eaf91f8aa68b9b42))
+
+
+
 # [13.17.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.16.3...13.17.0) (2026-12-14)
 
 

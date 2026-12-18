@@ -635,7 +635,10 @@
     "genOpPlanEligibilityConfig": "genopplaneligibilityconfig",
     "debugLevel": "debuglevel",
     "experienceContainer": "experiencecontainer",
-    "docProcDefinition": "docprocdefinition"
+    "docProcDefinition": "docprocdefinition",
+    "engagementChannelType": "engagementchanneltype",
+    "communicationSubscription": "communicationsubscription",
+    "commSubscriptionChannelType": "commsubscriptionchanneltype"
   },
   "types": {
     "accesscontrolpolicy": {
@@ -5756,6 +5759,30 @@
       "suffix": "docProcDefinition",
       "directoryName": "docProcDefinitions",
       "inFolder": false,
+      "strictDirectoryName": false
+    },
+    "engagementchanneltype": {
+      "directoryName": "engagementChannelTypes",
+      "id": "engagementchanneltype",
+      "inFolder": false,
+      "name": "EngagementChannelType",
+      "suffix": "engagementChannelType",
+      "strictDirectoryName": false
+    },
+    "communicationsubscription": {
+      "directoryName": "communicationSubscriptions",
+      "id": "communicationsubscription",
+      "inFolder": false,
+      "name": "CommunicationSubscription",
+      "suffix": "communicationSubscription",
+      "strictDirectoryName": false
+    },
+    "commsubscriptionchanneltype": {
+      "directoryName": "commSubscriptionChannelTypes",
+      "id": "commsubscriptionchanneltype",
+      "inFolder": false,
+      "name": "CommSubscriptionChannelType",
+      "suffix": "commSubscriptionChannelType",
       "strictDirectoryName": false
     }
   }

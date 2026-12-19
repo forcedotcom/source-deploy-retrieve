@@ -1,0 +1,4 @@
+{
+  "description": "Metadata types `planComponents` (sf project deploy plan) compares against the org. Other types are reported as skipped.",
+  "types": ["DataLakeObject", "DataModelObject", "CalculatedInsight"]
+}

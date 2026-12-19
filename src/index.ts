@@ -120,6 +120,17 @@ export {
   standardValueSet,
 } from './registry';
 
+export {
+  planComponents,
+  comparePlan,
+  fingerprintJson,
+  getPlanSupportedTypes,
+  PlanOperation,
+  PlannedComponent,
+  ComponentPlan,
+  PlanComponentsOptions,
+} from './plan/componentPlan';
+
 // TODO: don't export these strategies
 export { DecompositionStrategy, TransformerStrategy, RecompositionStrategy } from './registry/types';
 

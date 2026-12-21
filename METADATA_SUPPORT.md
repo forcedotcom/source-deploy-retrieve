@@ -1084,6 +1084,7 @@ To contribute a new metadata type, please see the [Contributing Metadata Types t
 - UiViewDefinition
 - UserProfileSearchScope
 - VisualizationPlugin
+- WaveDataCloudFieldXmd
 - WorkflowFlowAutomation
 - WorkSkillRoutingAttribute
 - XOrgHub

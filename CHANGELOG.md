@@ -1,3 +1,12 @@
+# [13.19.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.18.0...13.19.0) (2026-12-21)
+
+
+### Features
+
+* add WaveDataCloudFieldXmd to metadata registry ([#1898](https://github.com/forcedotcom/source-deploy-retrieve/issues/1898)) ([f4de79d](https://github.com/forcedotcom/source-deploy-retrieve/commit/f4de79d248fd8ae237f497951609d9fc55087583))
+
+
+
 # [13.18.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.17.0...13.18.0) (2026-12-18)
 
 

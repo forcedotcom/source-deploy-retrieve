@@ -4,7 +4,7 @@ This list compares metadata types found in Salesforce v68 with the [metadata reg
 
 This repository is used by both the Salesforce CLIs and Salesforce's VSCode Extensions.
 
-Currently, there are 835/1001 supported metadata types.
+Currently, there are 836/1002 supported metadata types.
 For status on any existing gaps, please search or file an issue in the [Salesforce CLI issues only repo](https://github.com/forcedotcom/cli/issues).
 To contribute a new metadata type, please see the [Contributing Metadata Types to the Registry](./contributing/metadata.md)
 
@@ -646,6 +646,7 @@ To contribute a new metadata type, please see the [Contributing Metadata Types t
 |MktDataTranObject|✅||
 |MktPlanningOpsSettings|✅||
 |MlDomain|✅||
+|MngEventDefinition|❌|Not supported, but support could be added|
 |MobSecurityCertPinConfig|✅||
 |MobileAppNewsflashTopic|❌|Not supported, but support could be added (but not for tracking)|
 |MobileApplicationDetail|✅||
@@ -833,7 +834,7 @@ To contribute a new metadata type, please see the [Contributing Metadata Types t
 |SandboxSettings|✅||
 |SceGlobalModelOptOutSettings|✅||
 |SchedulingObjective|✅||
-|SchedulingPolicy|❌|Not supported, but support could be added|
+|SchedulingPolicy|✅||
 |SchedulingRecipeSettings|✅||
 |SchedulingRule|✅||
 |SchemaSettings|✅||

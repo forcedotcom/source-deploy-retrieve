@@ -490,6 +490,7 @@
     "samlssoconfig": "samlssoconfig",
     "scf": "scontrol",
     "SchedulingObjective": "schedulingobjective",
+    "schedulingPolicy": "schedulingpolicy",
     "schedulingRule": "schedulingrule",
     "scoreCategory": "scorecategory",
     "searchCustomization": "searchcustomization",
@@ -4210,6 +4211,14 @@
       "name": "SchedulingObjective",
       "strictDirectoryName": false,
       "suffix": "SchedulingObjective"
+    },
+    "schedulingpolicy": {
+      "directoryName": "schedulingPolicies",
+      "id": "schedulingpolicy",
+      "inFolder": false,
+      "name": "SchedulingPolicy",
+      "strictDirectoryName": false,
+      "suffix": "schedulingPolicy"
     },
     "schedulingrule": {
       "directoryName": "SchedulingRules",

@@ -1,3 +1,12 @@
+# [13.20.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.19.0...13.20.0) (2026-12-23)
+
+
+### Features
+
+* add SchedulingPolicy to metadata registry ([#1899](https://github.com/forcedotcom/source-deploy-retrieve/issues/1899)) ([38443cd](https://github.com/forcedotcom/source-deploy-retrieve/commit/38443cd659512bc69228befb667194b74607c30a))
+
+
+
 # [13.19.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.18.0...13.19.0) (2026-12-21)
 
 

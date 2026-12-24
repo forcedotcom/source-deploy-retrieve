@@ -491,7 +491,7 @@
     "scf": "scontrol",
     "SchedulingObjective": "schedulingobjective",
     "schedulingPolicy": "schedulingpolicy",
-    "schedulingRule": "schedulingrule",
+    "SchedulingRule": "schedulingrule",
     "scoreCategory": "scorecategory",
     "searchCustomization": "searchcustomization",
     "searchOrgWideObjectConfig": "searchorgwideobjectconfig",
@@ -4225,7 +4225,7 @@
       "id": "schedulingrule",
       "name": "SchedulingRule",
       "strictDirectoryName": false,
-      "suffix": "schedulingRule"
+      "suffix": "SchedulingRule"
     },
     "scontrol": {
       "directoryName": "scontrols",

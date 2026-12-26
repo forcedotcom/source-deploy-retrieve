@@ -13,14 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import os from 'node:os';
 import fs from 'graceful-fs';
 import { expect } from 'chai';
+import JSZip from 'jszip';
+import { Logger } from '@salesforce/core';
 import { XMLParser } from 'fast-xml-parser';
-import { registry, RegistryAccess, SourceComponent, VirtualTreeContainer } from '../../src';
-import { BotVersionFilter } from '../../src/client/types';
-import { extractVersionNumber, filterAgentComponents, filterBotVersionEntries } from '../../src/client/retrieveExtract';
+import { ComponentSet, registry, RegistryAccess, SourceComponent, VirtualTreeContainer } from '../../src';
+import { BotVersionFilter, ComponentStatus } from '../../src/client/types';
+import {
+  extract,
+  extractVersionNumber,
+  filterAgentComponents,
+  filterBotVersionEntries,
+} from '../../src/client/retrieveExtract';
 import { findSymlinkOnPathSync } from '../../src/utils/fileSystemHandler';
 
 describe('retrieveExtract - Version Filtering', () => {
@@ -964,5 +971,90 @@ describe('partial-delete symlink protection', () => {
     // Because findSymlinkOnPathSync returns truthy, deleteFilePath would skip the rmSync.
     // Verify the external file survives.
     expect(fs.existsSync(victimFile)).to.be.true;
+  });
+});
+
+describe('partial-delete forceignore protection', () => {
+  const originalCwd = process.cwd();
+  const metaXml =
+    '<?xml version="1.0" encoding="UTF-8"?>\n<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata"/>\n';
+  let projectDir: string;
+  let lwcDir: string;
+
+  const writeLocalFile = (...segments: string[]): string => {
+    const filePath = join(lwcDir, ...segments);
+    fs.mkdirSync(dirname(filePath), { recursive: true });
+    fs.writeFileSync(filePath, 'local');
+    return filePath;
+  };
+
+  /** retrieve a bundle that only has myCmp.js and its meta xml in the org, merging into the local project */
+  const retrieveBundle = async (): ReturnType<typeof extract> => {
+    const zip = new JSZip();
+    zip.file('unpackaged/lwc/myCmp/myCmp.js', 'remote');
+    zip.file('unpackaged/lwc/myCmp/myCmp.js-meta.xml', metaXml);
+    const mainComponents = ComponentSet.fromSource(lwcDir);
+    mainComponents.projectDirectory = projectDir;
+    return extract({
+      zip: await zip.generateAsync({ type: 'nodebuffer' }),
+      options: {
+        usernameOrConnection: 'test@example.com',
+        merge: true,
+        output: join(projectDir, 'force-app', 'main', 'default'),
+        components: mainComponents,
+      },
+      logger: Logger.childFromRoot('retrieveExtractTest'),
+      mainComponents,
+    });
+  };
+
+  beforeEach(() => {
+    // components in the retrieved zip find .forceignore by searching up from the cwd
+    process.chdir(fs.mkdtempSync(join(os.tmpdir(), 'sdr-forceignore-test-')));
+    // the cwd rather than the mkdtemp path, because the OS temp dir can itself be a symlink
+    projectDir = process.cwd();
+    lwcDir = join(projectDir, 'force-app', 'main', 'default', 'lwc', 'myCmp');
+    writeLocalFile('myCmp.js');
+    fs.writeFileSync(join(lwcDir, 'myCmp.js-meta.xml'), metaXml);
+    fs.writeFileSync(join(projectDir, '.forceignore'), '**/*.local.json\n');
+  });
+
+  afterEach(() => {
+    process.chdir(originalCwd);
+    fs.rmSync(projectDir, { recursive: true, force: true });
+  });
+
+  it('keeps a directory with a forceignored file directly inside it', async () => {
+    const ignoredFile = writeLocalFile('fixtures', 'account.local.json');
+
+    const { partialDeleteFileResponses } = await retrieveBundle();
+
+    expect(fs.existsSync(ignoredFile)).to.be.true;
+    expect(partialDeleteFileResponses).to.deep.equal([]);
+  });
+
+  it('keeps a directory with a forceignored file nested more than one level deep', async () => {
+    const ignoredFile = writeLocalFile('fixtures', 'data', 'accounts', 'account.local.json');
+
+    const { partialDeleteFileResponses } = await retrieveBundle();
+
+    expect(fs.existsSync(ignoredFile)).to.be.true;
+    expect(partialDeleteFileResponses).to.deep.equal([]);
+  });
+
+  it('still deletes a nested directory that has no forceignored files', async () => {
+    writeLocalFile('fixtures', 'data', 'accounts', 'account.js');
+
+    const { partialDeleteFileResponses } = await retrieveBundle();
+
+    expect(fs.existsSync(join(lwcDir, 'fixtures'))).to.be.false;
+    expect(partialDeleteFileResponses).to.deep.equal([
+      {
+        fullName: 'myCmp',
+        type: 'LightningComponentBundle',
+        state: ComponentStatus.Deleted,
+        filePath: join(lwcDir, 'fixtures'),
+      },
+    ]);
   });
 });

@@ -5583,7 +5583,6 @@
       "suffix": "json",
       "directoryName": "dataModelObjectRelationships",
       "inFolder": false,
-      "excludeFromManifest": true,
       "strictDirectoryName": true,
       "strategies": {
         "adapter": "d360",

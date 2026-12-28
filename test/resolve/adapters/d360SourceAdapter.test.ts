@@ -104,7 +104,7 @@ describe('D360SourceAdapter', () => {
       ['DataspaceMember', 'dataspaceMembers', false],
       ['DataModelObjectMapping', 'dataModelObjectMappings', false],
       ['SecondaryIndex', 'secondaryIndexes', false],
-      ['DataModelObjectRelationship', 'dataModelObjectRelationships', false],
+      ['DataModelObjectRelationship', 'dataModelObjectRelationships', true],
     ];
 
     const resolveAs = (dirPath: string): string[] => {
@@ -177,8 +177,13 @@ describe('D360SourceAdapter', () => {
       ).to.deep.equal(['FieldSrcTrgtRelationship:Order_Customer']);
     });
 
-    it('should keep the relationship out of the manifest', () => {
-      expect(registry.getTypeByName('DataModelObjectRelationship').excludeFromManifest).to.equal(true);
+    it('should list a relationship in the manifest so it can be retrieved by name', async () => {
+      const name = 'default.ssot__Account__dlm.ssot__Id__c_ssot__Individual__dlm.ssot__FirstName__c';
+      const manifest = await new ComponentSet(
+        [{ fullName: name, type: 'DataModelObjectRelationship' }],
+        registry
+      ).getObject();
+      expect(manifest.Package.types).to.deep.equal([{ name: 'DataModelObjectRelationship', members: [name] }]);
     });
   });
 });

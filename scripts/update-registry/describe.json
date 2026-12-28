@@ -4178,7 +4178,7 @@
   "SchedulingRule": {
     "name": "SchedulingRule",
     "directoryName": "SchedulingRules",
-    "suffix": "schedulingRule",
+    "suffix": "SchedulingRule",
     "inFolder": false,
     "metaFile": false,
     "hasChildren": false

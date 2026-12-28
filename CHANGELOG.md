@@ -1,3 +1,12 @@
+## [13.20.1](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.20.0...13.20.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* correct SchedulingRule suffix casing @W-25238120@ ([#1900](https://github.com/forcedotcom/source-deploy-retrieve/issues/1900)) ([1df4e97](https://github.com/forcedotcom/source-deploy-retrieve/commit/1df4e977c8c3e2ba40de48102c8ac9601afc77d5))
+
+
+
 # [13.20.0](https://github.com/forcedotcom/source-deploy-retrieve/compare/13.19.0...13.20.0) (2026-12-23)
 
 

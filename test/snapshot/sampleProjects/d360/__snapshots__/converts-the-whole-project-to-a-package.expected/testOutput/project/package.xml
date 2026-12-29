@@ -10,5 +10,9 @@
         <members>sales.sales_Order__dlm</members>
         <name>DataModelObject</name>
     </types>
+    <types>
+        <members>default.Order_to_Account</members>
+        <name>DataModelObjectRelationship</name>
+    </types>
     <version>68.0</version>
 </Package>

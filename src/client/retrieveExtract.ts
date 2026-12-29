@@ -235,17 +235,23 @@ type PartialDeleteComp = {
 };
 
 // If fileName is forceignored it is not counted as a diff. If fileName is a directory
-// we have to read the contents to check forceignore status or we might get a false
-// negative with `denies()` due to how the ignore library works.
+// we have to read the contents, at every depth, to check forceignore status or we might get
+// a false negative with `denies()` due to how the ignore library works.
 const pathOrSomeChildIsIgnored =
   (logger: Logger) =>
   (component: SourceComponent) =>
   (localComp: PartialDeleteComp) =>
   (fileName: string): boolean => {
+    const isIgnored = isForceIgnored(logger)(component);
+    const isDirectory = (fsPath: string): boolean => fs.lstatSync(fsPath).isDirectory();
+    const someDescendantIsIgnored = (dirPath: string): boolean =>
+      fs
+        .readdirSync(dirPath)
+        .map(fnJoin(dirPath))
+        .some((child) => isIgnored(child) || (isDirectory(child) && someDescendantIsIgnored(child)));
+
     const fileNameFullPath = path.join(localComp.contentPath, fileName);
-    return fs.lstatSync(fileNameFullPath).isDirectory()
-      ? fs.readdirSync(fileNameFullPath).map(fnJoin(fileNameFullPath)).some(isForceIgnored(logger)(component))
-      : isForceIgnored(logger)(component)(fileNameFullPath);
+    return isDirectory(fileNameFullPath) ? someDescendantIsIgnored(fileNameFullPath) : isIgnored(fileNameFullPath);
   };
 
 const isForceIgnored =
